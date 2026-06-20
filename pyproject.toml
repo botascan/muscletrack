@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "muscletrack"
+version = "1.0.0"
+description = "Offline CLI to track food intake, macros, and weight for lean muscle gain"
+requires-python = ">=3.10"
+dependencies = ["click>=8.1", "rich>=13.0"]
+
+[project.optional-dependencies]
+test = ["pytest>=7.0"]
+
+[project.scripts]
+muscletrack = "muscletrack.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["muscletrack*"]
