@@ -1,4 +1,5 @@
 # Muscle Gain Tracker (`muscletrack`)
+[![tests](https://github.com/botascan/muscletrack/actions/workflows/tests.yml/badge.svg)](https://github.com/botascan/muscletrack/actions/workflows/tests.yml)
 
 A fast, fully-offline command-line app to track daily food intake against a
 muscle-gain nutrition target, log batch-cooked meals in seconds, and watch your
