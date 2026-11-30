@@ -57,7 +57,7 @@ class Macros:
     carbs: float
     fat: float
 
-    def __add__(self, other: "Macros") -> "Macros":
+    def __add__(self, other: Macros) -> Macros:
         return Macros(
             self.kcal + other.kcal,
             self.protein + other.protein,
@@ -65,7 +65,7 @@ class Macros:
             self.fat + other.fat,
         )
 
-    def rounded(self, ndigits: int = 1) -> "Macros":
+    def rounded(self, ndigits: int = 1) -> Macros:
         return Macros(
             round(self.kcal, ndigits),
             round(self.protein, ndigits),

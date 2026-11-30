@@ -18,8 +18,8 @@ from muscletrack.models import (
 
 
 def make_food(**kw):
-    base = dict(id=1, name="x", kcal=100, protein=10, carbs=20, fat=5,
-                basis="100g", unit_name="g")
+    base = {"id": 1, "name": "x", "kcal": 100, "protein": 10, "carbs": 20, "fat": 5,
+            "basis": "100g", "unit_name": "g"}
     base.update(kw)
     return Food(**base)
 
@@ -171,5 +171,5 @@ def test_resolve_food_partial(db):
 def test_grocery_ingredients_scale(db):
     one_day = {n: q for n, q, _ in db.grocery_ingredients(1)}
     seven_day = {n: q for n, q, _ in db.grocery_ingredients(7)}
-    for name in one_day:
-        assert seven_day[name] == pytest.approx(one_day[name] * 7)
+    for name, qty in one_day.items():
+        assert seven_day[name] == pytest.approx(qty * 7)

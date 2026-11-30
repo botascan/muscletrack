@@ -41,8 +41,7 @@ an in-memory database).
 
 ## Default targets
 
-Hardcoded defaults (male, 76 kg, 191 cm, 21 y, ~13 % BF, lean bulk). All are
-editable with `target set` and persist in the database.
+Defaults assume a lean bulk. Defaults are editable with `target set` and persist in the database.
 
 | Macro | Target | Range |
 |---|---|---|
