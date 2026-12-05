@@ -75,15 +75,25 @@ def render_week(db: Database, today: str) -> None:
     end = _parse(today)
     start = end - timedelta(days=6)
     totals = db.daily_totals(start.isoformat(), end.isoformat())
-    n = 7
+    logged_days = len(totals)
+    if logged_days == 0:
+        console.print(
+            f"[yellow]No food entries logged in the last 7 days ({start} → {end}).[/yellow]"
+        )
+        return
     summed = Macros(0, 0, 0, 0)
     for m in totals.values():
         summed = summed + m
-    avg = Macros(summed.kcal / n, summed.protein / n, summed.carbs / n, summed.fat / n)
+    avg = Macros(
+        summed.kcal / logged_days,
+        summed.protein / logged_days,
+        summed.carbs / logged_days,
+        summed.fat / logged_days,
+    )
     t = db.get_targets()
     ct = carbs_target(t)
 
-    table = Table(title=f"Weekly average (last 7 days, {start} → {end})")
+    table = Table(title=f"Weekly average ({logged_days}/7 logged days, {start} → {end})")
     table.add_column("Macro")
     table.add_column("Avg/day", justify="right")
     table.add_column("Target", justify="right")
@@ -92,7 +102,8 @@ def render_week(db: Database, today: str) -> None:
                   status_symbol(avg.kcal, t["calories_min"], t["calories_max"]))
     table.add_row("Protein", f"{avg.protein:.0f}", f"{t['protein']:.0f}",
                   status_symbol(avg.protein, t["protein_min"], t["protein_max"]))
-    table.add_row("Carbs", f"{avg.carbs:.0f}", f"{ct:.0f}", "")
+    table.add_row("Carbs", f"{avg.carbs:.0f}", f"{ct:.0f}",
+                  status_symbol(avg.carbs, ct * 0.85, ct * 1.15))
     table.add_row("Fat", f"{avg.fat:.0f}", f"{t['fat']:.0f}",
                   status_symbol(avg.fat, t["fat_min"], t["fat_max"]))
     console.print(table)
@@ -155,6 +166,13 @@ def render_weight_trend(db: Database, today: str) -> None:
         return
     origin = _parse(recent[0][0])
     points = [((_parse(d) - origin).days, w) for d, w in recent]
+    span_days = points[-1][0] - points[0][0]
+    if span_days < 5:
+        console.print(
+            f"[yellow]Weigh-ins span only {span_days} day(s) in the last 2 weeks; "
+            "need ≥5 days span for a reliable trend.[/yellow]"
+        )
+        return
     rate = weekly_gain_rate(points)
     msg = gain_rate_message(rate)
     console.print(Panel(f"Trailing 2-week rate: [bold]{rate:+.2f} kg/week[/bold]\n{msg}",

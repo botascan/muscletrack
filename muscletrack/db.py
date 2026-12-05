@@ -16,6 +16,8 @@ from .models import DEFAULT_TARGETS, Food, Macros, compute_macros
 from .seed import GROCERY_PRICES, SEED_FOODS, SEED_MEALS
 
 DEFAULT_DB_PATH = Path.home() / ".muscletrack" / "data.db"
+SCHEMA_VERSION = 1
+VALID_TARGET_KEYS = frozenset(DEFAULT_TARGETS.keys())
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS foods (
@@ -43,14 +45,16 @@ CREATE TABLE IF NOT EXISTS meal_components (
 );
 
 CREATE TABLE IF NOT EXISTS log_entries (
-    id       INTEGER PRIMARY KEY AUTOINCREMENT,
-    date     TEXT NOT NULL,            -- YYYY-MM-DD
-    food_id  INTEGER NOT NULL REFERENCES foods(id),
-    quantity REAL NOT NULL,
-    kcal     REAL NOT NULL,
-    protein  REAL NOT NULL,
-    carbs    REAL NOT NULL,
-    fat      REAL NOT NULL
+    id        INTEGER PRIMARY KEY AUTOINCREMENT,
+    date      TEXT NOT NULL,            -- YYYY-MM-DD
+    food_id   INTEGER REFERENCES foods(id) ON DELETE SET NULL,
+    food_name TEXT NOT NULL DEFAULT '',
+    unit_name TEXT NOT NULL DEFAULT 'g',
+    quantity  REAL NOT NULL,
+    kcal      REAL NOT NULL,
+    protein   REAL NOT NULL,
+    carbs     REAL NOT NULL,
+    fat       REAL NOT NULL
 );
 
 CREATE TABLE IF NOT EXISTS weight_entries (
@@ -64,6 +68,30 @@ CREATE TABLE IF NOT EXISTS settings (
     value REAL NOT NULL
 );
 """
+
+
+def _validate_food_fields(
+    name: str,
+    kcal: float,
+    protein: float,
+    carbs: float,
+    fat: float,
+    basis: str,
+    unit_name: str,
+) -> tuple[str, str]:
+    """Validate food attributes and return cleaned (name, unit_name)."""
+    clean_name = name.strip()
+    if not clean_name:
+        raise ValueError("food name must not be empty")
+    if basis not in ("100g", "unit"):
+        raise ValueError("basis must be '100g' or 'unit'")
+    clean_unit = unit_name.strip()
+    if not clean_unit:
+        raise ValueError("unit name must not be empty")
+    for v in (kcal, protein, carbs, fat):
+        if v < 0:
+            raise ValueError("macro values must not be negative")
+    return clean_name, clean_unit
 
 
 def _row_to_food(row: sqlite3.Row) -> Food:
@@ -98,12 +126,56 @@ class Database:
         self.conn.row_factory = sqlite3.Row
         self.conn.execute("PRAGMA foreign_keys = ON")
         self._init_schema()
+        self._migrate()
         self._seed_if_empty()
 
     # -- lifecycle ---------------------------------------------------------
     def _init_schema(self) -> None:
         self.conn.executescript(SCHEMA)
         self.conn.commit()
+
+    def _migrate(self) -> None:
+        """Apply incremental schema migrations using PRAGMA user_version."""
+        version = self.conn.execute("PRAGMA user_version").fetchone()[0]
+        if version < 1:
+            cols = {
+                r["name"]
+                for r in self.conn.execute("PRAGMA table_info(log_entries)").fetchall()
+            }
+            if "food_name" not in cols:
+                with self.conn:
+                    self.conn.execute(
+                        """
+                        CREATE TABLE log_entries_v1 (
+                            id        INTEGER PRIMARY KEY AUTOINCREMENT,
+                            date      TEXT NOT NULL,
+                            food_id   INTEGER REFERENCES foods(id) ON DELETE SET NULL,
+                            food_name TEXT NOT NULL DEFAULT '',
+                            unit_name TEXT NOT NULL DEFAULT 'g',
+                            quantity  REAL NOT NULL,
+                            kcal      REAL NOT NULL,
+                            protein   REAL NOT NULL,
+                            carbs     REAL NOT NULL,
+                            fat       REAL NOT NULL
+                        )
+                        """
+                    )
+                    self.conn.execute(
+                        """
+                        INSERT INTO log_entries_v1
+                            (id, date, food_id, food_name, unit_name,
+                             quantity, kcal, protein, carbs, fat)
+                        SELECT le.id, le.date, le.food_id,
+                               COALESCE(f.name, ''), COALESCE(f.unit_name, 'g'),
+                               le.quantity, le.kcal, le.protein, le.carbs, le.fat
+                        FROM log_entries le
+                        LEFT JOIN foods f ON f.id = le.food_id
+                        """
+                    )
+                    self.conn.execute("DROP TABLE log_entries")
+                    self.conn.execute("ALTER TABLE log_entries_v1 RENAME TO log_entries")
+            self.conn.execute(f"PRAGMA user_version = {SCHEMA_VERSION}")
+            self.conn.commit()
 
     def _seed_if_empty(self) -> None:
         cur = self.conn.execute("SELECT COUNT(*) AS n FROM foods")
@@ -146,35 +218,55 @@ class Database:
         basis: str = "100g",
         unit_name: str = "g",
     ) -> Food:
-        if basis not in ("100g", "unit"):
-            raise ValueError("basis must be '100g' or 'unit'")
-        for v in (kcal, protein, carbs, fat):
-            if v < 0:
-                raise ValueError("macro values must not be negative")
-        with self.conn:
-            cur = self.conn.execute(
-                "INSERT INTO foods (name, kcal, protein, carbs, fat, basis, unit_name)"
-                " VALUES (?, ?, ?, ?, ?, ?, ?)",
-                (name, kcal, protein, carbs, fat, basis, unit_name),
-            )
+        clean_name, clean_unit = _validate_food_fields(
+            name, kcal, protein, carbs, fat, basis, unit_name
+        )
+        try:
+            with self.conn:
+                cur = self.conn.execute(
+                    "INSERT INTO foods (name, kcal, protein, carbs, fat, basis, unit_name)"
+                    " VALUES (?, ?, ?, ?, ?, ?, ?)",
+                    (clean_name, kcal, protein, carbs, fat, basis, clean_unit),
+                )
+        except sqlite3.IntegrityError as exc:
+            raise ValueError(f"food {clean_name!r} already exists") from exc
         return self.get_food_by_id(cur.lastrowid)
 
     def update_food(self, food_id: int, **fields) -> Food:
+        existing = self.get_food_by_id(food_id)
         allowed = {"name", "kcal", "protein", "carbs", "fat", "basis", "unit_name"}
         sets = {k: v for k, v in fields.items() if k in allowed and v is not None}
         if not sets:
-            return self.get_food_by_id(food_id)
+            return existing
+        clean_name, clean_unit = _validate_food_fields(
+            sets.get("name", existing.name),
+            sets.get("kcal", existing.kcal),
+            sets.get("protein", existing.protein),
+            sets.get("carbs", existing.carbs),
+            sets.get("fat", existing.fat),
+            sets.get("basis", existing.basis),
+            sets.get("unit_name", existing.unit_name),
+        )
+        if "name" in sets:
+            sets["name"] = clean_name
+        if "unit_name" in sets:
+            sets["unit_name"] = clean_unit
         assignments = ", ".join(f"{k} = ?" for k in sets)
-        with self.conn:
-            self.conn.execute(
-                f"UPDATE foods SET {assignments} WHERE id = ?",
-                (*sets.values(), food_id),
-            )
+        try:
+            with self.conn:
+                self.conn.execute(
+                    f"UPDATE foods SET {assignments} WHERE id = ?",
+                    (*sets.values(), food_id),
+                )
+        except sqlite3.IntegrityError as exc:
+            raise ValueError(f"food {clean_name!r} already exists") from exc
         return self.get_food_by_id(food_id)
 
     def delete_food(self, food_id: int) -> None:
         with self.conn:
-            self.conn.execute("DELETE FROM foods WHERE id = ?", (food_id,))
+            cur = self.conn.execute("DELETE FROM foods WHERE id = ?", (food_id,))
+        if cur.rowcount == 0:
+            raise FoodNotFound(f"no food with id {food_id}")
 
     def get_food_by_id(self, food_id: int) -> Food:
         row = self.conn.execute(
@@ -243,9 +335,19 @@ class Database:
         with self.conn:
             cur = self.conn.execute(
                 "INSERT INTO log_entries"
-                " (date, food_id, quantity, kcal, protein, carbs, fat)"
-                " VALUES (?, ?, ?, ?, ?, ?, ?)",
-                (date, food_id, quantity, m.kcal, m.protein, m.carbs, m.fat),
+                " (date, food_id, food_name, unit_name, quantity, kcal, protein, carbs, fat)"
+                " VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)",
+                (
+                    date,
+                    food_id,
+                    food.name,
+                    food.unit_name,
+                    quantity,
+                    m.kcal,
+                    m.protein,
+                    m.carbs,
+                    m.fat,
+                ),
             )
         return cur.lastrowid
 
@@ -255,16 +357,56 @@ class Database:
             ids.append(self.log_food(food.id, qty, date))
         return ids
 
+    def copy_day(self, from_date: str, to_date: str) -> int:
+        """Copy all log entries from `from_date` to `to_date`. Returns count copied."""
+        if from_date == to_date:
+            raise ValueError("source and target dates must differ")
+        entries = self.get_log_entries(from_date)
+        if not entries:
+            return 0
+        with self.conn:
+            self.conn.executemany(
+                "INSERT INTO log_entries"
+                " (date, food_id, food_name, unit_name, quantity, kcal, protein, carbs, fat)"
+                " VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)",
+                [
+                    (
+                        to_date,
+                        e["food_id"],
+                        e["food_name"],
+                        e["unit_name"],
+                        e["quantity"],
+                        e["kcal"],
+                        e["protein"],
+                        e["carbs"],
+                        e["fat"],
+                    )
+                    for e in entries
+                ],
+            )
+        return len(entries)
+
     def update_log_entry(self, entry_id: int, quantity: float) -> None:
         if quantity <= 0:
             raise ValueError("quantity must be positive")
         row = self.conn.execute(
-            "SELECT food_id FROM log_entries WHERE id = ?", (entry_id,)
+            "SELECT food_id, quantity, kcal, protein, carbs, fat"
+            " FROM log_entries WHERE id = ?",
+            (entry_id,),
         ).fetchone()
         if row is None:
             raise ValueError(f"no log entry with id {entry_id}")
-        food = self.get_food_by_id(row["food_id"])
-        m = compute_macros(food, quantity)
+        if row["food_id"] is not None:
+            food = self.get_food_by_id(row["food_id"])
+            m = compute_macros(food, quantity)
+        else:
+            factor = quantity / row["quantity"]
+            m = Macros(
+                kcal=row["kcal"] * factor,
+                protein=row["protein"] * factor,
+                carbs=row["carbs"] * factor,
+                fat=row["fat"] * factor,
+            )
         with self.conn:
             self.conn.execute(
                 "UPDATE log_entries SET quantity = ?, kcal = ?, protein = ?,"
@@ -274,13 +416,16 @@ class Database:
 
     def remove_log_entry(self, entry_id: int) -> None:
         with self.conn:
-            self.conn.execute("DELETE FROM log_entries WHERE id = ?", (entry_id,))
+            cur = self.conn.execute("DELETE FROM log_entries WHERE id = ?", (entry_id,))
+        if cur.rowcount == 0:
+            raise ValueError(f"no log entry with id {entry_id}")
 
     def get_log_entries(self, date: str) -> list[sqlite3.Row]:
         return self.conn.execute(
-            "SELECT le.*, f.name AS food_name, f.unit_name AS unit_name"
-            " FROM log_entries le JOIN foods f ON f.id = le.food_id"
-            " WHERE date = ? ORDER BY le.id",
+            "SELECT le.*, COALESCE(f.name, le.food_name) AS food_name,"
+            " COALESCE(f.unit_name, le.unit_name) AS unit_name"
+            " FROM log_entries le LEFT JOIN foods f ON f.id = le.food_id"
+            " WHERE le.date = ? ORDER BY le.id",
             (date,),
         ).fetchall()
 
@@ -319,6 +464,19 @@ class Database:
         ).fetchall()
         return [(r["date"], r["weight_kg"]) for r in rows]
 
+    def list_weights(self, limit: int = 30) -> list[tuple[str, float]]:
+        rows = self.conn.execute(
+            "SELECT date, weight_kg FROM weight_entries ORDER BY date DESC LIMIT ?",
+            (limit,),
+        ).fetchall()
+        return [(r["date"], r["weight_kg"]) for r in rows]
+
+    def delete_weight(self, date: str) -> None:
+        with self.conn:
+            cur = self.conn.execute("DELETE FROM weight_entries WHERE date = ?", (date,))
+        if cur.rowcount == 0:
+            raise ValueError(f"no weight entry for {date}")
+
     # -- settings / targets ------------------------------------------------
     def get_targets(self) -> dict[str, float]:
         rows = self.conn.execute("SELECT key, value FROM settings").fetchall()
@@ -327,6 +485,12 @@ class Database:
         return targets
 
     def set_target(self, key: str, value: float) -> None:
+        if key not in VALID_TARGET_KEYS:
+            raise ValueError(
+                f"key must be one of: {', '.join(sorted(VALID_TARGET_KEYS))}"
+            )
+        if value < 0:
+            raise ValueError("target value must not be negative")
         with self.conn:
             self.conn.execute(
                 "INSERT INTO settings (key, value) VALUES (?, ?)"

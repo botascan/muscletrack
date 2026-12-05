@@ -63,6 +63,7 @@ muscletrack log <food_name> <quantity>     # grams for per-100g foods, count for
 muscletrack log oats 80                     # partial names resolve if unambiguous
 muscletrack log egg 2                        # eggs are per-unit
 muscletrack log "ground beef" 150 --date 2026-06-19   # log for a past date
+muscletrack copy 2026-06-19                 # copy all entries from a past date to today
 ```
 
 Quick-add meals (logs every component at once):
@@ -104,6 +105,8 @@ muscletrack today --date 2026-06-19
 ```bash
 muscletrack weight log 76.4                  # logs for today (one weigh-in per day)
 muscletrack weight log 76.0 --date 2026-06-06
+muscletrack weight list                      # recent weigh-ins
+muscletrack weight remove 2026-06-06         # remove a weigh-in by date
 muscletrack weight trend                     # 4-week table + trailing 2-week rate + verdict
 ```
 
