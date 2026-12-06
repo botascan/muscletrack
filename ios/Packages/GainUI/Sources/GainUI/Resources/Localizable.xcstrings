@@ -1,0 +1,99 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "%@ / %@" : {
+      "comment" : "An amount against a target, like 1,464 / 3,200 kcal. The second argument has the unit.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ / %2$@"
+          }
+        }
+      }
+    },
+    "%@ of %@" : {
+      "comment" : "VoiceOver: an amount against a target, like 1,464 of 3,200 kilocalories.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ of %2$@"
+          }
+        }
+      }
+    },
+    "%@, %@" : {
+      "comment" : "VoiceOver value of a nutrient line: amount against target, then its range status.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@, %2$@"
+          }
+        }
+      }
+    },
+    "%@. Neutral days: %lld" : {
+      "comment" : "VoiceOver: the rhythm summary, then the number of sick or travelling days.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@. Neutral days: %2$lld"
+          }
+        }
+      }
+    },
+    "%@. Undo is available." : {
+      "comment" : "VoiceOver announcement when a confirmation toast appears. The argument is its message."
+    },
+    "%lld days this week, goal %lld" : {
+      "comment" : "Weekly rhythm when the counted days exceed the goal, like 6 days this week, goal 5.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$lld days this week, goal %2$lld"
+          }
+        }
+      }
+    },
+    "%lld of %lld days this week" : {
+      "comment" : "Weekly rhythm: complete days against the goal, like 3 of 5 days this week.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$lld of %2$lld days this week"
+          }
+        }
+      }
+    },
+    "Above range" : {
+      "comment" : "Range status: the value is over its target range."
+    },
+    "Almost in range" : {
+      "comment" : "Range status: the value is just outside its target range, above or below."
+    },
+    "Below range" : {
+      "comment" : "Range status: the value is under its target range."
+    },
+    "Fuel" : {
+      "comment" : "VoiceOver label of the fuel progress bar."
+    },
+    "In range" : {
+      "comment" : "Range status: the value is inside its target range."
+    },
+    "Undo" : {
+      "comment" : "Button on the confirmation toast that reverts the last log."
+    },
+    "Weekly rhythm" : {
+      "comment" : "VoiceOver label of the week's rhythm dots."
+    },
+    "about %@" : {
+      "comment" : "Approximate energy, mid-sentence. The argument is a figure with its unit, like 2,550 kcal."
+    }
+  },
+  "version" : "1.0"
+}
