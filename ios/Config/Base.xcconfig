@@ -1,0 +1,17 @@
+// Shared build settings. Committed. Personal values go in Local.xcconfig (git-ignored).
+
+// Defaults that work in the simulator with no team configured.
+DEVELOPMENT_TEAM =
+BUNDLE_PREFIX = local.muscletrack.dev
+OFF_CONTACT =
+
+#include? "Local.xcconfig"
+
+APP_BUNDLE_ID = $(BUNDLE_PREFIX).MuscleTrack
+WIDGETS_BUNDLE_ID = $(APP_BUNDLE_ID).Widgets
+WATCH_BUNDLE_ID = $(APP_BUNDLE_ID).watchkitapp
+WATCH_WIDGETS_BUNDLE_ID = $(WATCH_BUNDLE_ID).Widgets
+APP_GROUP_ID = group.$(BUNDLE_PREFIX).muscletrack
+
+MARKETING_VERSION = 0.1.0
+CURRENT_PROJECT_VERSION = 1

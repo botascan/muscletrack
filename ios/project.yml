@@ -1,0 +1,140 @@
+# XcodeGen spec. Generate with: xcodegen generate --spec ios/project.yml
+# Edit this file, never the generated MuscleTrack.xcodeproj (git-ignored).
+# Only the lead agent edits this file and the package manifests (05-build-plan.md).
+name: MuscleTrack
+options:
+  bundleIdPrefix: local.muscletrack
+  deploymentTarget:
+    iOS: "26.0"
+    watchOS: "26.0"
+  developmentLanguage: en
+  createIntermediateGroups: true
+  groupSortPosition: top
+  generateEmptyDirectories: false
+
+configFiles:
+  Debug: Config/Base.xcconfig
+  Release: Config/Base.xcconfig
+
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    SWIFT_STRICT_CONCURRENCY: complete
+    ENABLE_USER_SCRIPT_SANDBOXING: YES
+    LOCALIZATION_PREFERS_STRING_CATALOGS: YES
+    SWIFT_EMIT_LOC_STRINGS: YES
+    TARGETED_DEVICE_FAMILY: "1"
+    CODE_SIGN_STYLE: Automatic
+    DEVELOPMENT_TEAM: $(DEVELOPMENT_TEAM)
+    # iCloud switch (04-architecture.md). Off: no entitlement, local store only.
+    ICLOUD_SYNC: NO
+    ICLOUD_SYNC_CONDITION_YES: ICLOUD_SYNC
+    ICLOUD_SYNC_CONDITION_NO: ""
+  configs:
+    Debug:
+      SWIFT_ACTIVE_COMPILATION_CONDITIONS: DEBUG $(ICLOUD_SYNC_CONDITION_$(ICLOUD_SYNC))
+    Release:
+      SWIFT_ACTIVE_COMPILATION_CONDITIONS: $(ICLOUD_SYNC_CONDITION_$(ICLOUD_SYNC))
+
+packages:
+  GainCore:
+    path: Packages/GainCore
+  GainData:
+    path: Packages/GainData
+  GainUI:
+    path: Packages/GainUI
+
+targets:
+  MuscleTrack:
+    type: application
+    platform: iOS
+    sources:
+      - path: App
+        excludes:
+          - "**/*.md"
+    dependencies:
+      - package: GainCore
+      - package: GainData
+      - package: GainUI
+    info:
+      path: App/Info.plist
+      properties:
+        CFBundleDisplayName: MuscleTrack
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        AppGroupIdentifier: $(APP_GROUP_ID)
+        OFFContact: $(OFF_CONTACT)
+        ITSAppUsesNonExemptEncryption: false
+        LSRequiresIPhoneOS: true
+        UILaunchScreen: {}
+        UIApplicationSceneManifest:
+          UIApplicationSupportsMultipleScenes: false
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+        # Files: the CLI database import and backups read and write user-chosen locations.
+        UISupportsDocumentBrowser: false
+        LSSupportsOpeningDocumentsInPlace: false
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: $(APP_BUNDLE_ID)
+        PRODUCT_NAME: MuscleTrack
+        INFOPLIST_FILE: App/Info.plist
+        ENTITLEMENTS_FILE_NO: App/MuscleTrack.entitlements
+        ENTITLEMENTS_FILE_YES: App/MuscleTrack-iCloud.entitlements
+        CODE_SIGN_ENTITLEMENTS: $(ENTITLEMENTS_FILE_$(ICLOUD_SYNC))
+        SWIFT_DEFAULT_ACTOR_ISOLATION: MainActor
+        SWIFT_APPROACHABLE_CONCURRENCY: YES
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS: YES
+        ENABLE_PREVIEWS: YES
+
+  MuscleTrackTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: Tests/AppTests
+    dependencies:
+      - target: MuscleTrack
+      - package: GainCore
+      - package: GainData
+      - package: GainUI
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: $(APP_BUNDLE_ID).Tests
+        GENERATE_INFOPLIST_FILE: YES
+        SWIFT_DEFAULT_ACTOR_ISOLATION: MainActor
+        TEST_HOST: $(BUILT_PRODUCTS_DIR)/MuscleTrack.app/MuscleTrack
+        BUNDLE_LOADER: $(TEST_HOST)
+
+  MuscleTrackUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - path: Tests/UITests
+    dependencies:
+      - target: MuscleTrack
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: $(APP_BUNDLE_ID).UITests
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_TARGET_NAME: MuscleTrack
+
+schemes:
+  MuscleTrack:
+    build:
+      targets:
+        MuscleTrack: all
+        MuscleTrackTests: [test]
+        MuscleTrackUITests: [test]
+    run:
+      config: Debug
+    test:
+      config: Debug
+      gatherCoverageData: true
+      coverageTargets:
+        - MuscleTrack
+      targets:
+        - MuscleTrackTests
+        - MuscleTrackUITests
+    archive:
+      config: Release

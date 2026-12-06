@@ -1,0 +1,12 @@
+// Copy to Local.xcconfig (git-ignored), then uncomment and fill in the lines you need.
+// Never commit the copy. Lines left commented keep the defaults in Base.xcconfig.
+//
+// DEVELOPMENT_TEAM: your team ID, shown in Xcode > Settings > Accounts > your Personal Team.
+// BUNDLE_PREFIX: a reverse-DNS prefix only you use, for example com.yourname. Keep it stable:
+//   free accounts can register only a few App IDs per week.
+// OFF_CONTACT: optional contact address sent to Open Food Facts in the User-Agent (Phase 7).
+//   Empty disables barcode lookup.
+
+// DEVELOPMENT_TEAM = ABCDE12345
+// BUNDLE_PREFIX = com.yourname
+// OFF_CONTACT =
