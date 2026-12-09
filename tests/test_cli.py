@@ -1,7 +1,7 @@
 """Integration tests for Click CLI commands."""
 
-from click.testing import CliRunner
 import pytest
+from click.testing import CliRunner
 
 from muscletrack.cli import cli
 

@@ -1,0 +1,2138 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "" : {
+
+    },
+    "%@ %% a week" : {
+      "comment" : "One end of the weekly gain band, in percent."
+    },
+    "%@ %@" : {
+      "comment" : "A quantity of a unit food, like 2 egg. The second argument is the food's unit.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ %2$@"
+          }
+        }
+      }
+    },
+    "%@ (%@–%@) · %@ protein · %@ fat" : {
+      "comment" : "Target history: calorie target with its range, then protein and fat targets.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ (%2$@–%3$@) · %4$@ protein · %5$@ fat"
+          }
+        }
+      }
+    },
+    "%@ and %@ protein a day" : {
+      "comment" : "Progress: average energy and protein per logged day.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ and %2$@ protein a day"
+          }
+        }
+      }
+    },
+    "%@ changed" : {
+      "comment" : "Undo toast after changing a logged entry. Argument: the entry's name."
+    },
+    "%@ cooked" : {
+      "comment" : "Recipe rows: the cooked total weight, like 1,450 g cooked."
+    },
+    "%@ g per kg of body weight (range %@ to %@). A range to reach, not a number to push higher." : {
+      "comment" : "Reason for the protein target. Arguments are grams per kilogram.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ g per kg of body weight (range %2$@ to %3$@). A range to reach, not a number to push higher."
+          }
+        }
+      }
+    },
+    "%@ g per kg. Fat adds energy without much volume." : {
+      "comment" : "Reason for the fat target. The argument is grams per kilogram."
+    },
+    "%@ kg a week" : {
+      "comment" : "One end of the weekly gain band, in kg."
+    },
+    "%@ lb a week" : {
+      "comment" : "One end of the weekly gain band, in pounds."
+    },
+    "%@ logged" : {
+      "comment" : "Undo toast after logging a food. Argument: name.\nUndo toast after logging a saved meal."
+    },
+    "%@ logged, %@" : {
+      "comment" : "Undo toast after logging a saved meal with a multiplier, like: Lunch logged, 2×",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ logged, %2$@"
+          }
+        }
+      }
+    },
+    "%@ logged, changed this time" : {
+      "comment" : "Undo toast after logging a saved meal with edited quantities."
+    },
+    "%@ of %@." : {
+      "comment" : "Fuel card once the target is reached, like 3,250 kcal of 3,200 kcal.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ of %2$@."
+          }
+        }
+      }
+    },
+    "%@ of protein" : {
+      "comment" : "VoiceOver, library rows: protein amount, like 17 grams of protein."
+    },
+    "%@ of the fullest day" : {
+      "comment" : "Audio graph, numbers-light: a day's intake as a share of the fullest day."
+    },
+    "%@ of the target" : {
+      "comment" : "Audio graph, numbers-light: a day's intake as a share of its target."
+    },
+    "%@ per %@" : {
+      "comment" : "Food detail for a unit food, like 78 kcal per egg.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ per %2$@"
+          }
+        }
+      }
+    },
+    "%@ per 100 g" : {
+      "comment" : "Food detail, like 375 kcal per 100 g."
+    },
+    "%@ protein" : {
+      "comment" : "Library rows: protein amount. The argument has its unit, like 17 g.\nProtein amount, like 40 g protein.\nVoiceOver: protein amount, like 40 grams protein."
+    },
+    "%@ protein a day" : {
+      "comment" : "Progress, numbers-light: average protein per logged day."
+    },
+    "%@ protein · %@ fat" : {
+      "comment" : "Target history, numbers-light: protein and fat targets.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ protein · %2$@ fat"
+          }
+        }
+      }
+    },
+    "%@ removed" : {
+      "comment" : "Undo toast after deleting a logged entry. Argument: the entry's name."
+    },
+    "%@ so far, above the top of the range (%@)." : {
+      "comment" : "Fuel card past the calorie maximum. Neutral, never a warning. Args: kcal values.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ so far, above the top of the range (%2$@)."
+          }
+        }
+      }
+    },
+    "%@ to %@ %% of body weight a week" : {
+      "comment" : "Weekly gain band in percent of body weight, like 0.25 to 0.50 %.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ to %2$@ %% of body weight a week"
+          }
+        }
+      }
+    },
+    "%@ to %@ kg a week" : {
+      "comment" : "Weekly gain band in kilograms.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ to %2$@ kg a week"
+          }
+        }
+      }
+    },
+    "%@ to %@ lb a week" : {
+      "comment" : "Weekly gain band in pounds.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ to %2$@ lb a week"
+          }
+        }
+      }
+    },
+    "%@ · %@" : {
+      "comment" : "Day or group detail, like 12 entries · 2,546 kcal.\nLibrary rows: energy and protein, like 389 kcal · 17 g protein.\nSaved meal detail, like 4 items · 812 kcal.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ · %2$@"
+          }
+        }
+      }
+    },
+    "%@ · %@ protein" : {
+      "comment" : "Energy and protein of a meal or food, like 812 kcal · 40 g protein.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ · %2$@ protein"
+          }
+        }
+      }
+    },
+    "%@ · %@ to go" : {
+      "comment" : "Protein on the fuel card, like 75 g · 80 g to go.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ · %2$@ to go"
+          }
+        }
+      }
+    },
+    "%@ · protein %@ · fat %@" : {
+      "comment" : "Target history numbers: calories, protein and fat.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ · protein %2$@ · fat %3$@"
+          }
+        }
+      }
+    },
+    "%@, %@" : {
+      "comment" : "VoiceOver, food rows: the basis and the values, like Per 100 g, 389 kilocalories.\nVoiceOver, library rows: energy and protein.\nVoiceOver: an amount, then its range status.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@, %2$@"
+          }
+        }
+      }
+    },
+    "%@, %@ to go" : {
+      "comment" : "VoiceOver: protein eaten, then protein to go.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@, %2$@ to go"
+          }
+        }
+      }
+    },
+    "%@, in %@" : {
+      "comment" : "VoiceOver label of a component's quantity field, like Oats (dry), in grams.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@, in %2$@"
+          }
+        }
+      }
+    },
+    "%@. Undo is available." : {
+      "comment" : "VoiceOver announcement when a confirmation toast appears. The argument is its message."
+    },
+    "%lld added" : {
+
+    },
+    "%lld days a week" : {
+
+    },
+    "%lld entries" : {
+      "comment" : "Number of logged entries, like 12 entries."
+    },
+    "%lld entries logged" : {
+      "comment" : "Fuel card without figures (numbers-light, no target), like 4 entries logged."
+    },
+    "%lld in the file, %lld new" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$lld in the file, %2$lld new"
+          }
+        }
+      }
+    },
+    "%lld items" : {
+      "comment" : "Number of foods in a saved meal, like 4 items."
+    },
+    "%lld new" : {
+
+    },
+    "%lld of the last 30 days logged, averaging %@." : {
+      "comment" : "Progress: daily fuel summary without targets (under 18).",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$lld of the last 30 days logged, averaging %2$@."
+          }
+        }
+      }
+    },
+    "%lld of the last 30 days logged, averaging %@. ^[%lld day](inflect: true) in your calorie range." : {
+      "comment" : "Progress: daily fuel summary with figures.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$lld of the last 30 days logged, averaging %2$@. ^[%3$lld day](inflect: true) in your calorie range."
+          }
+        }
+      }
+    },
+    "%lld of the last 30 days logged." : {
+      "comment" : "Progress: daily fuel summary without targets, in numbers-light mode."
+    },
+    "%lld of the last 30 days logged. ^[%lld day](inflect: true) in your calorie range." : {
+      "comment" : "Progress: daily fuel summary in numbers-light mode.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$lld of the last 30 days logged. ^[%2$lld day](inflect: true) in your calorie range."
+          }
+        }
+      }
+    },
+    "%lld weeks on rhythm so far" : {
+      "comment" : "Cumulative weeks that reached the rhythm goal. Never shown as a streak."
+    },
+    "1 entry" : {
+      "comment" : "Number of logged entries, singular."
+    },
+    "1 entry logged" : {
+      "comment" : "Fuel card without figures, one entry."
+    },
+    "1 item" : {
+      "comment" : "Number of foods in a saved meal, singular."
+    },
+    "1 to 3 years of regular training" : {
+      "comment" : "Training experience detail."
+    },
+    "1 week on rhythm so far" : {
+      "comment" : "Cumulative weeks that reached the rhythm goal, when there is one."
+    },
+    "1.5×" : {
+      "comment" : "One and a half portions of a meal."
+    },
+    "2×" : {
+      "comment" : "Two portions of a saved meal."
+    },
+    "A day with %lld or more entries and at least %@ of its target counts on its own." : {
+      "comment" : "Footer when the day is not marked (02 §3.3 presumed complete).",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "A day with %1$lld or more entries and at least %2$@ of its target counts on its own."
+          }
+        }
+      }
+    },
+    "A day with %lld or more entries counts on its own." : {
+      "comment" : "Footer when the day is not marked, without targets (under 18)."
+    },
+    "A deload, an injury or a competition." : {
+      "comment" : "Explains the unusual training day tag."
+    },
+    "A liquid, such as milk or a shake" : {
+
+    },
+    "A meal or recipe uses this food, so it stays per 100 g or per unit as it is. To switch, create a new food." : {
+      "comment" : "Food editor: the basis cannot change while a meal or recipe uses the food."
+    },
+    "A meal or recipe uses this food, so its values stay per 100 g or per unit as they are. To switch, create a new food." : {
+      "comment" : "Food editor footer: why the basis picker cannot be changed."
+    },
+    "A new supplement or a big change in what you eat. The scale gets time to settle." : {
+      "comment" : "Explains the routine change day tag in one line. The app never comments on it."
+    },
+    "A partial day is left out of intake averages." : {
+      "comment" : "Footer when the day is marked partial."
+    },
+    "A quick check first" : {
+      "comment" : "Doctor prompt title: low BMI."
+    },
+    "A rate appears once there are weigh-ins at least 5 days apart in the last 2 weeks." : {
+
+    },
+    "A steady weekly gain. Once your trend is settled, it is checked against this band." : {
+      "comment" : "Reason for the weekly gain band."
+    },
+    "A topper, such as peanut butter, honey or oil" : {
+
+    },
+    "A typical week" : {
+
+    },
+    "About" : {
+
+    },
+    "About %@ meals to go" : {
+      "comment" : "Numbers-light fuel card. The argument is a spelled-out number of meals, like two."
+    },
+    "About a snack to go" : {
+      "comment" : "Numbers-light fuel card: what is left is less than half a meal."
+    },
+    "About one meal to go" : {
+      "comment" : "Numbers-light fuel card: one meal is left."
+    },
+    "About you" : {
+
+    },
+    "About, safety and not medical advice" : {
+
+    },
+    "Above your calorie range on average" : {
+      "comment" : "Progress, numbers-light: the week's average is above the range."
+    },
+    "Add" : {
+
+    },
+    "Add a food" : {
+
+    },
+    "Add an ingredient" : {
+
+    },
+    "Add at least one food." : {
+      "comment" : "Meal and recipe editors: there are no foods yet."
+    },
+    "Add at least one ingredient." : {
+      "comment" : "Recipe editor: no ingredients."
+    },
+    "Add ingredients and the cooked weight or servings to see the food this makes." : {
+
+    },
+    "Add the starter meals" : {
+      "comment" : "Meals choice."
+    },
+    "All foods" : {
+
+    },
+    "All set" : {
+
+    },
+    "Already imported" : {
+
+    },
+    "Amount" : {
+      "comment" : "Label of the quantity field when logging a food."
+    },
+    "Amount in %@" : {
+      "comment" : "VoiceOver label of a quantity field, like Amount in grams or Amount in egg."
+    },
+    "Amount of %@" : {
+
+    },
+    "Amount of %@, %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Amount of %1$@, %2$@"
+          }
+        }
+      }
+    },
+    "An estimate. Protein, carbs and fat are optional." : {
+      "comment" : "Footer when editing a quick add."
+    },
+    "Another food already has this name. Try a different one." : {
+      "comment" : "Library editors: a food or recipe name is already used."
+    },
+    "Average weight %@" : {
+      "comment" : "Progress: a week's average weight."
+    },
+    "Averages use only the days with something logged." : {
+
+    },
+    "Back to today" : {
+      "comment" : "Returns Today to the current day."
+    },
+    "Back up now" : {
+
+    },
+    "Backup" : {
+
+    },
+    "Backup folder saved." : {
+      "comment" : "Shown after choosing a backup folder."
+    },
+    "Backup saved as %@." : {
+      "comment" : "Backup result. The argument is a file name."
+    },
+    "Backups are plain JSON files. Anyone with access to the folder you choose can read them. MuscleTrack backs up weekly and before target changes and imports, and keeps the newest 8." : {
+
+    },
+    "Bars show each logged day. The soft band is your calorie range." : {
+
+    },
+    "Batch recipes" : {
+
+    },
+    "Before you start" : {
+
+    },
+    "Below your calorie range on average" : {
+      "comment" : "Progress, numbers-light: the week's average is below the range."
+    },
+    "Both questions are optional. Your answers stay on this iPhone, and in exports or backups you make." : {
+      "comment" : "Onboarding questions intro."
+    },
+    "Breakfast, lunch, a snack, dinner and an evening snack, each logged with one tap. Change them any time in the Food tab." : {
+      "comment" : "Starter meals detail."
+    },
+    "Brings in foods, meals, your log, weigh-ins and targets from data.db." : {
+
+    },
+    "Build my own" : {
+      "comment" : "Meals choice."
+    },
+    "Build your meals in the Food tab whenever you're ready." : {
+      "comment" : "Onboarding done, after choosing to build meals."
+    },
+    "Calorie target lowered" : {
+      "comment" : "Target history, numbers-light."
+    },
+    "Calorie target raised" : {
+      "comment" : "Target history, numbers-light."
+    },
+    "Calories" : {
+      "comment" : "Quick add field: energy, required.\nTarget name."
+    },
+    "Calories, highest" : {
+      "comment" : "Top of the calorie range."
+    },
+    "Calories, lowest" : {
+      "comment" : "Bottom of the calorie range."
+    },
+    "Cancel" : {
+      "comment" : "Closes a sheet without saving."
+    },
+    "Carbs" : {
+      "comment" : "Nutrient name.\nTarget name."
+    },
+    "Carbs (optional)" : {
+      "comment" : "Quick add field."
+    },
+    "Categories" : {
+
+    },
+    "Change" : {
+
+    },
+    "Change targets" : {
+
+    },
+    "Changed by you" : {
+      "comment" : "Target history: source."
+    },
+    "Changed in Settings" : {
+      "comment" : "Reason shown in target history."
+    },
+    "Changing these does not change your targets. Change them in Targets and band." : {
+
+    },
+    "Check the amount for %@: it needs to be more than zero." : {
+      "comment" : "Meal and recipe editors: one amount is zero or not a number. The argument is the food's name."
+    },
+    "Check the carbs: they need to be a number of 0 or more." : {
+      "comment" : "Food editor: the carbs field is not a number."
+    },
+    "Check the energy: it needs to be a number of 0 or more." : {
+      "comment" : "Food editor: the kcal field is not a number."
+    },
+    "Check the fat: it needs to be a number of 0 or more." : {
+      "comment" : "Food editor: the fat field is not a number."
+    },
+    "Check the height and weight, or leave them empty, to continue." : {
+      "comment" : "Onboarding: Continue pressed with a height or weight out of range."
+    },
+    "Check the numbers: each needs to be 0 or more." : {
+      "comment" : "Library editors: negative or unreadable macros."
+    },
+    "Check the protein: it needs to be a number of 0 or more." : {
+      "comment" : "Food editor: the protein field is not a number."
+    },
+    "Check the target numbers: each needs to be 0 or more." : {
+      "comment" : "Targets: negative or unreadable numbers."
+    },
+    "Check with your doctor" : {
+      "comment" : "Doctor prompt title: condition."
+    },
+    "Check-in day" : {
+
+    },
+    "Choose a backup folder first." : {
+      "comment" : "Backup result: no folder."
+    },
+    "Choose a file" : {
+
+    },
+    "Choose a folder" : {
+
+    },
+    "Choose a food" : {
+
+    },
+    "Choose another file" : {
+
+    },
+    "Choose another folder" : {
+
+    },
+    "Choose data.db" : {
+
+    },
+    "Choose it here." : {
+
+    },
+    "Choose the folder again" : {
+
+    },
+    "Choose your daily life and training experience to continue." : {
+      "comment" : "Onboarding: Continue pressed with daily-life answers missing."
+    },
+    "Chosen" : {
+      "comment" : "Backup folder chosen, name unknown."
+    },
+    "Clears this mark." : {
+      "comment" : "VoiceOver hint on a selected day status."
+    },
+    "Close to your calorie range on average" : {
+      "comment" : "Progress, numbers-light: the week's average is just outside the range."
+    },
+    "Coach" : {
+      "comment" : "Source of a target change."
+    },
+    "Coach suggestion you approved" : {
+      "comment" : "Target history: source."
+    },
+    "Coaching and display" : {
+
+    },
+    "Coming in phase 3" : {
+
+    },
+    "Continue" : {
+      "comment" : "Onboarding button."
+    },
+    "Cook once, log all week: enter the ingredients and the cooked weight, and get a food per 100 g." : {
+
+    },
+    "Cooked weight" : {
+
+    },
+    "Copied %@" : {
+      "comment" : "Undo toast after copying a whole day. The argument is the source day.\nUndo toast after copying one meal group. The argument is the meal's name."
+    },
+    "Copies go to %@." : {
+      "comment" : "Footer of the copy sheet. The argument is the day copies go to."
+    },
+    "Copies go to %@. Undo is offered." : {
+      "comment" : "Footer under Copy the whole day. The argument is the day copies go to."
+    },
+    "Copies go to this day. Choose another one." : {
+      "comment" : "Earlier day: the chosen day is the day copies go to."
+    },
+    "Copies this meal group." : {
+      "comment" : "VoiceOver hint on a meal group to copy."
+    },
+    "Copy a day" : {
+      "comment" : "Opens the list of recent days to copy from.\nTitle of the copy a day sheet."
+    },
+    "Copy data.db to iCloud Drive, or AirDrop it to this iPhone." : {
+
+    },
+    "Copy the whole day" : {
+      "comment" : "Copies every entry of a past day."
+    },
+    "Create your meals in the Food tab after setup." : {
+      "comment" : "Build my own detail."
+    },
+    "Current targets" : {
+
+    },
+    "Daily fuel" : {
+      "comment" : "Audio graph title."
+    },
+    "Daily fuel, last 30 days" : {
+
+    },
+    "Daily life" : {
+
+    },
+    "Daily targets" : {
+
+    },
+    "Dairy" : {
+      "comment" : "Food exclusion category."
+    },
+    "Data" : {
+
+    },
+    "Date" : {
+      "comment" : "Audio graph axis."
+    },
+    "Dates" : {
+
+    },
+    "Day" : {
+
+    },
+    "Day marked complete" : {
+      "comment" : "The day's log is marked complete."
+    },
+    "Day starts at" : {
+
+    },
+    "Day to copy" : {
+      "comment" : "Label of the calendar under Earlier day."
+    },
+    "Days inside a range count as on target." : {
+
+    },
+    "Days logged: %lld" : {
+      "comment" : "Progress: how many days of the week the averages use."
+    },
+    "Delete" : {
+      "comment" : "Swipe action that deletes a logged entry."
+    },
+    "Delete all data" : {
+
+    },
+    "Delete all data?" : {
+
+    },
+    "Delete entry" : {
+      "comment" : "Deletes a logged entry. Undo is offered."
+    },
+    "Desk job, lifting about 3 times a week" : {
+      "comment" : "Activity level situation."
+    },
+    "Desk job, little training so far" : {
+      "comment" : "Activity level situation."
+    },
+    "Developer" : {
+
+    },
+    "Do you have a medical condition that affects eating or weight?" : {
+      "comment" : "Optional question that leads to a doctor prompt (06)."
+    },
+    "Done" : {
+
+    },
+    "Dots: each weigh-in" : {
+
+    },
+    "Down %@" : {
+      "comment" : "Target history: calorie target lowered by."
+    },
+    "Each amount needs to be more than zero." : {
+      "comment" : "Meal and recipe editors: a component amount is zero or not a number."
+    },
+    "Each recipe is also a food in My foods, ready to log and to use in meals." : {
+
+    },
+    "Earlier day" : {
+      "comment" : "Title of the screen to copy any past day."
+    },
+    "Earlier day…" : {
+      "comment" : "Copy a day sheet: choose any past day in a calendar."
+    },
+    "Easy to add on top" : {
+
+    },
+    "Easy to drink" : {
+
+    },
+    "Eat enough to grow, one small change at a time." : {
+
+    },
+    "Eating and health" : {
+
+    },
+    "Eating and health questions" : {
+
+    },
+    "Edit batch recipe" : {
+
+    },
+    "Edit food" : {
+
+    },
+    "Edit meal" : {
+
+    },
+    "Edit this time" : {
+      "comment" : "Long-press menu item: change a meal for this log only."
+    },
+    "Energy" : {
+
+    },
+    "Enter a weight between %@ and %@." : {
+      "comment" : "Weigh-in sheet: the weight is missing or outside the accepted range.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Enter a weight between %1$@ and %2$@."
+          }
+        }
+      }
+    },
+    "Enter the cooked weight or the number of servings." : {
+      "comment" : "Recipe editor: no valid cooked weight or serving count."
+    },
+    "Enter the energy in kcal. Use 0 for foods without any." : {
+      "comment" : "Food editor: the kcal field is empty."
+    },
+    "Enter the year you were born to continue." : {
+      "comment" : "Onboarding: Continue pressed without a valid year of birth."
+    },
+    "Enter your height, weight and sex to continue." : {
+      "comment" : "Onboarding: Continue pressed with body answers missing."
+    },
+    "Estimate" : {
+      "comment" : "Marks a quick add, which is an estimate (F24)."
+    },
+    "Every change is kept here with its reason." : {
+
+    },
+    "Every log entry, for a spreadsheet" : {
+
+    },
+    "Every weigh-in, for a spreadsheet" : {
+
+    },
+    "Everything (JSON)" : {
+
+    },
+    "Everything in this file is already in MuscleTrack, so there is nothing new to import." : {
+
+    },
+    "Experienced" : {
+      "comment" : "Training experience option."
+    },
+    "Experienced lifters often gain more slowly. A band in percent of body weight may suit you better; you can choose it here or later in Settings." : {
+      "comment" : "One-line hint for advanced lifters (02 §2)."
+    },
+    "Export" : {
+
+    },
+    "Export and import" : {
+
+    },
+    "Export first" : {
+
+    },
+    "Exports are plain files. Anyone who can open a file can read your log, weigh-ins and targets, so share them only with people and places you trust." : {
+
+    },
+    "Fastest" : {
+      "comment" : "Upper end of the weekly gain band."
+    },
+    "Fat" : {
+      "comment" : "Nutrient name.\nTarget name."
+    },
+    "Fat (optional)" : {
+      "comment" : "Quick add field."
+    },
+    "Fat, highest" : {
+      "comment" : "Top of the fat range."
+    },
+    "Fat, lowest" : {
+      "comment" : "Bottom of the fat range."
+    },
+    "Favourite" : {
+
+    },
+    "Favourite. %@" : {
+      "comment" : "VoiceOver, food rows: a favourite food. The argument is the basis and values."
+    },
+    "Favourites" : {
+      "comment" : "Log sheet section of foods marked as favourite."
+    },
+    "Female" : {
+      "comment" : "Sex option."
+    },
+    "Five simple meals you can log with one tap." : {
+      "comment" : "Onboarding meals summary without targets."
+    },
+    "Flag: a target change" : {
+
+    },
+    "Folder" : {
+
+    },
+    "Food" : {
+
+    },
+    "Food data from Open Food Facts will be credited here once barcode lookup arrives." : {
+      "comment" : "About: placeholder for the Open Food Facts attribution."
+    },
+    "Food log (CSV)" : {
+
+    },
+    "Foods" : {
+      "comment" : "Log sheet section of search results."
+    },
+    "Foods, meals, recipes, log, weigh-ins, targets and settings" : {
+
+    },
+    "For example, 1995" : {
+
+    },
+    "For example, breakfast" : {
+
+    },
+    "For example, chilli batch" : {
+
+    },
+    "For example, dairy" : {
+
+    },
+    "For example, egg or slice" : {
+
+    },
+    "For example, rolled oats" : {
+
+    },
+    "For late eaters: food logged before this time counts for the day before." : {
+
+    },
+    "For your height and weight, it's a good idea to talk with a doctor before changing how you eat." : {
+      "comment" : "Doctor prompt (06): BMI under 18.5."
+    },
+    "From %@" : {
+      "comment" : "Target history: the day a set of targets took effect."
+    },
+    "Fuel" : {
+      "comment" : "Audio graph axis: energy eaten.\nAudio graph series: energy eaten per day."
+    },
+    "Fuel to go" : {
+      "comment" : "VoiceOver label of the big number."
+    },
+    "Fuelled for today" : {
+      "comment" : "Fuel card headline once the target is reached."
+    },
+    "Get started" : {
+      "comment" : "Onboarding welcome button."
+    },
+    "Give it a name." : {
+      "comment" : "Library editors: the name is empty.\nMeal and recipe editors: the name is empty."
+    },
+    "Give the food a name." : {
+      "comment" : "Food editor: the name is empty."
+    },
+    "Go back and check your answers to continue." : {
+      "comment" : "Onboarding: Continue pressed before targets could be proposed."
+    },
+    "Good to see you. Start with one meal." : {
+      "comment" : "Today after a few days without entries (03 Voice). Never about streaks."
+    },
+    "Got it" : {
+      "comment" : "Dismisses a doctor prompt."
+    },
+    "Grams per unit" : {
+
+    },
+    "Grams per unit needs to be more than zero, or left empty." : {
+      "comment" : "Food editor: grams per unit is zero, negative or not a number."
+    },
+    "Have you been treated for or worried about an eating disorder?" : {
+      "comment" : "Optional screening question (06). Answers: Yes, No, Skip."
+    },
+    "Height" : {
+      "comment" : "Onboarding field."
+    },
+    "Height and weight" : {
+
+    },
+    "Height in centimetres" : {
+      "comment" : "VoiceOver label."
+    },
+    "Height, cm" : {
+      "comment" : "Settings field."
+    },
+    "Height, feet" : {
+      "comment" : "Onboarding field.\nSettings field.\nVoiceOver label."
+    },
+    "Height, inches" : {
+      "comment" : "Onboarding field.\nSettings field.\nVoiceOver label."
+    },
+    "Hide numbers on Lock Screen" : {
+
+    },
+    "History" : {
+
+    },
+    "Imperial (lb, ft, in)" : {
+      "comment" : "Unit system option."
+    },
+    "Import" : {
+      "comment" : "Source of a target change."
+    },
+    "Import from the CLI" : {
+
+    },
+    "Import from the command-line app" : {
+
+    },
+    "Import without a backup" : {
+
+    },
+    "Imported" : {
+
+    },
+    "Imported from the command-line app" : {
+      "comment" : "Reason shown in target history.\nTarget history: source."
+    },
+    "Imported targets kept. You can change them in Settings at any time." : {
+      "comment" : "Onboarding targets step after a CLI import."
+    },
+    "Importing…" : {
+
+    },
+    "In Finder, choose Go, then Go to Folder, and enter ~/.muscletrack." : {
+
+    },
+    "In this file" : {
+
+    },
+    "In your calorie range on average" : {
+      "comment" : "Progress, numbers-light: the week's average is in range."
+    },
+    "Ingredients" : {
+
+    },
+    "Keep" : {
+
+    },
+    "Kilograms a week" : {
+      "comment" : "Band mode option."
+    },
+    "Largest add-on portion" : {
+
+    },
+    "Last backup" : {
+
+    },
+    "Last time %@" : {
+      "comment" : "Recent food detail: the amount logged last time, like Last time 150 g."
+    },
+    "Last weigh-in: %@ on %@." : {
+      "comment" : "Onboarding: an older weigh-in, not pre-filled. Arguments: weight and a date.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Last weigh-in: %1$@ on %2$@."
+          }
+        }
+      }
+    },
+    "Later" : {
+      "comment" : "Meals choice."
+    },
+    "Latest weigh-in: %@." : {
+
+    },
+    "Left out of intake averages. Neutral for your weekly rhythm." : {
+      "comment" : "Explains the sick day tag.\nExplains the travelling day tag."
+    },
+    "Light to eat" : {
+
+    },
+    "Line: the smoothed trend" : {
+
+    },
+    "Log" : {
+      "comment" : "Logs the food with the typed quantity.\nLogs the meal with the changed quantities.\nLogs the quick add.\nTitle of the Log sheet."
+    },
+    "Log %@" : {
+      "comment" : "Long-press menu item on a saved meal. The argument is like ½× or 2×."
+    },
+    "Log a double portion" : {
+      "comment" : "VoiceOver: the 2× meal option."
+    },
+    "Log a half portion" : {
+      "comment" : "VoiceOver: the ½× meal option."
+    },
+    "Log entries" : {
+
+    },
+    "Log food" : {
+
+    },
+    "Log one and a half portions" : {
+      "comment" : "VoiceOver: the 1.5× meal option."
+    },
+    "Log your first meal" : {
+      "comment" : "Finishes onboarding and opens the Log sheet.\nFirst day on Today: the first thing to do."
+    },
+    "Log your first meal." : {
+
+    },
+    "Logged" : {
+      "comment" : "VoiceOver label of the day's total.\nVoiceOver: this saved meal is logged on the day shown."
+    },
+    "Logged on this day" : {
+      "comment" : "Header of a past day's entries."
+    },
+    "Logged today" : {
+      "comment" : "Header of today's entries."
+    },
+    "Logging to %@" : {
+      "comment" : "Log sheet banner when entries go to a past day. The argument is a date."
+    },
+    "Logs this meal. Touch and hold for portions." : {
+      "comment" : "VoiceOver hint on a saved meal button.\nVoiceOver hint on a saved meal in the Log sheet."
+    },
+    "Male" : {
+      "comment" : "Sex option."
+    },
+    "Mark day complete" : {
+      "comment" : "Marks the day's log as complete."
+    },
+    "Marked as partial" : {
+      "comment" : "The day's log is marked partial."
+    },
+    "Marker" : {
+
+    },
+    "Meal" : {
+      "comment" : "Group title for a logged meal without a name."
+    },
+    "Meal total" : {
+
+    },
+    "Meals" : {
+      "comment" : "Header of the saved meal buttons on Today."
+    },
+    "Meals log every food in one tap from Today and the Log sheet." : {
+
+    },
+    "Metric (kg, cm)" : {
+      "comment" : "Unit system option."
+    },
+    "Midnight" : {
+      "comment" : "Day start option: 00:00."
+    },
+    "More than 3 years of regular training" : {
+      "comment" : "Training experience detail."
+    },
+    "Move down" : {
+
+    },
+    "Move up" : {
+
+    },
+    "MuscleTrack" : {
+
+    },
+    "MuscleTrack can't open your data right now" : {
+
+    },
+    "MuscleTrack couldn't open that file. If it is in iCloud Drive, wait until it has finished downloading, then choose it again." : {
+      "comment" : "CLI import: the file could not be opened."
+    },
+    "MuscleTrack is made for adults who want to gain. It never suggests skipping meals or eating less of a food, and it has no body photos, ratings or streaks. If tracking food starts to feel stressful, turn on numbers-light mode or pause coaching, and consider talking to someone you trust or a professional." : {
+      "comment" : "The safety note in Settings, About."
+    },
+    "MuscleTrack is not medical advice. It helps you log food and estimates starting targets from general formulas. It does not diagnose or treat anything, and it does not replace a doctor or a dietitian. If you have a medical condition, are unsure whether gaining weight is right for you, or eating feels hard in a way that worries you, please talk to a professional." : {
+      "comment" : "The plain not-medical-advice statement (06), shown from onboarding and Settings."
+    },
+    "MuscleTrack only reads the file, so the command-line app keeps working. Importing the same file again adds nothing twice." : {
+
+    },
+    "MuscleTrack saves a backup of your current data first. Foods you already have are kept as they are." : {
+
+    },
+    "My foods" : {
+
+    },
+    "My weight swings with a monthly cycle" : {
+
+    },
+    "Name" : {
+
+    },
+    "Name (optional)" : {
+      "comment" : "Quick add field: what was eaten, such as Restaurant."
+    },
+    "Name the unit, for example egg or slice." : {
+      "comment" : "Food editor: a per-unit food without a unit name."
+    },
+    "Never suggest" : {
+
+    },
+    "New batch recipe" : {
+
+    },
+    "New category" : {
+
+    },
+    "New food" : {
+      "comment" : "Log sheet row: create a food, then log it."
+    },
+    "New meal" : {
+
+    },
+    "New to lifting" : {
+      "comment" : "Training experience option."
+    },
+    "Next day" : {
+      "comment" : "Shows the day after on Today."
+    },
+    "No" : {
+      "comment" : "Answer to an optional question."
+    },
+    "No backup made" : {
+
+    },
+    "No batch recipes yet" : {
+
+    },
+    "No days logged" : {
+      "comment" : "Progress: a week with no logs."
+    },
+    "No foods match “%@”. Quick add works without a food." : {
+      "comment" : "Log sheet search without results. The argument is the search text."
+    },
+    "No other days with entries in the last four weeks." : {
+      "comment" : "Copy a day sheet when there is nothing to copy."
+    },
+    "No saved meals yet" : {
+
+    },
+    "No saved meals yet. You can make them in the Food tab." : {
+      "comment" : "Log sheet when there are no saved meals."
+    },
+    "No third-party code. No accounts, ads, analytics or tracking." : {
+      "comment" : "About: dependencies and privacy."
+    },
+    "None yet" : {
+      "comment" : "Last backup: never."
+    },
+    "Not changed" : {
+
+    },
+    "Not chosen" : {
+      "comment" : "Backup folder: none chosen yet."
+    },
+    "Not medical advice" : {
+      "comment" : "Title of the plain not-medical-advice statement."
+    },
+    "Not saved" : {
+      "comment" : "Alert title when a log entry could not be saved."
+    },
+    "Not saved yet" : {
+
+    },
+    "Note" : {
+
+    },
+    "Nothing has been deleted. Try again, or close and reopen the app." : {
+
+    },
+    "Nothing logged in the last 30 days yet. Logged meals show up here." : {
+      "comment" : "Progress: daily fuel summary with no logged days."
+    },
+    "Nothing logged on this day." : {
+      "comment" : "A past day with no entries.\nEarlier day: the chosen day has no entries."
+    },
+    "Nothing logged yet" : {
+      "comment" : "Fuel card without figures, no entries."
+    },
+    "Nothing logged yet today." : {
+      "comment" : "Today with no entries."
+    },
+    "Nothing was removed. Please try again." : {
+      "comment" : "Delete all data failed before anything was removed."
+    },
+    "Numbers-light mode" : {
+
+    },
+    "Numbers-light mode is on, so the figures are hidden here." : {
+      "comment" : "Targets screen in numbers-light mode."
+    },
+    "OK" : {
+      "comment" : "Dismisses the not-saved alert."
+    },
+    "On my feet much of the day, or training 5 or more times a week" : {
+      "comment" : "Activity level situation."
+    },
+    "On your Mac, the command-line app keeps everything in one file: data.db in the hidden folder ~/.muscletrack." : {
+
+    },
+    "One weigh-in per day. You can add one for any of the last 7 days." : {
+
+    },
+    "Only the year. MuscleTrack is made for adults." : {
+
+    },
+    "Only the year. Targets and coaching are for adults." : {
+
+    },
+    "Opens the entry to change it." : {
+      "comment" : "VoiceOver hint on a logged entry."
+    },
+    "Opens the food to edit it." : {
+
+    },
+    "Opens the meal to edit it." : {
+
+    },
+    "Opens the recipe to edit it." : {
+
+    },
+    "Optional" : {
+
+    },
+    "Or one meal" : {
+      "comment" : "Header of the meal groups to copy."
+    },
+    "Other" : {
+      "comment" : "Group of logged entries that do not belong to a saved meal."
+    },
+    "Past log entries keep their values." : {
+
+    },
+    "Past log entries keep their values. Meals that use this food are not changed." : {
+
+    },
+    "Past the top of today's range." : {
+      "comment" : "Numbers-light fuel card past the calorie maximum. Neutral."
+    },
+    "Pause coaching" : {
+
+    },
+    "Per %@" : {
+      "comment" : "A food's values are given per unit. The argument is the unit, like egg."
+    },
+    "Per 100 g" : {
+      "comment" : "A food's values are given per 100 grams."
+    },
+    "Per serving" : {
+
+    },
+    "Per unit" : {
+
+    },
+    "Percent of body weight a week" : {
+      "comment" : "Band mode option."
+    },
+    "Physical work, plus regular training" : {
+      "comment" : "Activity level situation."
+    },
+    "Please try again." : {
+      "comment" : "Settings save failure message."
+    },
+    "Pounds a week" : {
+      "comment" : "Band mode option."
+    },
+    "Prefer not to say" : {
+      "comment" : "Sex option."
+    },
+    "Previous day" : {
+      "comment" : "Shows the day before on Today (backfill)."
+    },
+    "Profile and units" : {
+
+    },
+    "Progress" : {
+
+    },
+    "Protein" : {
+      "comment" : "Nutrient name.\nTarget name."
+    },
+    "Protein %@ · Carbs %@ · Fat %@" : {
+      "comment" : "Day totals without targets. Arguments are gram amounts.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Protein %1$@ · Carbs %2$@ · Fat %3$@"
+          }
+        }
+      }
+    },
+    "Protein %@, carbs %@, fat %@" : {
+      "comment" : "VoiceOver: day totals without targets.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Protein %1$@, carbs %2$@, fat %3$@"
+          }
+        }
+      }
+    },
+    "Protein (optional)" : {
+      "comment" : "Quick add field."
+    },
+    "Protein and fat use all the calories, so there is no room for carbs." : {
+
+    },
+    "Protein, carbs and fat add up to about %@, not %@. Labels can differ because of fibre or alcohol, so this is only worth a quick check." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Protein, carbs and fat add up to about %1$@, not %2$@. Labels can differ because of fibre or alcohol, so this is only worth a quick check."
+          }
+        }
+      }
+    },
+    "Protein, highest" : {
+      "comment" : "Top of the protein range."
+    },
+    "Protein, lowest" : {
+      "comment" : "Bottom of the protein range."
+    },
+    "Prototype defaults" : {
+      "comment" : "Reason shown in target history."
+    },
+    "Quick add" : {
+      "comment" : "Log sheet row: log calories without a food.\nName shown for a quick add without a name.\nTitle of the quick add form."
+    },
+    "Quick add logged" : {
+      "comment" : "Undo toast after a quick add."
+    },
+    "Range %@ to %@" : {
+      "comment" : "A target's range, like Range 3,100 to 3,400 kcal.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Range %1$@ to %2$@"
+          }
+        }
+      }
+    },
+    "Range high" : {
+
+    },
+    "Range low" : {
+
+    },
+    "Ranges" : {
+
+    },
+    "Rate over the last %lld days: %@ a week. Early estimate." : {
+      "comment" : "Progress: the early weight rate. Arguments: the window in days, and the signed rate with its unit, like +0.30 kg.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Rate over the last %1$lld days: %2$@ a week. Early estimate."
+          }
+        }
+      }
+    },
+    "Reading the file…" : {
+
+    },
+    "Recent days" : {
+      "comment" : "Header of the list of days to copy from."
+    },
+    "Recent foods" : {
+      "comment" : "Log sheet section of foods logged recently."
+    },
+    "Remove" : {
+
+    },
+    "Remove %@" : {
+
+    },
+    "Remove %@?" : {
+
+    },
+    "Remove from favourites" : {
+
+    },
+    "Remove from my foods" : {
+
+    },
+    "Remove this food?" : {
+
+    },
+    "Remove this meal" : {
+
+    },
+    "Removing a food never changes past log entries: they keep their own values." : {
+
+    },
+    "Replaces %@ from %@." : {
+      "comment" : "Weigh-in sheet: the day already has a weigh-in. Arguments: its weight with unit, and the time it was taken.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Replaces %1$@ from %2$@."
+          }
+        }
+      }
+    },
+    "Restore" : {
+      "comment" : "Source of a target change."
+    },
+    "Restored from a backup" : {
+      "comment" : "Target history: source."
+    },
+    "Results" : {
+
+    },
+    "Rhythm and days" : {
+
+    },
+    "Rhythm counts days you log completely. The other days are rest days by design." : {
+
+    },
+    "Routine change" : {
+      "comment" : "Day tag: a new supplement or a diet change.\nProgress chart marker: a routine change."
+    },
+    "Rows left out because their date couldn't be read: %lld." : {
+
+    },
+    "Safety" : {
+
+    },
+    "Save" : {
+      "comment" : "Saves a changed log entry."
+    },
+    "Save a meal you eat often, and it logs in one tap." : {
+
+    },
+    "Save it anyway?" : {
+
+    },
+    "Saved as an estimate. Protein, carbs and fat are optional." : {
+      "comment" : "Footer of the quick add form."
+    },
+    "Saved meals" : {
+      "comment" : "Log sheet section of saved meals."
+    },
+    "Search foods" : {
+      "comment" : "Prompt of the food search in the Log sheet."
+    },
+    "Series" : {
+
+    },
+    "Servings" : {
+
+    },
+    "Servings: %@" : {
+      "comment" : "Recipe rows: the number of servings the batch makes, like Servings: 4."
+    },
+    "Set starting targets" : {
+
+    },
+    "Set up during onboarding" : {
+      "comment" : "Target history: source."
+    },
+    "Settings" : {
+
+    },
+    "Settings can leave a whole category out of suggestions." : {
+
+    },
+    "Setup" : {
+      "comment" : "Source of a target change."
+    },
+    "Setup takes about two minutes. Everything stays on this iPhone, and in exports or backups you make." : {
+
+    },
+    "Sex" : {
+
+    },
+    "Show targets" : {
+
+    },
+    "Show the numbers" : {
+
+    },
+    "Shown in your target history." : {
+
+    },
+    "Shows meals and gauges without calorie figures." : {
+
+    },
+    "Sick" : {
+      "comment" : "Day tag."
+    },
+    "Sick day" : {
+      "comment" : "Progress chart marker: a day tagged sick."
+    },
+    "Silences every coach prompt. Logging keeps working." : {
+
+    },
+    "Skip" : {
+      "comment" : "Answer to an optional question: no answer."
+    },
+    "Slowest" : {
+      "comment" : "Lower end of the weekly gain band."
+    },
+    "Some data could not be deleted" : {
+      "comment" : "Delete all data stopped partway: title."
+    },
+    "Some data was removed. Try again to remove the rest." : {
+      "comment" : "Delete all data stopped partway."
+    },
+    "Some experience" : {
+      "comment" : "Training experience option."
+    },
+    "Split the batch into equal servings. You get a food per serving." : {
+
+    },
+    "Starting targets" : {
+
+    },
+    "Starting targets from setup" : {
+      "comment" : "Reason shown in target history."
+    },
+    "Starting targets set in Settings" : {
+      "comment" : "Reason shown in target history."
+    },
+    "Tag day" : {
+      "comment" : "Opens the day tags.\nTitle of the day tag sheet."
+    },
+    "Tags stay on this phone. They explain the scale and the week; nothing is judged." : {
+      "comment" : "Footer of the day tag sheet (02 §3.4: private context, never judged)."
+    },
+    "Tap Log food at the bottom of Today whenever you eat. Saved meals log in one tap, and every entry can be undone." : {
+
+    },
+    "Tap a meal below to log it." : {
+      "comment" : "First day on Today, after what the saved meals add up to."
+    },
+    "Target change" : {
+
+    },
+    "Target changes" : {
+
+    },
+    "Targets" : {
+
+    },
+    "Targets and band" : {
+
+    },
+    "Targets and coaching start once we can confirm you're 18." : {
+      "comment" : "Settings row shown instead of targets when the person may be under 18 (06)."
+    },
+    "Thank you for telling us. An app that tracks food may not be right for you at the moment, and talking to a doctor or an eating-disorder specialist can help. If you continue, calorie figures are hidden (numbers-light mode, which you can change) and the coach won't change your targets." : {
+      "comment" : "Shown after a yes to the eating-disorder screening question (06)."
+    },
+    "Thanks. Please check with your doctor before following targets from this app." : {
+      "comment" : "Shown after a yes to the medical-condition question."
+    },
+    "That couldn't be saved just now. Try again." : {
+      "comment" : "Library editors: an unexpected error while saving."
+    },
+    "That database comes from a newer version of the command-line app than this app can read yet. Nothing was changed." : {
+      "comment" : "CLI import: the database schema is newer than supported."
+    },
+    "That database isn't from the MuscleTrack command-line app. Choose data.db from the .muscletrack folder." : {
+      "comment" : "CLI import: a database without the command-line app's tables."
+    },
+    "That file isn't a MuscleTrack database, or it is damaged. Choose data.db from the command-line app." : {
+      "comment" : "CLI import: not a SQLite database."
+    },
+    "That folder could not be used. Try another one." : {
+      "comment" : "Shown when a chosen backup folder cannot be bookmarked."
+    },
+    "That's %@ from your recent weigh-ins." : {
+      "comment" : "Weigh-in sheet: the new weight is far from the recent ones. The argument is the distance with its unit."
+    },
+    "The backup could not be created. Try again later." : {
+      "comment" : "Backup status: exporting the data did not work."
+    },
+    "The backup could not be saved in the folder. Check that it still exists and has space." : {
+      "comment" : "Backup status: writing the file did not work."
+    },
+    "The backup couldn't be saved, so no backup was made. You can import without a backup, or cancel and try later." : {
+      "comment" : "CLI import: the backup failed."
+    },
+    "The backup did not complete. Try again, or choose another folder." : {
+      "comment" : "Backup result: an unknown failure."
+    },
+    "The backup folder can't be reached any more, so no backup was made. Choose the folder again in Settings, or import without a backup." : {
+      "comment" : "CLI import: the backup folder bookmark is stale."
+    },
+    "The backup folder is no longer available. Choose it again." : {
+      "comment" : "Backup status: the saved folder cannot be found or opened."
+    },
+    "The backup was saved, but its status could not be recorded." : {
+      "comment" : "Backup status: saving the status did not work."
+    },
+    "The backup was saved, but older backups could not be removed." : {
+      "comment" : "Backup status: rotation did not work."
+    },
+    "The change could not be saved" : {
+
+    },
+    "The coach leaves this food out of its options." : {
+
+    },
+    "The coach uses these to suggest small additions that are easy to get down." : {
+
+    },
+    "The coach waits for a longer trend. No cycle data is read or stored." : {
+
+    },
+    "The coach won't suggest foods in these groups." : {
+
+    },
+    "The export couldn't be prepared just now. Try again in a moment." : {
+
+    },
+    "The import couldn't be finished. Nothing was changed. Try again in a moment." : {
+      "comment" : "CLI import: an unexpected error."
+    },
+    "The import is done." : {
+
+    },
+    "The largest portion needs to be more than zero, or left empty." : {
+      "comment" : "Food editor: the largest add-on portion is zero, negative or not a number."
+    },
+    "The last backup did not complete. Try again, or choose another folder." : {
+      "comment" : "Backup status: an unknown failure."
+    },
+    "The meals cover about half of your daily target." : {
+      "comment" : "Numbers-light meal summary."
+    },
+    "The meals cover most of your daily target." : {
+      "comment" : "Numbers-light meal summary."
+    },
+    "The meals cover part of your daily target." : {
+      "comment" : "Numbers-light meal summary."
+    },
+    "The meals cover your daily target." : {
+      "comment" : "Numbers-light meal summary."
+    },
+    "The meals give you a simple start." : {
+      "comment" : "Numbers-light meal summary."
+    },
+    "The rest of your calories. Carbs follow when you change the others." : {
+      "comment" : "Reason for the carbs target."
+    },
+    "The starter meals add up to about %@ of %@ kcal." : {
+      "comment" : "Onboarding meals summary. Arguments: about-figure and the calorie target.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "The starter meals add up to about %1$@ of %2$@ kcal."
+          }
+        }
+      }
+    },
+    "The targets could not be saved" : {
+
+    },
+    "The weigh-in couldn't be saved just now. Try again." : {
+      "comment" : "Weigh-in sheet: an unexpected error while saving."
+    },
+    "There are no targets yet. Starting targets come from your profile and your latest weight." : {
+      "comment" : "Targets screen when there are none (for example after turning 18)."
+    },
+    "There is no backup folder yet, so MuscleTrack can't save a copy of your current data first. You can choose a folder in Settings, or import without a backup." : {
+      "comment" : "CLI import: no backup folder is set up."
+    },
+    "This changes the meal for this log only. The saved meal stays the same. Set an item to 0 to leave it out." : {
+      "comment" : "Footer of the Edit this time sheet."
+    },
+    "This day" : {
+      "comment" : "Header of the day's status, tags and actions on Today."
+    },
+    "This day counts toward your weekly rhythm." : {
+      "comment" : "Footer when the day is marked complete."
+    },
+    "This day is partial" : {
+      "comment" : "Marks the day's log as partial."
+    },
+    "This food comes from a batch recipe. Change its name and values in Batch recipes." : {
+
+    },
+    "This removes every food, meal, log entry, weigh-in, target and setting from this iPhone. It can't be undone. Backup files in “%@” are not deleted." : {
+      "comment" : "Delete all data confirmation. The argument is the backup folder's name."
+    },
+    "This removes every food, meal, log entry, weigh-in, target and setting from this iPhone. It can't be undone. Backup files you saved elsewhere are not deleted." : {
+      "comment" : "Delete all data confirmation, no backup folder chosen."
+    },
+    "This time" : {
+      "comment" : "Label of the total of an edited meal."
+    },
+    "This week" : {
+      "comment" : "Header of the weekly rhythm on Today.\nProgress: the current week's row."
+    },
+    "Today" : {
+      "comment" : "Title of the Today screen for the current day.\nWeigh-in date picker: today."
+    },
+    "Today's weight is saved as your first weigh-in." : {
+
+    },
+    "Training experience" : {
+
+    },
+    "Travel day" : {
+      "comment" : "Progress chart marker: a day tagged travelling."
+    },
+    "Travelling" : {
+      "comment" : "Day tag."
+    },
+    "Trend" : {
+      "comment" : "Audio graph series: the smoothed weight."
+    },
+    "Try again" : {
+
+    },
+    "Two questions" : {
+
+    },
+    "Type an amount above zero." : {
+      "comment" : "Shown under the quantity field when the amount cannot be logged."
+    },
+    "Under a year of regular training" : {
+      "comment" : "Training experience detail."
+    },
+    "Unit" : {
+
+    },
+    "Units" : {
+
+    },
+    "Unusual training" : {
+      "comment" : "Day tag: deload, injury or competition.\nProgress chart marker: unusual training day."
+    },
+    "Up %@" : {
+      "comment" : "Target history: calorie target raised by."
+    },
+    "Use Log food to add what you eat." : {
+      "comment" : "First day on Today when there are no saved meals yet."
+    },
+    "Used only to estimate your energy needs." : {
+
+    },
+    "Uses your height, age, sex and daily life from Profile and units." : {
+
+    },
+    "Values are given" : {
+
+    },
+    "Version" : {
+
+    },
+    "Viewing %@. New entries go to this day." : {
+      "comment" : "Banner on Today when a past day is shown. The argument is a date."
+    },
+    "Weekly averages" : {
+
+    },
+    "Weekly check-ins and plans will appear here." : {
+
+    },
+    "Weekly gain band" : {
+      "comment" : "Target name."
+    },
+    "Weekly rhythm goal" : {
+
+    },
+    "Weigh after waking and the bathroom, before eating or drinking." : {
+
+    },
+    "Weigh in" : {
+      "comment" : "Opens the weigh-in sheet."
+    },
+    "Weigh in on a few mornings to see your trend." : {
+
+    },
+    "Weigh the whole pot after cooking, without the pot. You get a food per 100 g." : {
+
+    },
+    "Weigh-in" : {
+
+    },
+    "Weigh-in replaced" : {
+      "comment" : "Toast after a weigh-in replaced the day's earlier one."
+    },
+    "Weigh-in saved" : {
+      "comment" : "Toast after a weigh-in."
+    },
+    "Weigh-ins" : {
+      "comment" : "Audio graph series: the raw weigh-ins."
+    },
+    "Weigh-ins (CSV)" : {
+
+    },
+    "Weigh-ins in the last 8 weeks: %lld." : {
+      "comment" : "Progress: weigh-in count when there is no trend yet."
+    },
+    "Weigh-ins in the last 8 weeks: %lld. The trend line went from %@ to %@." : {
+      "comment" : "Progress: weight chart summary. Arguments: weigh-in count, then the first and last trend values with units.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Weigh-ins in the last 8 weeks: %1$lld. The trend line went from %2$@ to %3$@."
+          }
+        }
+      }
+    },
+    "Weight" : {
+      "comment" : "Audio graph axis.\nOnboarding field."
+    },
+    "Weight in kilograms" : {
+      "comment" : "VoiceOver label."
+    },
+    "Weight in pounds" : {
+      "comment" : "VoiceOver label."
+    },
+    "Weight trend" : {
+      "comment" : "Audio graph title."
+    },
+    "Weight, kg" : {
+
+    },
+    "Weight, lb" : {
+
+    },
+    "What it makes" : {
+
+    },
+    "When a backup folder is chosen, a backup is saved before the change." : {
+
+    },
+    "Where the file is" : {
+
+    },
+    "Why the change" : {
+
+    },
+    "Worth a chat with a doctor" : {
+      "comment" : "Doctor prompt title."
+    },
+    "Year of birth" : {
+
+    },
+    "Yes" : {
+      "comment" : "Answer to an optional question."
+    },
+    "Yesterday" : {
+      "comment" : "Title of the Today screen when viewing the day before.\nWeigh-in date picker: yesterday."
+    },
+    "Yield" : {
+
+    },
+    "You" : {
+      "comment" : "Source of a target change: the person."
+    },
+    "You can use MuscleTrack to log food and meals. Targets and coaching start once we can confirm you're 18, from January %@." : {
+      "comment" : "Shown when the birth year does not confirm the person is 18 (06). Never a judgement. The argument is a year, like 2029."
+    },
+    "You likely use %@ a day. This adds %@ to give you room to grow." : {
+      "comment" : "Reason for the calorie target. Arguments: an energy like about 2,300 kcal, a percent.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "You likely use %1$@ a day. This adds %2$@ to give you room to grow."
+          }
+        }
+      }
+    },
+    "You mentioned a medical condition that affects eating or weight. Please check with your doctor before changing how you eat." : {
+      "comment" : "Doctor prompt (06): reported medical condition, no targets."
+    },
+    "You mentioned a medical condition that affects eating or weight. Please check with your doctor before following the targets in this app." : {
+      "comment" : "Doctor prompt (06): reported medical condition."
+    },
+    "Your age" : {
+
+    },
+    "Your answers could not be saved" : {
+
+    },
+    "Your answers stay on this iPhone, and in exports or backups you make." : {
+
+    },
+    "Your backup is up to date." : {
+      "comment" : "Backup result: none was due."
+    },
+    "Your data could not be deleted" : {
+      "comment" : "Delete all data failed: title."
+    },
+    "Your history is in Today and Progress now." : {
+
+    },
+    "Your imported meals are kept." : {
+      "comment" : "Onboarding meals step after a CLI import."
+    },
+    "Your imported targets and meals are kept." : {
+      "comment" : "Onboarding welcome, after a CLI import."
+    },
+    "Your log is unchanged. Please try again." : {
+      "comment" : "Alert message when a log entry could not be saved."
+    },
+    "Your meals add up to about %@ of %@ kcal." : {
+      "comment" : "Onboarding meals summary for imported meals.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Your meals add up to about %1$@ of %2$@ kcal."
+          }
+        }
+      }
+    },
+    "Your saved meals add up to %@." : {
+      "comment" : "First day without a target. The argument is like: about 2,550 kcal."
+    },
+    "Your saved meals add up to %@. Today's target is %@." : {
+      "comment" : "First day on Today. Arguments: like 'about 2,550 kcal' and '3,200 kcal'. Neutral, no verdict.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Your saved meals add up to %1$@. Today's target is %2$@."
+          }
+        }
+      }
+    },
+    "Your saved meals are ready below." : {
+      "comment" : "First day, numbers-light mode without a target."
+    },
+    "Your saved meals cover most of today's fuel." : {
+      "comment" : "First day, numbers-light: the saved meals reach most of the target."
+    },
+    "Your saved meals cover part of today's fuel." : {
+      "comment" : "First day, numbers-light: the saved meals reach part of the target."
+    },
+    "Your saved meals cover today's fuel." : {
+      "comment" : "First day, numbers-light: the saved meals reach the target."
+    },
+    "Your starting targets are ready. Numbers-light mode is on, so the figures are hidden. You can see and change them in Settings at any time." : {
+      "comment" : "Onboarding targets step in numbers-light mode."
+    },
+    "Your targets" : {
+
+    },
+    "Your targets from the command-line app now apply from your first imported day." : {
+
+    },
+    "Your weight" : {
+
+    },
+    "Your weight is changing faster than expected. It's worth talking with a doctor." : {
+      "comment" : "Doctor prompt (06) for weight changes. Not shown in onboarding."
+    },
+    "^[%lld food](inflect: true) · %@" : {
+      "comment" : "Meal rows: the number of foods and the meal's energy and protein.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "^[%1$lld food](inflect: true) · %2$@"
+          }
+        }
+      }
+    },
+    "^[%lld food](inflect: true), %@" : {
+      "comment" : "VoiceOver, meal rows: the number of foods and the meal's values.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "^[%1$lld food](inflect: true), %2$@"
+          }
+        }
+      }
+    },
+    "cm" : {
+      "comment" : "Unit after the height field."
+    },
+    "ft" : {
+      "comment" : "Unit after the feet field."
+    },
+    "g" : {
+      "comment" : "Unit label next to a quantity in grams."
+    },
+    "grams" : {
+      "comment" : "Spoken unit of a quantity field in grams.\nVoiceOver: the unit of an amount in grams."
+    },
+    "grams, optional" : {
+
+    },
+    "in" : {
+      "comment" : "Unit after the inches field."
+    },
+    "kcal" : {
+      "comment" : "Unit next to the calories field."
+    },
+    "kcal logged on this day" : {
+      "comment" : "Under the total on a past day."
+    },
+    "kcal logged today" : {
+      "comment" : "Under the total when no target."
+    },
+    "kcal of fuel to go" : {
+      "comment" : "Under the big number on the fuel card."
+    },
+    "kg" : {
+      "comment" : "Unit after the weight field."
+    },
+    "kilocalories" : {
+
+    },
+    "lb" : {
+      "comment" : "Unit after the weight field."
+    },
+    "servings" : {
+
+    },
+    "units" : {
+      "comment" : "Unit label when none is named."
+    },
+    "units, optional" : {
+
+    },
+    "½×" : {
+      "comment" : "Half a portion of a saved meal."
+    }
+  },
+  "version" : "1.0"
+}
