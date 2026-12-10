@@ -196,7 +196,7 @@ struct FoodRepositoryTests {
     let entry = try env.service.logFood(turkey, quantity: 150, on: CoreEnv.today)
     try repo.remove(turkey)
     #expect(repo.food(uuid: turkeyID) == nil)
-    #expect(entry.food == nil && entry.foodName == "Ground turkey (cooked)" && entry.kcal == 264)
+    #expect(entry.food == nil && entry.foodName == "Ground turkey (cooked)" && entry.kcal == 304.5)
     #expect(try env.count(LogEntry.self) == 1)
   }
 }

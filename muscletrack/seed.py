@@ -15,7 +15,7 @@ SEED_FOODS: list[tuple[str, float, float, float, float, str, str]] = [
     ("Peanut butter", 588, 25, 20, 50, "100g", "g"),
     ("Rice (cooked)", 130, 2.7, 28, 0.3, "100g", "g"),
     ("Ground beef (10% fat, cooked)", 217, 26, 0, 12, "100g", "g"),
-    ("Ground turkey (cooked)", 176, 22, 0, 9, "100g", "g"),
+    ("Ground turkey (cooked)", 203, 27.4, 0, 10.4, "100g", "g"),
     ("Quark (low fat)", 67, 12, 4, 0.3, "100g", "g"),
     ("Egg", 78, 6.5, 0.5, 5.5, "unit", "egg"),
     ("Potatoes (boiled)", 87, 1.9, 20, 0.1, "100g", "g"),

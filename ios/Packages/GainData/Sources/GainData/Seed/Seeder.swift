@@ -13,7 +13,7 @@ public enum Seeder {
     grams("Peanut butter", 588, 25, 20, 50, topper: true, maxPortion: 32),
     grams("Rice (cooked)", 130, 2.7, 28, 0.3, maxPortion: 250),
     grams("Ground beef (10% fat, cooked)", 217, 26, 0, 12, maxPortion: 200),
-    grams("Ground turkey (cooked)", 176, 22, 0, 9, maxPortion: 200),
+    grams("Ground turkey (cooked)", 203, 27.4, 0, 10.4, maxPortion: 200),
     grams("Quark (low fat)", 67, 12, 4, 0.3, maxPortion: 250, dairy: true),
     units("Egg", 78, 6.5, 0.5, 5.5, unit: "egg", gramsPerUnit: 50, maxPortion: 3),
     grams("Potatoes (boiled)", 87, 1.9, 20, 0.1, maxPortion: 300),

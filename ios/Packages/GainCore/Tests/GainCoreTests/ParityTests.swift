@@ -25,7 +25,7 @@ struct ParityTests {
       ("Peanut butter", 588, 25, 20, 50, "100g"),
       ("Rice (cooked)", 130, 2.7, 28, 0.3, "100g"),
       ("Ground beef (10% fat, cooked)", 217, 26, 0, 12, "100g"),
-      ("Ground turkey (cooked)", 176, 22, 0, 9, "100g"),
+      ("Ground turkey (cooked)", 203, 27.4, 0, 10.4, "100g"),
       ("Quark (low fat)", 67, 12, 4, 0.3, "100g"),
       ("Egg", 78, 6.5, 0.5, 5.5, "unit"),
       ("Potatoes (boiled)", 87, 1.9, 20, 0.1, "100g"),
