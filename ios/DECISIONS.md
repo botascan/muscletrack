@@ -508,8 +508,13 @@ Mac, swapping). No fault in the app's own code was found.
   start and end of a 0.3 s press reached the switch 15 ms apart and UIKit ignored it. A swipe
   bunched up the same way counted as a tap and opened the entry editor. `TodayUI.turnOn` now
   presses for 0.8 s, and `swipeToDelete` drags slowly and closes the editor if it opens. Both
-  try at most three times; the switch still needed a second press in 2 of 8 repeat runs. What
-  stalls the main thread is unknown, and none of this was checked on a real iPhone.
+  try at most three times; the switch still needed a second press in 2 of 8 repeat runs.
+- *Cause of the stall:* iOS loading its own code on first use, slowed by disk reads while the Mac
+  is short on memory. A temporary watchdog caught a dropped press during a 2.1 s stall with 78 ms
+  of CPU: the sampled stacks (its first 0.7 s or so) were in system library loading and the first
+  switch animation, and none in our views or data code. Over 113 stalls in another run, those with
+  200 or more page-ins idled 623 ms on average, those under 20 only 28 ms. Nothing to fix in the
+  app. Not checked on a real iPhone.
 - *Undo toast:* it closes after 5 s, and the simulator needed 10 s to look for it. The debug
   launch argument `-toast-seconds` keeps it up for 20 s in the tests that use it. The app's 5 s
   is unchanged.
