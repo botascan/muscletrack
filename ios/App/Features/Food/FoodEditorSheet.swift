@@ -152,11 +152,13 @@ struct FoodEditorSheet: View {
       Toggle(isOn: $draft.isLiquid) {
         Text("Easy to drink")
         Text("A liquid, such as milk or a shake")
+          .foregroundStyle(SubtleText.color)
       }
       .accessibilityIdentifier("food-editor-liquid")
       Toggle(isOn: $draft.isTopper) {
         Text("Easy to add on top")
         Text("A topper, such as peanut butter, honey or oil")
+          .foregroundStyle(SubtleText.color)
       }
       .accessibilityIdentifier("food-editor-topper")
       numberField(
@@ -190,6 +192,7 @@ struct FoodEditorSheet: View {
       Toggle(isOn: $draft.neverSuggest) {
         Text("Never suggest")
         Text("The coach leaves this food out of its options.")
+          .foregroundStyle(SubtleText.color)
       }
       .accessibilityIdentifier("food-editor-never-suggest")
     }

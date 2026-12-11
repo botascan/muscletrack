@@ -493,3 +493,11 @@ S13, D11).**
 - *Carbs include fibre* (USDA convention) in the preset library.
 - *Screen wording* about the preset values no longer says they were not copied from any one
   entry, since corrected rows follow their USDA entry.
+
+**2026-12-11. Contrast audit failures.** Measured from the audit's own screenshots.
+- One real violation: the captions under three switches in the food editor used the system
+  secondary colour (4.0 : 1 on white). They now use `GainColor.secondaryText`.
+- The audit also failed black text on white (21 : 1) and text under the "Log food" bottom
+  accessory. `AccessibilityAudit` now measures a flagged text's pixels and notes it instead at
+  4.5 : 1 or better, and treats the accessory as system chrome while it is on top. Why the
+  audit misreports is unknown. This loosens the rule, so the notes stay printed in the log.
