@@ -8,6 +8,8 @@ import GainCore
 /// - `-persona <raw>` (DEBUG): a synthetic history to load. Parsed here; loading is wired by
 ///   the lead once `SyntheticHistory` exists.
 /// - `-today <yyyy-MM-dd>` (DEBUG): a fixed clock at 12:00 local time on that day.
+/// - `-toast-seconds <n>` (DEBUG): how long Undo toasts stay, so a UI test on a slow simulator
+///   can reach Undo.
 /// - `-tab <today|progress|coach|food>` (DEBUG): the tab selected at launch.
 /// - `-sheet <log|settings>` (DEBUG): a shell sheet open at launch. Both exist so screenshots
 ///   of every main screen can be taken without driving the UI.
@@ -22,12 +24,21 @@ nonisolated struct LaunchOptions: Equatable, Sendable {
   #if DEBUG
     var persona: String?
     var today: DayKey?
+    var toastSeconds: Int?
     var tab: String?
     var sheet: String?
   #endif
 
   /// Whether the store should live in memory only.
   var usesInMemoryStore: Bool { uiTesting || hostingUnitTests }
+
+  /// How long an Undo toast stays: 5 seconds, unless a debug launch argument says otherwise.
+  var toastDuration: Duration {
+    #if DEBUG
+      if let toastSeconds { return .seconds(toastSeconds) }
+    #endif
+    return .seconds(5)
+  }
 
   init(arguments: [String], environment: [String: String] = [:]) {
     var index = arguments.startIndex
@@ -54,6 +65,11 @@ nonisolated struct LaunchOptions: Equatable, Sendable {
       case "-today":
         #if DEBUG
           today = value.flatMap(DayKey.init)
+        #endif
+        if value != nil { index = next }
+      case "-toast-seconds":
+        #if DEBUG
+          toastSeconds = value.flatMap { Int($0) }.flatMap { $0 > 0 ? $0 : nil }
         #endif
         if value != nil { index = next }
       case "-tab", "-sheet":

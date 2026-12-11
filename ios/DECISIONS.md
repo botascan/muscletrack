@@ -501,3 +501,19 @@ S13, D11).**
   accessory. `AccessibilityAudit` now measures a flagged text's pixels and notes it instead at
   4.5 : 1 or better, and treats the accessory as system chrome while it is on top. Why the
   audit misreports is unknown. This loosens the rule, so the notes stay printed in the log.
+
+**2026-12-11. Flaky UI tests.** The failures came from driving the app on a slow simulator (8 GB
+Mac, swapping). No fault in the app's own code was found.
+- *Switches and swipes:* a touch log showed the app's main thread stalling for 0.47 s, so the
+  start and end of a 0.3 s press reached the switch 15 ms apart and UIKit ignored it. A swipe
+  bunched up the same way counted as a tap and opened the entry editor. `TodayUI.turnOn` now
+  presses for 0.8 s, and `swipeToDelete` drags slowly and closes the editor if it opens. Both
+  try at most three times; the switch still needed a second press in 2 of 8 repeat runs. What
+  stalls the main thread is unknown, and none of this was checked on a real iPhone.
+- *Undo toast:* it closes after 5 s, and the simulator needed 10 s to look for it. The debug
+  launch argument `-toast-seconds` keeps it up for 20 s in the tests that use it. The app's 5 s
+  is unchanged.
+- *Typing:* `TodayUI.focus` waits for keyboard focus before a test types.
+- *Audit:* "Audit failed to complete in time" is retried, at most three attempts. No other audit
+  error is retried, and an issue still fails at once.
+- Every retry is printed in the log, so one that shows up on every run can be investigated.

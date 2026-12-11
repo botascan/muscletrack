@@ -381,5 +381,6 @@ which the shell references and feature agents replace:
 UI-test launch arguments (handled by the shell): `-ui-testing` (in-memory store, no
 animations), `-skip-onboarding` (adult profile and prototype targets), `-persona <raw>`
 (DEBUG: load a synthetic history), `-today <yyyy-MM-dd>` (DEBUG: fixed clock at 12:00 local),
+`-toast-seconds <n>` (DEBUG: how long Undo toasts stay),
 `-tab <today|progress|coach|food>` and `-sheet <log|settings>` (DEBUG: initial tab and shell
 sheet, for screenshots).

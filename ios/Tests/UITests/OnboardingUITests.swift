@@ -51,7 +51,7 @@ final class OnboardingUITests: XCTestCase {
       swipes += 1
     }
     XCTAssertTrue(field.waitForExistence(timeout: 5), "Missing field \(identifier)")
-    field.tap()
+    TodayUI.focus(field)
     field.typeText(text)
   }
 
@@ -278,7 +278,6 @@ final class OnboardingUITests: XCTestCase {
     tapContinue(app, from: "questions", expecting: "Your targets")
     tapContinue(app, from: "targets", expecting: "Your food")
 
-    // The switch sits at the right edge of its row, so that is where a person taps.
     let vegan = app.switches["onboarding-diet-vegan"]
     var swipes = 0
     while !(vegan.exists && vegan.isHittable), swipes < 4 {
@@ -286,8 +285,7 @@ final class OnboardingUITests: XCTestCase {
       swipes += 1
     }
     XCTAssertTrue(vegan.waitForExistence(timeout: 5))
-    vegan.coordinate(withNormalizedOffset: CGVector(dx: 0.92, dy: 0.5)).tap()
-    XCTAssertEqual(vegan.value as? String, "1")
+    TodayUI.turnOn(vegan)
     tapContinue(app, from: "diet", expecting: "What you like")
 
     // Only ingredients a vegan meal can use are offered.

@@ -14,12 +14,33 @@ import XCTest
 ///   lists them.
 /// - The audit's contrast verdict on a text is checked against its pixels, because it also fails
 ///   black text on white. A text measuring `minimumContrast` or better is a note.
+/// - An audit that runs out of time has no verdict, so it runs again, up to `maxAttempts`. Only
+///   that error is retried: an issue fails at once, and the last timeout fails too.
 enum AccessibilityAudit {
   /// WCAG AA for body text (03 Colour). Large text could pass at 3 : 1; one bar keeps it simple.
   private static let minimumContrast = 4.5
 
+  private static let maxAttempts = 3
+
   @MainActor
   static func run(_ app: XCUIApplication, screen: String) throws {
+    for attempt in 1...maxAttempts {
+      do {
+        try audit(app, screen: screen)
+        return
+      } catch let error as NSError where isTimeout(error) && attempt < maxAttempts {
+        print("Audit note (\(screen)): attempt \(attempt) ran out of time; trying again")
+      }
+    }
+  }
+
+  /// XCTest's "Audit failed to complete in time". XCTest publishes no constant for the code.
+  private static func isTimeout(_ error: NSError) -> Bool {
+    error.domain == "com.apple.xcode.xctest.accessibilityAudit" && error.code == -56
+  }
+
+  @MainActor
+  private static func audit(_ app: XCUIApplication, screen: String) throws {
     try app.performAccessibilityAudit(for: .all.subtracting(.dynamicType)) { issue in
       guard let element = issue.element else {
         print("Audit note (\(screen)): \(issue.compactDescription), no element; not failed")

@@ -28,11 +28,19 @@ final class ToastCenter {
 
   private(set) var current: Toast?
 
+  /// How long a toast stays when the caller does not say.
+  @ObservationIgnored private let defaultDuration: Duration
+
+  init(defaultDuration: Duration = .seconds(5)) {
+    self.defaultDuration = defaultDuration
+  }
+
   /// Shows `message` with an Undo button. `undo` runs once if the person taps Undo.
   func showUndo(
-    _ message: String, duration: Duration = .seconds(5), undo: @escaping @MainActor () -> Void
+    _ message: String, duration: Duration? = nil, undo: @escaping @MainActor () -> Void
   ) {
-    let toast = Toast(message: message, duration: duration, shownAt: .now, undo: undo)
+    let toast = Toast(
+      message: message, duration: duration ?? defaultDuration, shownAt: .now, undo: undo)
     withAnimation(.smooth) {
       current = toast
     }

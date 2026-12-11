@@ -98,22 +98,12 @@ final class PresetLibraryUITests: XCTestCase {
       "Energy shown in numbers-light mode")
   }
 
-  /// Taps the row's switch and waits until it is on. A tap that arrives while the screen is
-  /// still settling is dropped on a slow simulator, so it is tried again.
+  /// Scrolls to the row's switch and turns it on.
   @MainActor
   private func turnOn(_ toggle: XCUIElement, in app: XCUIApplication) {
     FeatureUI.scrollTo(toggle, in: app)
     XCTAssertTrue(toggle.waitForExistence(timeout: 5), "No switch")
-    for _ in 0..<3 where toggle.value as? String != "1" {
-      let control = toggle.switches.firstMatch
-      if control.exists {
-        control.tap()
-      } else {
-        toggle.coordinate(withNormalizedOffset: CGVector(dx: 0.95, dy: 0.5)).tap()
-      }
-      _ = FeatureUI.waitUntil { toggle.value as? String == "1" }
-    }
-    XCTAssertEqual(toggle.value as? String, "1", "Switch stayed off")
+    TodayUI.turnOn(toggle)
   }
 
   /// Evidence for Dynamic Type: the rows at the largest text size.

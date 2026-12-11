@@ -44,7 +44,8 @@ struct MainTabView: View {
   @State private var selection: AppTab = .today
   @State private var sheet: ShellSheet?
   @State private var appliedLaunchState = false
-  @State private var toasts = ToastCenter()
+  @State private var toasts = ToastCenter(
+    defaultDuration: LaunchOptions.current.toastDuration)
   @Namespace private var transitions
 
   var body: some View {

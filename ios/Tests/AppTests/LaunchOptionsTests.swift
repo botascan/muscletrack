@@ -10,6 +10,7 @@ struct LaunchOptionsTests {
     #expect(!options.skipOnboarding)
     #expect(!options.hostingUnitTests)
     #expect(!options.usesInMemoryStore)
+    #expect(options.toastDuration == .seconds(5))
   }
 
   @Test func uiTestingUsesInMemoryStore() {
@@ -47,6 +48,18 @@ struct LaunchOptionsTests {
     func rejectsMalformedToday(_ text: String) {
       let options = LaunchOptions(arguments: ["app", "-today", text])
       #expect(options.today == nil)
+    }
+
+    @Test func parsesToastSeconds() {
+      let options = LaunchOptions(arguments: ["app", "-toast-seconds", "30", "-ui-testing"])
+      #expect(options.toastDuration == .seconds(30))
+      #expect(options.uiTesting)
+    }
+
+    @Test(arguments: ["0", "soon", ""])
+    func malformedToastSecondsKeepTheDefault(_ text: String) {
+      let options = LaunchOptions(arguments: ["app", "-toast-seconds", text])
+      #expect(options.toastDuration == .seconds(5))
     }
 
     @Test func parsesTabAndSheet() {

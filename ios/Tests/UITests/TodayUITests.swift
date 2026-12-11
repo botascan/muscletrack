@@ -7,12 +7,12 @@ import XCTest
 final class TodayUITests: XCTestCase {
   @MainActor
   func testLogAMealAndUndo() {
-    let app = TodayUI.launch(self)
+    let app = TodayUI.launch(self, toastSeconds: TodayUI.slowToast)
     let meal = app.buttons["meal-Breakfast"]
     TodayUI.tapMeal("Breakfast", in: app)
     XCTAssertTrue(TodayUI.waitUntil { (meal.value as? String) == "Logged" })
 
-    // Undo while the toast is up (5 seconds), then check the log is empty again.
+    // Undo while the toast is up, then check the log is empty again.
     TodayUI.undo(in: app)
     XCTAssertTrue(TodayUI.waitUntil { (meal.value as? String) != "Logged" })
     let empty = app.descendants(matching: .any).matching(identifier: "entries-empty").firstMatch
@@ -93,24 +93,14 @@ final class TodayUITests: XCTestCase {
 
   @MainActor
   func testDeleteAnEntryAndUndo() {
-    let app = TodayUI.launch(self)
+    let app = TodayUI.launch(self, toastSeconds: TodayUI.slowToast)
     TodayUI.tapMeal("Snack", in: app)
     let honey = TodayUI.entry("Honey", in: app)
     TodayUI.scrollTo(honey, in: app)
     XCTAssertTrue(honey.waitForExistence(timeout: 5))
     TodayUI.waitForToastToClose(in: app)
 
-    honey.swipeLeft()
-    let delete = app.buttons["entry-swipe-delete"]
-    if delete.waitForExistence(timeout: 2) {
-      delete.tap()
-    }
-    if !honey.waitForNonExistence(timeout: 2) {
-      // A full swipe deletes too (allowsFullSwipe), when the revealed button misses the tap.
-      let start = honey.coordinate(withNormalizedOffset: CGVector(dx: 0.9, dy: 0.5))
-      let end = honey.coordinate(withNormalizedOffset: CGVector(dx: -0.2, dy: 0.5))
-      start.press(forDuration: 0.05, thenDragTo: end)
-    }
+    TodayUI.swipeToDelete(honey, named: "Honey", in: app)
     XCTAssertTrue(honey.waitForNonExistence(timeout: 5))
     TodayUI.undo(in: app)
     XCTAssertTrue(honey.waitForExistence(timeout: 5))
@@ -124,8 +114,7 @@ final class TodayUITests: XCTestCase {
     tagDay.tap()
     let sick = app.switches["tag-toggle-sick"]
     XCTAssertTrue(sick.waitForExistence(timeout: 5))
-    TodayUI.toggle(sick)
-    XCTAssertEqual(sick.value as? String, "1")
+    TodayUI.turnOn(sick)
     app.buttons["close-tags"].tap()
     XCTAssertTrue(sick.waitForNonExistence(timeout: 5))
     TodayUI.scrollTo(tagDay, in: app)
@@ -290,10 +279,15 @@ final class TodayUITests: XCTestCase {
 /// Shared steps for the Today and Log sheet UI tests.
 enum TodayUI {
   @MainActor
-  static func launch(_ test: XCTestCase, textSize: String? = nil) -> XCUIApplication {
+  static func launch(
+    _ test: XCTestCase, textSize: String? = nil, toastSeconds: Int? = nil
+  ) -> XCUIApplication {
     test.continueAfterFailure = false
     let app = XCUIApplication()
     app.launchArguments = ["-ui-testing", "-skip-onboarding", "-today", "2026-12-06"]
+    if let toastSeconds {
+      app.launchArguments += ["-toast-seconds", "\(toastSeconds)"]
+    }
     if let textSize {
       app.launchArguments += ["-UIPreferredContentSizeCategoryName", textSize]
     }
@@ -349,6 +343,10 @@ enum TodayUI {
     return byID
   }
 
+  /// Toast time for tests that use the toast: a slow simulator can need 10 seconds to find it,
+  /// and the normal 5 are over by then. `waitForToastToClose` waits longer than this.
+  static let slowToast = 20
+
   @MainActor
   static func undo(in app: XCUIApplication) {
     let undo = app.buttons["undo-toast-button"]
@@ -358,7 +356,7 @@ enum TodayUI {
 
   @MainActor
   static func waitForToastToClose(in app: XCUIApplication) {
-    _ = app.otherElements["undo-toast"].waitForNonExistence(timeout: 15)
+    _ = app.otherElements["undo-toast"].waitForNonExistence(timeout: 30)
     _ = app.buttons["undo-toast-button"].waitForNonExistence(timeout: 5)
   }
 
@@ -368,7 +366,7 @@ enum TodayUI {
   @MainActor
   static func replaceText(in field: XCUIElement, with text: String) {
     for _ in 0..<3 {
-      field.coordinate(withNormalizedOffset: CGVector(dx: 0.97, dy: 0.5)).tap()
+      focus(field, atEnd: true)
       let current = (field.value as? String) ?? ""
       let deletes = String(
         repeating: XCUIKeyboardKey.delete.rawValue, count: max(current.count, 6) + 2)
@@ -378,14 +376,66 @@ enum TodayUI {
     XCTFail("The field reads '\(field.value as? String ?? "")', not '\(text)'")
   }
 
+  /// Taps the field and waits for its keyboard focus. Typing before that fails the test, which
+  /// happens while a sheet is still settling on a slow simulator; a dropped tap is repeated once.
+  /// `hasKeyboardFocus` is only readable through key-value coding.
   @MainActor
-  static func toggle(_ element: XCUIElement) {
-    let inner = element.switches.firstMatch
-    if inner.exists {
-      inner.tap()
-    } else {
-      element.coordinate(withNormalizedOffset: CGVector(dx: 0.95, dy: 0.5)).tap()
+  static func focus(_ field: XCUIElement, atEnd: Bool = false) {
+    let focused = NSPredicate(format: "hasKeyboardFocus == true")
+    for attempt in 1...2 {
+      if attempt > 1 { print("Field '\(field.identifier)' has no focus; tap \(attempt)") }
+      if atEnd {
+        field.coordinate(withNormalizedOffset: CGVector(dx: 0.97, dy: 0.5)).tap()
+      } else {
+        field.tap()
+      }
+      let gained = XCTNSPredicateExpectation(predicate: focused, object: field)
+      if XCTWaiter.wait(for: [gained], timeout: 5) == .completed { return }
     }
+  }
+
+  /// Deletes an entry with the swipe action. When the app stalls, a swipe's touches arrive
+  /// together and count as a tap, which opens the entry's editor. Then this closes the editor
+  /// and swipes again; each extra swipe is printed.
+  @MainActor
+  static func swipeToDelete(_ entry: XCUIElement, named name: String, in app: XCUIApplication) {
+    let delete = app.buttons["entry-swipe-delete"]
+    let editor = app.navigationBars[name]
+    for attempt in 1...3 {
+      if attempt > 1 { print("Entry '\(name)' still there; swipe \(attempt)") }
+      let start = entry.coordinate(withNormalizedOffset: CGVector(dx: 0.9, dy: 0.5))
+      let end = entry.coordinate(withNormalizedOffset: CGVector(dx: 0.3, dy: 0.5))
+      start.press(forDuration: 0.1, thenDragTo: end, withVelocity: .slow, thenHoldForDuration: 0.2)
+      _ = waitUntil { delete.exists || editor.exists || !entry.exists }
+      if editor.exists {
+        editor.buttons["Cancel"].tap()
+        XCTAssertTrue(editor.waitForNonExistence(timeout: 5), "The entry editor did not close")
+        continue
+      }
+      if delete.exists { delete.tap() }
+      if entry.waitForNonExistence(timeout: 5) { return }
+    }
+  }
+
+  /// Turns a row's switch on and waits until it reads on. It presses for 0.8 seconds:
+  /// when the app's main thread stalls (0.47 s measured on a slow simulator), the start and end
+  /// of a shorter press arrive together and the switch ignores it. If the switch is still off
+  /// it presses again; each extra press is printed.
+  @MainActor
+  static func turnOn(_ element: XCUIElement) {
+    for attempt in 1...3 where element.value as? String != "1" {
+      if attempt > 1 { print("Switch '\(element.identifier)' still off; press \(attempt)") }
+      let inner = element.switches.firstMatch
+      if inner.exists {
+        inner.press(forDuration: 0.8)
+      } else {
+        element.coordinate(withNormalizedOffset: CGVector(dx: 0.95, dy: 0.5))
+          .press(forDuration: 0.8)
+      }
+      _ = waitUntil { element.value as? String == "1" }
+    }
+    XCTAssertEqual(
+      element.value as? String, "1", "Switch '\(element.identifier)' stayed off")
   }
 
   /// Scrolls until `element` is on screen and above the floating Log accessory and tab bar

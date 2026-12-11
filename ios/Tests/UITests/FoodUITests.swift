@@ -20,7 +20,7 @@ final class FoodUITests: XCTestCase {
     let name = app.textFields["food-editor-name"]
     XCTAssertTrue(name.waitForExistence(timeout: 5))
     try FeatureUI.audit(app, screen: "New food", in: self)
-    name.tap()
+    TodayUI.focus(name)
     name.typeText("Test shake")
 
     FeatureUI.type("20", into: app.textFields["food-editor-protein"])
@@ -114,7 +114,7 @@ final class FoodUITests: XCTestCase {
     app.buttons["recipe-new"].tap()
     let name = app.textFields["recipe-editor-name"]
     XCTAssertTrue(name.waitForExistence(timeout: 5))
-    name.tap()
+    TodayUI.focus(name)
     name.typeText("Chilli batch")
 
     for food in ["Ground beef (10% fat, cooked)", "Rice (cooked)"] {
@@ -232,7 +232,7 @@ enum FeatureUI {
   @MainActor
   static func type(_ text: String, into field: XCUIElement) {
     XCTAssertTrue(field.waitForExistence(timeout: 5), "No field \(field.identifier)")
-    field.tap()
+    TodayUI.focus(field)
     field.typeText(text)
   }
 
@@ -240,7 +240,7 @@ enum FeatureUI {
   @MainActor
   static func appendText(_ text: String, to field: XCUIElement) {
     XCTAssertTrue(field.waitForExistence(timeout: 5))
-    field.coordinate(withNormalizedOffset: CGVector(dx: 0.97, dy: 0.5)).tap()
+    TodayUI.focus(field, atEnd: true)
     field.typeText(text)
   }
 
@@ -248,7 +248,7 @@ enum FeatureUI {
   @MainActor
   static func replaceText(in field: XCUIElement, with text: String) {
     XCTAssertTrue(field.waitForExistence(timeout: 5))
-    field.coordinate(withNormalizedOffset: CGVector(dx: 0.97, dy: 0.5)).tap()
+    TodayUI.focus(field, atEnd: true)
     let current = (field.value as? String) ?? ""
     let deletes = String(repeating: XCUIKeyboardKey.delete.rawValue, count: current.count + 2)
     field.typeText(deletes + text)

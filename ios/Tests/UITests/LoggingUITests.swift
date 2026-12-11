@@ -21,7 +21,7 @@ final class LoggingUITests: XCTestCase {
 
   @MainActor
   func testLogASavedMealFromTheSheetAndUndo() {
-    let app = TodayUI.launch(self)
+    let app = TodayUI.launch(self, toastSeconds: TodayUI.slowToast)
     openLog(app)
     let snack = app.buttons["log-meal-Snack"]
     XCTAssertTrue(snack.waitForExistence(timeout: 5))
@@ -39,7 +39,7 @@ final class LoggingUITests: XCTestCase {
 
   @MainActor
   func testQuickAddInTwoTaps() {
-    let app = TodayUI.launch(self)
+    let app = TodayUI.launch(self, toastSeconds: TodayUI.slowToast)
     openLog(app)
     // Tap 1 opened the sheet; tap 2 opens the form.
     let quickAdd = app.buttons["log-quick-add"]
@@ -48,13 +48,13 @@ final class LoggingUITests: XCTestCase {
 
     let kcal = app.textFields["quick-add-kcal"]
     XCTAssertTrue(kcal.waitForExistence(timeout: 5))
-    kcal.tap()
+    TodayUI.focus(kcal)
     kcal.typeText("900")
     let protein = app.textFields["quick-add-protein"]
-    protein.tap()
+    TodayUI.focus(protein)
     protein.typeText("40")
     let name = app.textFields["quick-add-name"]
-    name.tap()
+    TodayUI.focus(name)
     name.typeText("Restaurant")
     app.buttons["quick-add-log"].tap()
     XCTAssertTrue(kcal.waitForNonExistence(timeout: 5))
@@ -74,7 +74,7 @@ final class LoggingUITests: XCTestCase {
     openLog(app)
     let search = app.searchFields.firstMatch
     XCTAssertTrue(search.waitForExistence(timeout: 5))
-    search.tap()
+    TodayUI.focus(search)
     search.typeText("Banana")
     let result = app.buttons["log-food-Banana"]
     XCTAssertTrue(result.waitForExistence(timeout: 5))
@@ -123,8 +123,7 @@ final class LoggingUITests: XCTestCase {
     let favourite = app.switches["food-editor-favourite"]
     FeatureUI.scrollTo(favourite, in: app)
     XCTAssertTrue(favourite.waitForExistence(timeout: 5))
-    TodayUI.toggle(favourite)
-    XCTAssertEqual(favourite.value as? String, "1")
+    TodayUI.turnOn(favourite)
     app.buttons["food-editor-save"].tap()
     XCTAssertTrue(favourite.waitForNonExistence(timeout: 5), "The editor did not close")
 
