@@ -228,7 +228,7 @@ struct OnboardingModelTests {
     #expect(!onboarding.isAdult)
     #expect(onboarding.adultFromYear == today.year + 1)
     #expect(!onboarding.steps.contains(.targets))
-    #expect(onboarding.next(after: .questions) == .meals)
+    #expect(onboarding.next(after: .questions) == .diet)
     // Body and daily life are optional without targets.
     #expect(onboarding.canContinue(from: .body))
     #expect(onboarding.canContinue(from: .dailyLife))
@@ -352,7 +352,8 @@ struct OnboardingModelTests {
 
     // Age and screening are still asked.
     onboarding.birthYearText = "1990"
-    #expect(onboarding.steps == OnboardingStep.allCases)
+    // Meals already exist, so the tastes questions (which only choose preset meals) are skipped.
+    #expect(onboarding.steps == OnboardingStep.allCases.filter { $0 != .tastes })
     #expect(!onboarding.needsProposal)
     #expect(onboarding.comparisonCalories == 3200)
     onboarding.heightCmText = "180"

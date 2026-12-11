@@ -31,12 +31,16 @@ enum LibraryMacroText {
 
   /// The basis a food's values are given for: `Per 100 g` or `Per egg`.
   static func basis(of food: Food) -> String {
-    switch food.basis {
+    basis(food.basis, unitName: food.unitName)
+  }
+
+  static func basis(_ basis: FoodBasis, unitName: String) -> String {
+    switch basis {
     case .per100g:
       String(localized: "Per 100 g", comment: "A food's values are given per 100 grams.")
     case .perUnit:
       String(
-        localized: "Per \(food.unitName)",
+        localized: "Per \(unitName)",
         comment: "A food's values are given per unit. The argument is the unit, like egg.")
     }
   }

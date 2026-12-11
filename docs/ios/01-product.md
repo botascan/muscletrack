@@ -54,12 +54,12 @@ Priority: **M** = phases 1 to 3 (first usable app), **V1** = phases 4 to 8.
 
 | ID | Feature | Pri | Acceptance criteria |
 |---|---|---|---|
-| F01 | Onboarding | M | Under 2 minutes. Computes targets (02 §2), explains each in one line, all editable. Offers starter meals, own meals, or import from the CLI. Asks no permission before it is needed. Includes the 06 screening and age gate |
+| F01 | Onboarding | M | Under 2 minutes. Computes targets (02 §2), explains each in one line, all editable. Asks about dietary restrictions and favourite ingredients and meals, then offers a matching subset of the preset meals, the starter meals, own meals, or import from the CLI. Asks no permission before it is needed. Includes the 06 screening and age gate |
 | F02 | Today | M | Fuel to go, protein, carbs, fat, meal buttons, logged entries, active plan, weekly rhythm. Readable at a glance |
 | F03 | One-tap meals | M | A saved meal logs all components in one tap, with Undo. Long-press offers ½×, 1.5×, 2× and "edit this time" (change one component without changing the saved meal) |
 | F04 | Food logging | M | Search, recents and favourites, grams or units. A repeat food takes at most 3 taps |
 | F05 | Edit, delete, copy day, backfill | M | Past entries keep their macros when a food is edited later (prototype behaviour). Copy any past day or meal group to today |
-| F06 | Foods and meals editor | M | Create, edit, delete. Deleting a food never rewrites history |
+| F06 | Foods and meals editor | M | Create, edit, delete. Deleting a food never rewrites history. The Food tab's preset library adds ready-made meals (browsed by part of the day) and batch recipes at any time; presets that break a "never suggest" restriction are not offered, and adding one the person already has changes nothing |
 | F07 | Batch-cook recipe | M | Enter ingredients and the cooked total weight (or serving count); get a per-100 g or per-serving food |
 | F08 | Weigh-ins | M | One per day; a second manual entry replaces the first and says so. Guidance on when to weigh. Smoothed trend line over raw points (02 §3.1) |
 | F09 | Weekly check-in and coach | M | Everything in 02 §3 to §7, including the appetite question and the early intake-gap help |

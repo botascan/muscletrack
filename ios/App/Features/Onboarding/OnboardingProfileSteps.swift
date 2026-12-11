@@ -36,6 +36,14 @@ struct OnboardingWelcomeStep: View {
         }
         .tint(GainColor.accentFuel)
         .accessibilityIdentifier("onboarding-disclaimer")
+        NavigationLink {
+          MethodScreen(numbersLightOverride: onboarding.numbersLight)
+        } label: {
+          Label("How the numbers work", systemImage: "function")
+            .frame(minHeight: 44)
+        }
+        .tint(GainColor.accentFuel)
+        .accessibilityIdentifier("onboarding-method")
         if onboarding.hasImportedTargets || onboarding.existingMealCount > 0 {
           SettingsNote(
             text: String(

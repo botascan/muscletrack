@@ -29,6 +29,12 @@
         }
       }
     },
+    "%@ added to your batch recipes" : {
+      "comment" : "VoiceOver announcement. The argument is the name of a preset batch recipe."
+    },
+    "%@ added to your meals" : {
+      "comment" : "VoiceOver announcement. The argument is the name of a preset meal."
+    },
     "%@ and %@ protein a day" : {
       "comment" : "Progress: average energy and protein per logged day.",
       "localizations" : {
@@ -59,6 +65,9 @@
     },
     "%@ g per kg. Fat adds energy without much volume." : {
       "comment" : "Reason for the fat target. The argument is grams per kilogram."
+    },
+    "%@ kcal per kg is a convention, not a measurement. w grows from 0 to 1 as you log more usable days." : {
+      "comment" : "Method legend. Argument: kcal per kg."
     },
     "%@ kg a week" : {
       "comment" : "One end of the weekly gain band, in kg."
@@ -286,6 +295,17 @@
     "%lld items" : {
       "comment" : "Number of foods in a saved meal, like 4 items."
     },
+    "%lld meals and %lld batch recipes that fit your answers. Change them any time in the Food tab." : {
+      "comment" : "Picked meals detail. Arguments: number of meals and number of batch recipes.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$lld meals and %2$lld batch recipes that fit your answers. Change them any time in the Food tab."
+          }
+        }
+      }
+    },
     "%lld new" : {
 
     },
@@ -325,6 +345,9 @@
         }
       }
     },
+    "%lld picked" : {
+
+    },
     "%lld weeks on rhythm so far" : {
       "comment" : "Cumulative weeks that reached the rhythm goal. Never shown as a streak."
     },
@@ -343,11 +366,26 @@
     "1 week on rhythm so far" : {
       "comment" : "Cumulative weeks that reached the rhythm goal, when there is one."
     },
+    "1,100 is roughly 7,700 ÷ 7: kilocalories per kilogram, spread over a week." : {
+      "comment" : "Method legend."
+    },
     "1.5×" : {
       "comment" : "One and a half portions of a meal."
     },
+    "1RM is the heaviest weight you could lift once. The Epley formula." : {
+      "comment" : "Method legend."
+    },
     "2×" : {
       "comment" : "Two portions of a saved meal."
+    },
+    "4, 4 and 9 are the kilocalories in a gram of protein, carbs and fat." : {
+      "comment" : "Method legend."
+    },
+    "A batch recipe adds up its ingredients and divides by the cooked weight, to give a food per 100 g, or by the number of servings, to give a food per serving." : {
+      "comment" : "Method: food math, recipes."
+    },
+    "A daily figure outside its range by up to %@ of the range's width counts as close, not as off." : {
+      "comment" : "Method: food math, close status. Argument: percent."
     },
     "A day with %lld or more entries and at least %@ of its target counts on its own." : {
       "comment" : "Footer when the day is not marked (02 §3.3 presumed complete).",
@@ -366,6 +404,12 @@
     "A deload, an injury or a competition." : {
       "comment" : "Explains the unusual training day tag."
     },
+    "A flagged weigh-in is only ever a question. It is never deleted or changed without you." : {
+      "comment" : "Method: odd weigh-ins."
+    },
+    "A food stores its energy and macros per 100 g, or per unit for things like an egg or a slice of bread. Logging an amount scales those values. A meal is the sum of its foods." : {
+      "comment" : "Method: food math."
+    },
     "A liquid, such as milk or a shake" : {
 
     },
@@ -374,6 +418,9 @@
     },
     "A meal or recipe uses this food, so its values stay per 100 g or per unit as they are. To switch, create a new food." : {
       "comment" : "Food editor footer: why the basis picker cannot be changed."
+    },
+    "A meal scores ten for being a favourite, two for each favourite ingredient, and up to one for how well its energy fits its part of the day." : {
+      "comment" : "Method equation read aloud."
     },
     "A new supplement or a big change in what you eat. The scale gets time to settle." : {
       "comment" : "Explains the routine change day tag in one line. The app never comments on it."
@@ -387,8 +434,36 @@
     "A rate appears once there are weigh-ins at least 5 days apart in the last 2 weeks." : {
 
     },
+    "A rate is shown, labelled as an early estimate, only when there are at least %lld weigh-ins in the last %lld days spanning at least %lld days. Before that, you see no rate rather than a shaky one." : {
+      "comment" : "Method: rate. Arguments: minimum weigh-ins, window days, minimum span days.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "A rate is shown, labelled as an early estimate, only when there are at least %1$lld weigh-ins in the last %2$lld days spanning at least %3$lld days. Before that, you see no rate rather than a shaky one."
+          }
+        }
+      }
+    },
+    "A rate over two weeks can be moved by one salty meal. Longer windows are steadier and slower." : {
+      "comment" : "Method limit."
+    },
+    "A scale measures total weight. The app never claims to measure muscle or fat." : {
+      "comment" : "Method: limits."
+    },
     "A steady weekly gain. Once your trend is settled, it is checked against this band." : {
       "comment" : "Reason for the weekly gain band."
+    },
+    "A step is the distance from the middle of the band times %@, rounded to %@ and kept between %@ and %@ calories." : {
+      "comment" : "Method equation read aloud. Arguments: factor, rounding, minimum, maximum.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "A step is the distance from the middle of the band times %1$@, rounded to %2$@ and kept between %3$@ and %4$@ calories."
+          }
+        }
+      }
     },
     "A topper, such as peanut butter, honey or oil" : {
 
@@ -420,6 +495,9 @@
     "Add" : {
 
     },
+    "Add %@" : {
+
+    },
     "Add a food" : {
 
     },
@@ -435,13 +513,28 @@
     "Add ingredients and the cooked weight or servings to see the food this makes." : {
 
     },
+    "Add meals picked for you" : {
+      "comment" : "Meals choice."
+    },
     "Add the starter meals" : {
       "comment" : "Meals choice."
+    },
+    "After a gap of g days" : {
+      "comment" : "Method equation."
+    },
+    "After a gap of g days the trend moves by one minus one minus alpha to the power g, times the difference." : {
+      "comment" : "Method equation read aloud."
     },
     "All foods" : {
 
     },
     "All set" : {
+
+    },
+    "All sources" : {
+
+    },
+    "Allergies and intolerances" : {
 
     },
     "Already imported" : {
@@ -466,17 +559,32 @@
         }
       }
     },
+    "An added meal is in Meals and on Today, and logs in one tap." : {
+
+    },
+    "An added recipe is in Batch recipes, and as a food in My foods." : {
+
+    },
     "An estimate. Protein, carbs and fat are optional." : {
       "comment" : "Footer when editing a quick add."
     },
     "Another food already has this name. Try a different one." : {
       "comment" : "Library editors: a food or recipe name is already used."
     },
+    "Anything you add is yours to change or remove." : {
+
+    },
     "Average weight %@" : {
       "comment" : "Progress: a week's average weight."
     },
     "Averages use only the days with something logged." : {
 
+    },
+    "Avocado" : {
+      "comment" : "Favourite ingredient."
+    },
+    "BMR equals ten times weight in kilograms, plus six point two five times height in centimetres, minus five times age, plus a constant that depends on the formula." : {
+      "comment" : "Method equation read aloud."
     },
     "Back to today" : {
       "comment" : "Returns Today to the current day."
@@ -496,11 +604,20 @@
     "Backups are plain JSON files. Anyone with access to the folder you choose can read them. MuscleTrack backs up weekly and before target changes and imports, and keeps the newest 8." : {
 
     },
+    "Banana" : {
+      "comment" : "Favourite ingredient."
+    },
     "Bars show each logged day. The soft band is your calorie range." : {
 
     },
     "Batch recipes" : {
-
+      "comment" : "Method equation."
+    },
+    "Beans and lentils" : {
+      "comment" : "Favourite ingredient."
+    },
+    "Beef" : {
+      "comment" : "Favourite ingredient."
     },
     "Before you start" : {
 
@@ -508,8 +625,20 @@
     "Below your calorie range on average" : {
       "comment" : "Progress, numbers-light: the week's average is below the range."
     },
+    "Berries" : {
+      "comment" : "Favourite ingredient."
+    },
+    "Book or report" : {
+      "comment" : "Kind of source."
+    },
     "Both questions are optional. Your answers stay on this iPhone, and in exports or backups you make." : {
       "comment" : "Onboarding questions intro."
+    },
+    "Bread and wraps" : {
+      "comment" : "Favourite ingredient."
+    },
+    "Breakfast" : {
+      "comment" : "Meal slot."
     },
     "Breakfast, lunch, a snack, dinner and an evening snack, each logged with one tap. Change them any time in the Food tab." : {
       "comment" : "Starter meals detail."
@@ -532,6 +661,9 @@
     "Calories" : {
       "comment" : "Quick add field: energy, required.\nTarget name."
     },
+    "Calories should be close to four times protein plus four times carbs plus nine times fat." : {
+      "comment" : "Method equation read aloud."
+    },
     "Calories, highest" : {
       "comment" : "Top of the calorie range."
     },
@@ -546,6 +678,9 @@
     },
     "Carbs (optional)" : {
       "comment" : "Quick add field."
+    },
+    "Carbs are the calories left after protein at four calories a gram and fat at nine, divided by four." : {
+      "comment" : "Method equation read aloud."
     },
     "Categories" : {
 
@@ -595,6 +730,15 @@
     "Check-in day" : {
 
     },
+    "Checking the data" : {
+      "comment" : "Method equation."
+    },
+    "Cheese" : {
+      "comment" : "Favourite ingredient."
+    },
+    "Chicken" : {
+      "comment" : "Favourite ingredient."
+    },
     "Choose a backup folder first." : {
       "comment" : "Backup result: no folder."
     },
@@ -612,6 +756,9 @@
     },
     "Choose another folder" : {
 
+    },
+    "Choose anything that applies. The meals we add and the foods the coach suggests will leave these out. If nothing applies, just continue." : {
+      "comment" : "Onboarding diet step intro."
     },
     "Choose data.db" : {
 
@@ -646,6 +793,15 @@
     "Coming in phase 3" : {
 
     },
+    "Coming with the coach" : {
+      "comment" : "Method topic."
+    },
+    "Common convention" : {
+      "comment" : "Kind of source."
+    },
+    "Computed by the same code the app runs." : {
+
+    },
     "Continue" : {
       "comment" : "Onboarding button."
     },
@@ -654,6 +810,9 @@
     },
     "Cooked weight" : {
 
+    },
+    "Cooked weight changes with how you cook, so a recipe is only as exact as the weight you enter." : {
+      "comment" : "Method limit."
     },
     "Copied %@" : {
       "comment" : "Undo toast after copying a whole day. The argument is the source day.\nUndo toast after copying one meal group. The argument is the meal's name."
@@ -700,6 +859,9 @@
     "Dairy" : {
       "comment" : "Food exclusion category."
     },
+    "Dairy-free" : {
+      "comment" : "Diet option."
+    },
     "Data" : {
 
     },
@@ -720,6 +882,9 @@
     },
     "Day to copy" : {
       "comment" : "Label of the calendar under Earlier day."
+    },
+    "Day-to-day weight changes are not fully independent, because water lingers for a few days. The true uncertainty is therefore probably somewhat larger than the standard error says. Treat the rate as a guide, not a verdict." : {
+      "comment" : "Method limit."
     },
     "Days inside a range count as on target." : {
 
@@ -748,6 +913,12 @@
     "Developer" : {
 
     },
+    "Diet matching follows the ingredients in each meal. Packaged food can contain more, so please keep reading labels if you have an allergy." : {
+      "comment" : "Method limit."
+    },
+    "Dinner" : {
+      "comment" : "Meal slot."
+    },
     "Do you have a medical condition that affects eating or weight?" : {
       "comment" : "Optional question that leads to a doctor prompt (06)."
     },
@@ -763,8 +934,14 @@
     "Each amount needs to be more than zero." : {
       "comment" : "Meal and recipe editors: a component amount is zero or not a number."
     },
+    "Each preset meal is a list of foods and amounts. Whether a meal suits a diet is never typed by hand: it is worked out from the foods inside it, so a vegan or gluten-free filter cannot miss an ingredient that is tagged on a food." : {
+      "comment" : "Method: presets."
+    },
     "Each recipe is also a food in My foods, ready to log and to use in meals." : {
 
+    },
+    "Each weigh-in" : {
+      "comment" : "Method equation."
     },
     "Earlier day" : {
       "comment" : "Title of the screen to copy any past day."
@@ -787,6 +964,9 @@
     "Eating and health questions" : {
 
     },
+    "Eating pattern" : {
+
+    },
     "Edit batch recipe" : {
 
     },
@@ -799,8 +979,20 @@
     "Edit this time" : {
       "comment" : "Long-press menu item: change a meal for this log only."
     },
+    "Egg" : {
+      "comment" : "Food exclusion category."
+    },
+    "Egg-free" : {
+      "comment" : "Diet option."
+    },
+    "Eggs" : {
+      "comment" : "Favourite ingredient."
+    },
     "Energy" : {
 
+    },
+    "Energy balance" : {
+      "comment" : "Method equation."
     },
     "Enter a weight between %@ and %@." : {
       "comment" : "Weigh-in sheet: the weight is missing or outside the accepted range.",
@@ -828,11 +1020,23 @@
     "Estimate" : {
       "comment" : "Marks a quick add, which is an estimate (F24)."
     },
+    "Estimated one-rep max is the weight times one plus the repetitions divided by thirty." : {
+      "comment" : "Method equation read aloud."
+    },
+    "Evening snack" : {
+      "comment" : "Meal slot."
+    },
     "Every change is kept here with its reason." : {
 
     },
     "Every log entry, for a spreadsheet" : {
 
+    },
+    "Every number in MuscleTrack comes from a method written down here: the equation, a worked example, its limits and where it comes from. Nothing is hidden, and nothing here is medical advice." : {
+
+    },
+    "Every preset food is tested to agree with its own macros using these factors." : {
+      "comment" : "Method legend."
     },
     "Every weigh-in, for a spreadsheet" : {
 
@@ -842,6 +1046,15 @@
     },
     "Everything in this file is already in MuscleTrack, so there is nothing new to import." : {
 
+    },
+    "Example: 70 kg, 175 cm, age 25, male formula, moderately active, novice lifter" : {
+      "comment" : "Method example heading."
+    },
+    "Example: seven daily weigh-ins in kg" : {
+      "comment" : "Method example heading."
+    },
+    "Example: seven weigh-ins over 14 days" : {
+      "comment" : "Method example heading."
     },
     "Experienced" : {
       "comment" : "Training experience option."
@@ -879,6 +1092,12 @@
     "Favourite" : {
 
     },
+    "Favourite ingredients" : {
+
+    },
+    "Favourite meals" : {
+
+    },
     "Favourite. %@" : {
       "comment" : "VoiceOver, food rows: a favourite food. The argument is the basis and values."
     },
@@ -887,6 +1106,12 @@
     },
     "Female" : {
       "comment" : "Sex option."
+    },
+    "Fish" : {
+      "comment" : "Food exclusion category."
+    },
+    "Fish-free" : {
+      "comment" : "Diet option."
     },
     "Five simple meals you can log with one tap." : {
       "comment" : "Onboarding meals summary without targets."
@@ -909,8 +1134,14 @@
     "Foods" : {
       "comment" : "Log sheet section of search results."
     },
+    "Foods, meals and batch recipes" : {
+      "comment" : "Method topic."
+    },
     "Foods, meals, recipes, log, weigh-ins, targets and settings" : {
 
+    },
+    "For a food per hundred grams, the value times the grams divided by one hundred. For a food per unit, the value times the count." : {
+      "comment" : "Method equation read aloud."
     },
     "For example, 1995" : {
 
@@ -936,8 +1167,14 @@
     "For your height and weight, it's a good idea to talk with a doctor before changing how you eat." : {
       "comment" : "Doctor prompt (06): BMI under 18.5."
     },
+    "Formulas describe averages across many people. Your own resting energy can be higher or lower, so the app compares the target with what your weight actually does and lets you edit every number." : {
+      "comment" : "Method limit."
+    },
     "From %@" : {
       "comment" : "Target history: the day a set of targets took effect."
+    },
+    "From your answers, the app keeps only meals that pass every restriction, ranks them by your favourites and by how well each meal's energy fits its part of the day, and offers the top %lld for each part of the day. Meals you picked as favourites are always included." : {
+      "comment" : "Method: presets. Argument: meals per part of the day."
     },
     "Fuel" : {
       "comment" : "Audio graph axis: energy eaten.\nAudio graph series: energy eaten per day."
@@ -956,6 +1193,15 @@
     },
     "Give the food a name." : {
       "comment" : "Food editor: the name is empty."
+    },
+    "Gluten" : {
+      "comment" : "Food exclusion category."
+    },
+    "Gluten-free" : {
+      "comment" : "Diet option."
+    },
+    "Gluten-free leaves out oats as well as wheat, because oats are often not certified. Vegan leaves out honey." : {
+      "comment" : "Method limit."
     },
     "Go back and check your answers to continue." : {
       "comment" : "Onboarding: Continue pressed before targets could be proposed."
@@ -999,6 +1245,33 @@
     "History" : {
 
     },
+    "Honest limits, and what stays your call." : {
+      "comment" : "Method topic summary."
+    },
+    "Honey" : {
+      "comment" : "Food exclusion category."
+    },
+    "How a mistyped weight is noticed, and why nothing is deleted." : {
+      "comment" : "Method topic summary."
+    },
+    "How kilograms per week are worked out, and how sure we are." : {
+      "comment" : "Method topic summary."
+    },
+    "How sure" : {
+      "comment" : "Method equation."
+    },
+    "How the numbers work" : {
+
+    },
+    "How these are worked out" : {
+
+    },
+    "If you chose not to say, s is the midpoint, −78." : {
+      "comment" : "Method legend."
+    },
+    "If you skip days, the line takes one step for each missing day, so a gap never makes it jump." : {
+      "comment" : "Method: trend, gaps."
+    },
     "Imperial (lb, ft, in)" : {
       "comment" : "Unit system option."
     },
@@ -1029,17 +1302,38 @@
     "In Finder, choose Go, then Go to Folder, and enter ~/.muscletrack." : {
 
     },
+    "In plain words" : {
+
+    },
     "In this file" : {
+
+    },
+    "In use now" : {
 
     },
     "In your calorie range on average" : {
       "comment" : "Progress, numbers-light: the week's average is in range."
     },
+    "In your library" : {
+
+    },
+    "In your meals" : {
+
+    },
     "Ingredients" : {
 
     },
+    "It uses your raw weigh-ins, not the smoothed line, because smoothing would delay and blur the answer." : {
+      "comment" : "Method: rate."
+    },
+    "Journal article" : {
+      "comment" : "Kind of source."
+    },
     "Keep" : {
 
+    },
+    "Keeps fish and shellfish, leaves out meat and poultry." : {
+      "comment" : "Diet option detail."
     },
     "Kilograms a week" : {
       "comment" : "Band mode option."
@@ -1070,10 +1364,49 @@
     "Latest weigh-in: %@." : {
 
     },
+    "Leaves out almonds, walnuts, cashews, hazelnuts and pistachios." : {
+      "comment" : "Diet option detail."
+    },
+    "Leaves out eggs." : {
+      "comment" : "Diet option detail."
+    },
+    "Leaves out fish." : {
+      "comment" : "Diet option detail."
+    },
+    "Leaves out meat, fish, eggs, dairy and honey." : {
+      "comment" : "Diet option detail."
+    },
+    "Leaves out meat, poultry, fish and shellfish." : {
+      "comment" : "Diet option detail."
+    },
+    "Leaves out milk, cheese, yogurt and butter." : {
+      "comment" : "Diet option detail."
+    },
+    "Leaves out peanuts and peanut butter." : {
+      "comment" : "Diet option detail."
+    },
+    "Leaves out pork, ham and bacon." : {
+      "comment" : "Diet option detail."
+    },
+    "Leaves out shrimp." : {
+      "comment" : "Diet option detail."
+    },
+    "Leaves out tahini and hummus." : {
+      "comment" : "Diet option detail."
+    },
+    "Leaves out tofu, tempeh, edamame, soy milk and soy sauce." : {
+      "comment" : "Diet option detail."
+    },
+    "Leaves out wheat, bread, pasta and oats. Oats are often not certified." : {
+      "comment" : "Diet option detail."
+    },
     "Left out of intake averages. Neutral for your weekly rhythm." : {
       "comment" : "Explains the sick day tag.\nExplains the travelling day tag."
     },
     "Light to eat" : {
+
+    },
+    "Limits" : {
 
     },
     "Line: the smoothed trend" : {
@@ -1115,11 +1448,23 @@
     "Logged today" : {
       "comment" : "Header of today's entries."
     },
+    "Logging an amount" : {
+      "comment" : "Method equation."
+    },
     "Logging to %@" : {
       "comment" : "Log sheet banner when entries go to a past day. The argument is a date."
     },
     "Logs this meal. Touch and hold for portions." : {
       "comment" : "VoiceOver hint on a saved meal button.\nVoiceOver hint on a saved meal in the Log sheet."
+    },
+    "Lunch" : {
+      "comment" : "Meal slot."
+    },
+    "Maintenance and target" : {
+      "comment" : "Method equation."
+    },
+    "Maintenance equals BMR times an activity factor. The target is maintenance times the surplus." : {
+      "comment" : "Method equation read aloud."
     },
     "Male" : {
       "comment" : "Sex option."
@@ -1142,8 +1487,26 @@
     "Meals" : {
       "comment" : "Header of the saved meal buttons on Today."
     },
+    "Meals and recipes with foods on your Never suggest list in Settings are left out. Packaged food can hide ingredients, so please keep checking labels if you have an allergy." : {
+
+    },
+    "Meals are matched by their ingredients. Packaged food can hide others, so please keep checking labels if you have an allergy. This is not medical advice." : {
+
+    },
+    "Meals by part of the day" : {
+
+    },
     "Meals log every food in one tap from Today and the Log sheet." : {
 
+    },
+    "Meals you pick are always included." : {
+
+    },
+    "Meat" : {
+      "comment" : "Food exclusion category."
+    },
+    "Memory" : {
+      "comment" : "Method equation."
     },
     "Metric (kg, cm)" : {
       "comment" : "Unit system option."
@@ -1217,6 +1580,9 @@
     "Next day" : {
       "comment" : "Shows the day after on Today."
     },
+    "Next to the rate sits its standard error: roughly how far the true rate could be from the estimate, given how much your weigh-ins scatter. It shrinks with more weigh-ins and a longer span." : {
+      "comment" : "Method: rate, standard error."
+    },
     "No" : {
       "comment" : "Answer to an optional question."
     },
@@ -1235,6 +1601,9 @@
     "No other days with entries in the last four weeks." : {
       "comment" : "Copy a day sheet when there is nothing to copy."
     },
+    "No pork" : {
+      "comment" : "Diet option."
+    },
     "No saved meals yet" : {
 
     },
@@ -1246,6 +1615,12 @@
     },
     "None yet" : {
       "comment" : "Last backup: never."
+    },
+    "Not active yet" : {
+
+    },
+    "Not added" : {
+
     },
     "Not changed" : {
 
@@ -1265,8 +1640,14 @@
     "Note" : {
 
     },
+    "Nothing below changes your targets today. When it does, you will see why, with these numbers, and you decide whether to accept." : {
+      "comment" : "Method: planned coach."
+    },
     "Nothing has been deleted. Try again, or close and reopen the app." : {
 
+    },
+    "Nothing here is medical advice. If your weight changes faster than you expected, or anything about eating worries you, please talk with a doctor." : {
+      "comment" : "Method: limits."
     },
     "Nothing logged in the last 30 days yet. Logged meals show up here." : {
       "comment" : "Progress: daily fuel summary with no logged days."
@@ -1289,8 +1670,31 @@
     "Numbers-light mode is on, so the figures are hidden here." : {
       "comment" : "Targets screen in numbers-light mode."
     },
+    "Nuts and nut butters" : {
+      "comment" : "Favourite ingredient."
+    },
     "OK" : {
       "comment" : "Dismisses the not-saved alert."
+    },
+    "Oats" : {
+      "comment" : "Favourite ingredient."
+    },
+    "Observed energy use is intake minus the rate times the energy per kilogram, divided by seven. The estimate blends it with the formula." : {
+      "comment" : "Method equation read aloud."
+    },
+    "Odd weigh-ins" : {
+      "comment" : "Method topic."
+    },
+    "Older weigh-ins fade gradually. A reading from %@ days ago counts half as much as today's. The price of a smooth line is delay: it trails a steady change by about %@ days." : {
+      "comment" : "Method: trend. Arguments: half-life in days, lag in days.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Older weigh-ins fade gradually. A reading from %1$@ days ago counts half as much as today's. The price of a smooth line is delay: it trails a steady change by about %2$@ days."
+          }
+        }
+      }
     },
     "On my feet much of the day, or training 5 or more times a week" : {
       "comment" : "Activity level situation."
@@ -1305,6 +1709,9 @@
 
     },
     "Only the year. Targets and coaching are for adults." : {
+
+    },
+    "Open the source" : {
 
     },
     "Opens the entry to change it." : {
@@ -1337,14 +1744,26 @@
     "Past the top of today's range." : {
       "comment" : "Numbers-light fuel card past the calorie maximum. Neutral."
     },
+    "Pasta" : {
+      "comment" : "Favourite ingredient."
+    },
     "Pause coaching" : {
 
+    },
+    "Peanut-free" : {
+      "comment" : "Diet option."
+    },
+    "Peanuts" : {
+      "comment" : "Food exclusion category."
     },
     "Per %@" : {
       "comment" : "A food's values are given per unit. The argument is the unit, like egg."
     },
     "Per 100 g" : {
       "comment" : "A food's values are given per 100 grams."
+    },
+    "Per hundred grams is the summed ingredients times one hundred divided by the cooked grams. Per serving is the summed ingredients divided by the servings." : {
+      "comment" : "Method equation read aloud."
     },
     "Per serving" : {
 
@@ -1355,17 +1774,38 @@
     "Percent of body weight a week" : {
       "comment" : "Band mode option."
     },
+    "Pescatarian" : {
+      "comment" : "Diet option."
+    },
     "Physical work, plus regular training" : {
       "comment" : "Activity level situation."
     },
+    "Pick a few favourites and we'll choose meals around them. All optional, and you can change everything later." : {
+      "comment" : "Onboarding tastes step intro."
+    },
+    "Plain arithmetic" : {
+      "comment" : "Method screen: what a topic rests on."
+    },
     "Please try again." : {
       "comment" : "Settings save failure message."
+    },
+    "Pork" : {
+      "comment" : "Favourite ingredient.\nFood exclusion category."
+    },
+    "Potatoes" : {
+      "comment" : "Favourite ingredient."
+    },
+    "Poultry" : {
+      "comment" : "Food exclusion category."
     },
     "Pounds a week" : {
       "comment" : "Band mode option."
     },
     "Prefer not to say" : {
       "comment" : "Sex option."
+    },
+    "Preset library" : {
+
     },
     "Previous day" : {
       "comment" : "Shows the day before on Today (backfill)."
@@ -1417,6 +1857,9 @@
         }
       }
     },
+    "Protein, fat and carbs" : {
+      "comment" : "Method equation."
+    },
     "Protein, highest" : {
       "comment" : "Top of the protein range."
     },
@@ -1425,6 +1868,15 @@
     },
     "Prototype defaults" : {
       "comment" : "Reason shown in target history."
+    },
+    "Published equation and conventions" : {
+      "comment" : "Method screen: what a topic rests on."
+    },
+    "Published ideas, this app's thresholds" : {
+      "comment" : "Method screen: what a topic rests on."
+    },
+    "Published method" : {
+      "comment" : "Method screen: what a topic rests on."
     },
     "Quick add" : {
       "comment" : "Log sheet row: log calories without a food.\nName shown for a quick add without a name.\nTitle of the quick add form."
@@ -1452,6 +1904,9 @@
     "Ranges" : {
 
     },
+    "Ranking" : {
+      "comment" : "Method equation."
+    },
     "Rate over the last %lld days: %@ a week. Early estimate." : {
       "comment" : "Progress: the early weight rate. Arguments: the window in days, and the signed rate with its unit, like +0.30 kg.",
       "localizations" : {
@@ -1471,6 +1926,12 @@
     },
     "Recent foods" : {
       "comment" : "Log sheet section of foods logged recently."
+    },
+    "Reference database" : {
+      "comment" : "Kind of source."
+    },
+    "Reference details were compiled by the developers. If you spot a mistake, please report it so it can be fixed." : {
+
     },
     "Remove" : {
 
@@ -1507,6 +1968,9 @@
         }
       }
     },
+    "Resting energy (BMR)" : {
+      "comment" : "Method equation."
+    },
     "Restore" : {
       "comment" : "Source of a target change."
     },
@@ -1522,14 +1986,23 @@
     "Rhythm counts days you log completely. The other days are rest days by design." : {
 
     },
+    "Rice" : {
+      "comment" : "Favourite ingredient."
+    },
     "Routine change" : {
       "comment" : "Day tag: a new supplement or a diet change.\nProgress chart marker: a routine change."
     },
     "Rows left out because their date couldn't be read: %lld." : {
 
     },
+    "Rules planned for weekly check-ins. Not active yet." : {
+      "comment" : "Method topic summary."
+    },
     "Safety" : {
 
+    },
+    "Salmon" : {
+      "comment" : "Favourite ingredient."
     },
     "Save" : {
       "comment" : "Saves a changed log entry."
@@ -1558,6 +2031,12 @@
     "Servings: %@" : {
       "comment" : "Recipe rows: the number of servings the batch makes, like Servings: 4."
     },
+    "Sesame" : {
+      "comment" : "Food exclusion category."
+    },
+    "Sesame-free" : {
+      "comment" : "Diet option."
+    },
     "Set starting targets" : {
 
     },
@@ -1579,7 +2058,19 @@
     "Sex" : {
 
     },
+    "Share is the part of your daily calories a meal in that slot is compared with. Without a target, energy fit is left out." : {
+      "comment" : "Method legend."
+    },
+    "Shellfish" : {
+      "comment" : "Food exclusion category."
+    },
+    "Shellfish-free" : {
+      "comment" : "Diet option."
+    },
     "Show targets" : {
+
+    },
+    "Show the example" : {
 
     },
     "Show the numbers" : {
@@ -1591,6 +2082,9 @@
     "Shows meals and gauges without calorie figures." : {
 
     },
+    "Shrimp" : {
+      "comment" : "Favourite ingredient."
+    },
     "Sick" : {
       "comment" : "Day tag."
     },
@@ -1600,11 +2094,17 @@
     "Silences every coach prompt. Logging keeps working." : {
 
     },
+    "Size of a step" : {
+      "comment" : "Method equation."
+    },
     "Skip" : {
       "comment" : "Answer to an optional question: no answer."
     },
     "Slowest" : {
       "comment" : "Lower end of the weekly gain band."
+    },
+    "Snack" : {
+      "comment" : "Meal slot."
     },
     "Some data could not be deleted" : {
       "comment" : "Delete all data stopped partway: title."
@@ -1614,6 +2114,15 @@
     },
     "Some experience" : {
       "comment" : "Training experience option."
+    },
+    "Sources" : {
+
+    },
+    "Soy" : {
+      "comment" : "Food exclusion category."
+    },
+    "Soy-free" : {
+      "comment" : "Diet option."
     },
     "Split the batch into equal servings. You get a food per serving." : {
 
@@ -1626,6 +2135,12 @@
     },
     "Starting targets set in Settings" : {
       "comment" : "Reason shown in target history."
+    },
+    "Step sizes are capped at %@ kcal on purpose, and a target only changes if you say yes." : {
+      "comment" : "Method limit."
+    },
+    "Strength estimate" : {
+      "comment" : "Method equation."
     },
     "Tag day" : {
       "comment" : "Opens the day tags.\nTitle of the day tag sheet."
@@ -1654,6 +2169,9 @@
     "Targets and coaching start once we can confirm you're 18." : {
       "comment" : "Settings row shown instead of targets when the person may be under 18 (06)."
     },
+    "Targets are never set below a floor tied to your BMR, and never far above your maintenance estimate." : {
+      "comment" : "Method limit."
+    },
     "Thank you for telling us. An app that tracks food may not be right for you at the moment, and talking to a doctor or an eating-disorder specialist can help. If you continue, calorie figures are hidden (numbers-light mode, which you can change) and the coach won't change your targets." : {
       "comment" : "Shown after a yes to the eating-disorder screening question (06)."
     },
@@ -1675,8 +2193,31 @@
     "That folder could not be used. Try another one." : {
       "comment" : "Shown when a chosen backup folder cannot be bookmarked."
     },
+    "That is multiplied by an activity factor from %@ to %@ to estimate maintenance: the calories that would keep your weight steady. The factors are a long-standing convention, not a measurement of you." : {
+      "comment" : "Method: targets. Arguments: lowest and highest activity factor.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "That is multiplied by an activity factor from %1$@ to %2$@ to estimate maintenance: the calories that would keep your weight steady. The factors are a long-standing convention, not a measurement of you."
+          }
+        }
+      }
+    },
     "That's %@ from your recent weigh-ins." : {
       "comment" : "Weigh-in sheet: the new weight is far from the recent ones. The argument is the distance with its unit."
+    },
+    "The Coach tab is still being built. These are the rules planned for it, written down now so you can read them before they ever act on your numbers." : {
+      "comment" : "Method: planned coach."
+    },
+    "The app asks when the weigh-in differs from the median of its neighbours by more than %@ kilograms." : {
+      "comment" : "Method equation read aloud. Argument: threshold."
+    },
+    "The app proposes and shows its reasons. You decide, and you can edit every number." : {
+      "comment" : "Method: limits."
+    },
+    "The arithmetic behind every food and recipe figure." : {
+      "comment" : "Method topic summary."
     },
     "The backup could not be created. Try again later." : {
       "comment" : "Backup status: exporting the data did not work."
@@ -1705,6 +2246,9 @@
     "The change could not be saved" : {
 
     },
+    "The check" : {
+      "comment" : "Method equation."
+    },
     "The coach leaves this food out of its options." : {
 
     },
@@ -1717,8 +2261,25 @@
     "The coach won't suggest foods in these groups." : {
 
     },
+    "The energy in a kilogram of weight change is not a constant. It depends on how much of the change is fat and how much is lean tissue, so the figure is only used for estimates and never for large steps." : {
+      "comment" : "Method limit."
+    },
     "The export couldn't be prepared just now. Try again in a moment." : {
 
+    },
+    "The five starter meals include foods you leave out, so they aren't offered." : {
+      "comment" : "Onboarding meals step when the starter meals conflict with the diet."
+    },
+    "The half-life is %@ days and the line lags a steady change by about %@ days." : {
+      "comment" : "Method equation read aloud. Arguments: half-life and lag.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "The half-life is %1$@ days and the line lags a steady change by about %2$@ days."
+          }
+        }
+      }
     },
     "The import couldn't be finished. Nothing was changed. Try again in a moment." : {
       "comment" : "CLI import: an unexpected error."
@@ -1731,6 +2292,9 @@
     },
     "The last backup did not complete. Try again, or choose another folder." : {
       "comment" : "Backup status: an unknown failure."
+    },
+    "The line shows direction. It follows water as well as tissue, and cannot tell them apart." : {
+      "comment" : "Method limit."
     },
     "The meals cover about half of your daily target." : {
       "comment" : "Numbers-light meal summary."
@@ -1747,8 +2311,35 @@
     "The meals give you a simple start." : {
       "comment" : "Numbers-light meal summary."
     },
+    "The median idea is established. The %@ kg line and the neighbour counts are this app's choices, picked to catch typing slips without nagging." : {
+      "comment" : "Method limit. Argument: threshold."
+    },
+    "The median is used instead of the average because one wrong reading barely moves it. That is the idea behind robust statistics." : {
+      "comment" : "Method: odd weigh-ins."
+    },
+    "The new trend equals the old trend plus alpha times the difference between the weigh-in and the old trend. Alpha is %@." : {
+      "comment" : "Method equation read aloud. Argument: alpha."
+    },
+    "The preset foods use rounded, typical values for plain ingredients. Most are close to a USDA FoodData Central entry, and a few starter foods differ more. They are not brand values, none come from a recipe website, and they are not measured for your food. Edit any food to match what you buy." : {
+      "comment" : "Method: presets."
+    },
+    "The preset meals" : {
+      "comment" : "Method topic."
+    },
+    "The rate" : {
+      "comment" : "Method equation."
+    },
+    "The rate is the slope of a straight line fitted through your weigh-ins by least squares, the method published by Legendre in 1805 and Gauss in 1809. The slope is kilograms per day, so it is multiplied by 7." : {
+      "comment" : "Method: rate."
+    },
     "The rest of your calories. Carbs follow when you change the others." : {
       "comment" : "Reason for the carbs target."
+    },
+    "The slope is the sum of day differences times weight differences, divided by the sum of squared day differences. The weekly rate is seven times the slope." : {
+      "comment" : "Method equation read aloud."
+    },
+    "The standard error is the square root of the summed squared residuals divided by n minus two and by the summed squared day differences, times seven." : {
+      "comment" : "Method equation read aloud."
     },
     "The starter meals add up to about %@ of %@ kcal." : {
       "comment" : "Onboarding meals summary. Arguments: about-figure and the calorie target.",
@@ -1764,6 +2355,26 @@
     "The targets could not be saved" : {
 
     },
+    "The trend line" : {
+      "comment" : "Method topic."
+    },
+    "The value %@ is a common, practical choice, not a result from a study. A smaller value would be smoother and slower." : {
+      "comment" : "Method limit. Argument: alpha."
+    },
+    "The weekly gain band is %@ to %@ kg a week, or the same figures as a percent of body weight if you choose that. The percent version follows published guidance for lifters in a building phase, which suggests gaining about 0.25 to 0.5 %% of body weight a week and more slowly the more advanced you are. The kilogram version is this app's original default." : {
+      "comment" : "Method: targets, the gain band.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "The weekly gain band is %1$@ to %2$@ kg a week, or the same figures as a percent of body weight if you choose that. The percent version follows published guidance for lifters in a building phase, which suggests gaining about 0.25 to 0.5 %% of body weight a week and more slowly the more advanced you are. The kilogram version is this app's original default."
+          }
+        }
+      }
+    },
+    "The weekly look compares your rate with the band, after a settling period, and only with enough weigh-ins." : {
+      "comment" : "Method equation read aloud."
+    },
     "The weigh-in couldn't be saved just now. Try again." : {
       "comment" : "Weigh-in sheet: an unexpected error while saving."
     },
@@ -1772,6 +2383,15 @@
     },
     "There is no backup folder yet, so MuscleTrack can't save a copy of your current data first. You can choose a folder in Settings, or import without a backup." : {
       "comment" : "CLI import: no backup folder is set up."
+    },
+    "These are alternatives to choose from, not a plan for one day." : {
+
+    },
+    "These are estimates. Each formula describes an average over many people, and you are one person." : {
+      "comment" : "Method: limits."
+    },
+    "This app's own design" : {
+      "comment" : "Method screen: what a topic rests on."
     },
     "This changes the meal for this log only. The saved meal stays the same. Set an item to 0 to leave it out." : {
       "comment" : "Footer of the Edit this time sheet."
@@ -1784,6 +2404,12 @@
     },
     "This day is partial" : {
       "comment" : "Marks the day's log as partial."
+    },
+    "This equals taking g ordinary daily steps towards the same weight." : {
+      "comment" : "Method legend."
+    },
+    "This example shows calorie figures, which numbers-light mode keeps hidden." : {
+
     },
     "This food comes from a batch recipe. Change its name and values in Batch recipes." : {
 
@@ -1806,6 +2432,9 @@
     "Today's weight is saved as your first weigh-in." : {
 
     },
+    "Tofu and tempeh" : {
+      "comment" : "Favourite ingredient."
+    },
     "Training experience" : {
 
     },
@@ -1815,11 +2444,23 @@
     "Travelling" : {
       "comment" : "Day tag."
     },
+    "Tree nuts" : {
+      "comment" : "Food exclusion category."
+    },
+    "Tree-nut-free" : {
+      "comment" : "Diet option."
+    },
     "Trend" : {
       "comment" : "Audio graph series: the smoothed weight."
     },
     "Try again" : {
 
+    },
+    "Tuna" : {
+      "comment" : "Favourite ingredient."
+    },
+    "Turkey" : {
+      "comment" : "Favourite ingredient."
     },
     "Two questions" : {
 
@@ -1854,11 +2495,20 @@
     "Values are given" : {
 
     },
+    "Vegan" : {
+      "comment" : "Diet option."
+    },
+    "Vegetarian" : {
+      "comment" : "Diet option."
+    },
     "Version" : {
 
     },
     "Viewing %@. New entries go to this day." : {
       "comment" : "Banner on Today when a past day is shown. The argument is a date."
+    },
+    "Water, salt, sleep and training move your weight from day to day. A few weeks of weigh-ins say far more than any single morning." : {
+      "comment" : "Method: limits."
     },
     "Weekly averages" : {
 
@@ -1868,6 +2518,9 @@
     },
     "Weekly gain band" : {
       "comment" : "Target name."
+    },
+    "Weekly look" : {
+      "comment" : "Method equation."
     },
     "Weekly rhythm goal" : {
 
@@ -1934,13 +2587,48 @@
     "What it makes" : {
 
     },
+    "What these numbers can't do" : {
+      "comment" : "Method topic."
+    },
+    "What you like" : {
+
+    },
+    "What's included" : {
+
+    },
     "When a backup folder is chosen, a backup is saved before the change." : {
 
+    },
+    "When you log a weight, the app compares it with the median of the weigh-ins around it: up to %lld before and %lld after, each within %lld days, and at least %lld of them. If it is more than %@ kg away, the app asks whether it is right." : {
+      "comment" : "Method: odd weigh-ins. Arguments: neighbours each side, window days, minimum neighbours, threshold.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "When you log a weight, the app compares it with the median of the weigh-ins around it: up to %1$lld before and %2$lld after, each within %3$lld days, and at least %4$lld of them. If it is more than %5$@ kg away, the app asks whether it is right."
+          }
+        }
+      }
     },
     "Where the file is" : {
 
     },
+    "Where they come from and how yours are chosen." : {
+      "comment" : "Method topic summary."
+    },
+    "Where your calories, protein and fat come from." : {
+      "comment" : "Method topic summary."
+    },
+    "White fish" : {
+      "comment" : "Favourite ingredient."
+    },
     "Why the change" : {
+
+    },
+    "Why the line is smoother than your scale." : {
+      "comment" : "Method topic summary."
+    },
+    "Worked example" : {
 
     },
     "Worth a chat with a doctor" : {
@@ -1957,6 +2645,9 @@
     },
     "Yield" : {
 
+    },
+    "Yogurt and quark" : {
+      "comment" : "Favourite ingredient."
     },
     "You" : {
       "comment" : "Source of a target change: the person."
@@ -1993,8 +2684,22 @@
     "Your backup is up to date." : {
       "comment" : "Backup result: none was due."
     },
+    "Your calorie target is maintenance plus a surplus of %@ %% (%@ %% if you are an advanced lifter), rounded to the nearest %@ kcal. Protein is %@ g per kg of body weight (range %@ to %@), fat is %@ g per kg, and carbs are whatever energy is left." : {
+      "comment" : "Method: targets. Arguments: surplus percentages, rounding step, protein and fat grams per kg.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Your calorie target is maintenance plus a surplus of %1$@ %% (%2$@ %% if you are an advanced lifter), rounded to the nearest %3$@ kcal. Protein is %4$@ g per kg of body weight (range %5$@ to %6$@), fat is %7$@ g per kg, and carbs are whatever energy is left."
+          }
+        }
+      }
+    },
     "Your data could not be deleted" : {
       "comment" : "Delete all data failed: title."
+    },
+    "Your food" : {
+
     },
     "Your history is in Today and Progress now." : {
 
@@ -2018,6 +2723,12 @@
           }
         }
       }
+    },
+    "Your rate of change" : {
+      "comment" : "Method topic."
+    },
+    "Your resting energy use, called BMR, is estimated with the Mifflin–St Jeor equation: a published formula fitted to measurements of healthy adults." : {
+      "comment" : "Method: targets."
     },
     "Your saved meals add up to %@." : {
       "comment" : "First day without a target. The argument is like: about 2,550 kcal."
@@ -2045,6 +2756,9 @@
     "Your saved meals cover today's fuel." : {
       "comment" : "First day, numbers-light: the saved meals reach the target."
     },
+    "Your starting targets" : {
+      "comment" : "Method topic."
+    },
     "Your starting targets are ready. Numbers-light mode is on, so the figures are hidden. You can see and change them in Settings at any time." : {
       "comment" : "Onboarding targets step in numbers-light mode."
     },
@@ -2059,6 +2773,9 @@
     },
     "Your weight is changing faster than expected. It's worth talking with a doctor." : {
       "comment" : "Doctor prompt (06) for weight changes. Not shown in onboarding."
+    },
+    "Your weight moves a kilo or more from day to day with water, salt and food still being digested. The trend line smooths that out with an exponentially weighted moving average: each weigh-in moves the line %@ %% of the way towards it." : {
+      "comment" : "Method: trend. Argument: smoothing percent."
     },
     "^[%lld food](inflect: true) · %@" : {
       "comment" : "Meal rows: the number of foods and the meal's energy and protein.",
@@ -2081,6 +2798,12 @@
           }
         }
       }
+    },
+    "^[%lld meal](inflect: true)" : {
+      "comment" : "Preset library: how many meals a part of the day offers."
+    },
+    "^[%lld recipe](inflect: true)" : {
+      "comment" : "Preset library: how many batch recipes are offered."
     },
     "cm" : {
       "comment" : "Unit after the height field."
@@ -2121,6 +2844,12 @@
     "lb" : {
       "comment" : "Unit after the weight field."
     },
+    "n is the number of weigh-ins. A residual is how far a weigh-in sits from the line." : {
+      "comment" : "Method legend."
+    },
+    "s is +5 for the male formula and −161 for the female formula." : {
+      "comment" : "Method legend."
+    },
     "servings" : {
 
     },
@@ -2130,8 +2859,14 @@
     "units, optional" : {
 
     },
+    "x is the day number, y is the weight, and x̄ and ȳ are their averages." : {
+      "comment" : "Method legend."
+    },
     "½×" : {
       "comment" : "Half a portion of a saved meal."
+    },
+    "α, called alpha, is the share of the gap closed by each new weigh-in." : {
+      "comment" : "Method legend."
     }
   },
   "version" : "1.0"

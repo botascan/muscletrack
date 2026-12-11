@@ -4,7 +4,7 @@ import GainUI
 import SwiftUI
 
 /// The Food tab's root (03 Food): foods with search and favourites, and links to meals,
-/// batch recipes, and export and import. The grocery list is V1 (F21). The shell owns the
+/// batch recipes, the preset library, and export and import. The grocery list is V1 (F21). The shell owns the
 /// navigation stack.
 struct FoodScreen: View {
   @Environment(AppModel.self) private var model
@@ -114,6 +114,12 @@ struct FoodScreen: View {
       }
       .badge(recipes)
       .accessibilityIdentifier("food-recipes-link")
+      NavigationLink {
+        PresetLibraryView()
+      } label: {
+        IconText(systemImage: "books.vertical") { Text("Preset library") }
+      }
+      .accessibilityIdentifier("food-presets-link")
       NavigationLink {
         DataTransferView()
       } label: {

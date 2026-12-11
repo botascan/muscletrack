@@ -3,7 +3,7 @@ import GainData
 import GainUI
 import SwiftUI
 
-/// Onboarding (03 Onboarding, F01): eight short steps, under two minutes, no permission
+/// Onboarding (03 Onboarding, F01): short steps, about two minutes, no permission
 /// prompts. The shell shows it until `Profile.onboardingCompletedAt` is set; `finish` sets it,
 /// then `onFinish` runs and the shell shows the tabs.
 struct OnboardingFlow: View {
@@ -38,6 +38,8 @@ struct OnboardingFlow: View {
     case .dailyLife: OnboardingDailyLifeStep(onboarding: onboarding)
     case .questions: OnboardingQuestionsStep(onboarding: onboarding)
     case .targets: OnboardingTargetsStep(onboarding: onboarding)
+    case .diet: OnboardingDietStep(onboarding: onboarding)
+    case .tastes: OnboardingTastesStep(onboarding: onboarding)
     case .meals: OnboardingMealsStep(onboarding: onboarding)
     case .done: OnboardingDoneStep(onboarding: onboarding, onFinish: onFinish)
     }

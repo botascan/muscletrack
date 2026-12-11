@@ -157,8 +157,13 @@ final class OnboardingUITests: XCTestCase {
       String(describing: calories.value ?? "").contains("2,600"),
       "Calories: \(String(describing: calories.value))")
     try audit(app)
-    tapContinue(app, from: "targets", expecting: "Meals")
+    tapContinue(app, from: "targets", expecting: "Your food")
+    try audit(app)
+    tapContinue(app, from: "diet", expecting: "What you like")
+    try audit(app)
+    tapContinue(app, from: "tastes", expecting: "Meals")
 
+    // No questionnaire answers: the five starter meals stay the default.
     let summary = element(app, "onboarding-meals-summary")
     XCTAssertTrue(summary.waitForExistence(timeout: 5))
     XCTAssertTrue(
@@ -194,8 +199,10 @@ final class OnboardingUITests: XCTestCase {
     tapContinue(app, from: "body", expecting: "Daily life")
     tapContinue(app, from: "dailyLife", expecting: "Two questions")
     // No targets step.
-    tapContinue(app, from: "questions", expecting: "Meals")
+    tapContinue(app, from: "questions", expecting: "Your food")
     XCTAssertFalse(element(app, "onboarding-calories").exists)
+    tapContinue(app, from: "diet", expecting: "What you like")
+    tapContinue(app, from: "tastes", expecting: "Meals")
     tapContinue(app, from: "meals", expecting: "All set")
     finishOnboarding(app)
 
@@ -233,7 +240,9 @@ final class OnboardingUITests: XCTestCase {
     XCTAssertTrue(element(app, "onboarding-show-numbers").waitForExistence(timeout: 5))
     XCTAssertFalse(element(app, "onboarding-calories").exists)
     try audit(app)
-    tapContinue(app, from: "targets", expecting: "Meals")
+    tapContinue(app, from: "targets", expecting: "Your food")
+    tapContinue(app, from: "diet", expecting: "What you like")
+    tapContinue(app, from: "tastes", expecting: "Meals")
     let summary = element(app, "onboarding-meals-summary")
     XCTAssertTrue(summary.waitForExistence(timeout: 5))
     XCTAssertFalse(summary.label.contains("kcal"), summary.label)
@@ -250,5 +259,62 @@ final class OnboardingUITests: XCTestCase {
     }
     XCTAssertTrue(numbersLight.waitForExistence(timeout: 5))
     XCTAssertEqual(numbersLight.value as? String, "1")
+  }
+
+  /// The food questionnaire (diet, then tastes) shapes the meals offered, and a diet that the
+  /// five starter meals break takes them off the menu.
+  @MainActor
+  func testFoodQuestionnaireOffersMealsThatFitTheDiet() throws {
+    let app = launchApp()
+    try startAndEnterAge(app, "1990", auditing: false)
+    tapContinue(app, from: "age", expecting: "About you")
+    try enterAdultBody(app, auditing: false)
+    tapContinue(app, from: "body", expecting: "Daily life")
+    tap(app, "onboarding-activity-light")
+    tap(app, "onboarding-experience-novice")
+    tapContinue(app, from: "dailyLife", expecting: "Two questions")
+    tap(app, "onboarding-screening-no")
+    tap(app, "onboarding-medical-no")
+    tapContinue(app, from: "questions", expecting: "Your targets")
+    tapContinue(app, from: "targets", expecting: "Your food")
+
+    // The switch sits at the right edge of its row, so that is where a person taps.
+    let vegan = app.switches["onboarding-diet-vegan"]
+    var swipes = 0
+    while !(vegan.exists && vegan.isHittable), swipes < 4 {
+      app.swipeUp()
+      swipes += 1
+    }
+    XCTAssertTrue(vegan.waitForExistence(timeout: 5))
+    vegan.coordinate(withNormalizedOffset: CGVector(dx: 0.92, dy: 0.5)).tap()
+    XCTAssertEqual(vegan.value as? String, "1")
+    tapContinue(app, from: "diet", expecting: "What you like")
+
+    // Only ingredients a vegan meal can use are offered.
+    XCTAssertTrue(element(app, "onboarding-ingredient-beans").waitForExistence(timeout: 5))
+    XCTAssertFalse(element(app, "onboarding-ingredient-chicken").exists)
+    tap(app, "onboarding-ingredient-beans")
+    try audit(app)
+    tapContinue(app, from: "tastes", expecting: "Meals")
+
+    XCTAssertTrue(element(app, "onboarding-meals-picked").waitForExistence(timeout: 5))
+    XCTAssertTrue(element(app, "onboarding-meals-starter-conflict").exists)
+    XCTAssertFalse(element(app, "onboarding-meals-starter").exists)
+    try audit(app)
+    tapContinue(app, from: "meals", expecting: "All set")
+    finishOnboarding(app)
+  }
+
+  /// "How the numbers work" opens from Welcome and from Settings, with topics and sources.
+  @MainActor
+  func testMethodScreenIsReachableFromWelcome() throws {
+    let app = launchApp()
+    tap(app, "onboarding-method", timeout: 10)
+    XCTAssertTrue(app.navigationBars["How the numbers work"].waitForExistence(timeout: 5))
+    XCTAssertTrue(element(app, "method-topic-trend").waitForExistence(timeout: 5))
+    try audit(app)
+    tap(app, "method-topic-trend")
+    XCTAssertTrue(element(app, "method-topic-view-trend").waitForExistence(timeout: 5))
+    try audit(app)
   }
 }

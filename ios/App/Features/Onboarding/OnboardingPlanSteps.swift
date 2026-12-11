@@ -132,6 +132,15 @@ struct OnboardingTargetsStep: View {
           .accessibilityIdentifier("onboarding-show-numbers")
         }
       }
+
+      Section {
+        NavigationLink {
+          MethodScreen(numbersLightOverride: onboarding.numbersLight && !onboarding.revealNumbers)
+        } label: {
+          IconText(systemImage: "function") { Text("How these are worked out") }
+        }
+        .accessibilityIdentifier("onboarding-method-targets")
+      }
     }
     .navigationTitle("Your targets")
     .onAppear {
@@ -230,15 +239,34 @@ struct OnboardingMealsStep: View {
       } else {
         Section {
           SettingsChoiceRow(
-            title: String(localized: "Add the starter meals", comment: "Meals choice."),
-            detail: String(
-              localized:
-                "Breakfast, lunch, a snack, dinner and an evening snack, each logged with one tap. Change them any time in the Food tab.",
-              comment: "Starter meals detail."),
-            isSelected: onboarding.mealChoice == .starter,
-            identifier: "onboarding-meals-starter"
+            title: String(localized: "Add meals picked for you", comment: "Meals choice."),
+            detail: pickedDetail,
+            isSelected: onboarding.mealChoice == .picked,
+            identifier: "onboarding-meals-picked"
           ) {
-            onboarding.mealChoice = .starter
+            onboarding.mealChoice = .picked
+          }
+          if onboarding.starterMealsConflict {
+            SettingsNote(
+              text: String(
+                localized:
+                  "The five starter meals include foods you leave out, so they aren't offered.",
+                comment: "Onboarding meals step when the starter meals conflict with the diet."),
+              systemImage: "info.circle"
+            )
+            .accessibilityIdentifier("onboarding-meals-starter-conflict")
+          } else {
+            SettingsChoiceRow(
+              title: String(localized: "Add the starter meals", comment: "Meals choice."),
+              detail: String(
+                localized:
+                  "Breakfast, lunch, a snack, dinner and an evening snack, each logged with one tap. Change them any time in the Food tab.",
+                comment: "Starter meals detail."),
+              isSelected: onboarding.mealChoice == .starter,
+              identifier: "onboarding-meals-starter"
+            ) {
+              onboarding.mealChoice = .starter
+            }
           }
           SettingsChoiceRow(
             title: String(localized: "Build my own", comment: "Meals choice."),
@@ -261,9 +289,14 @@ struct OnboardingMealsStep: View {
           Text("Saved meals")
             .foregroundStyle(Color.primary)
         }
-        Section {
-          summary(
-            kcal: OnboardingMealsSummary.starterMeals(in: model.context).kcal, starter: true)
+
+        if onboarding.mealChoice == .picked {
+          pickedPreview
+        } else if onboarding.mealChoice == .starter, !onboarding.starterMealsConflict {
+          Section {
+            summary(
+              kcal: OnboardingMealsSummary.starterMeals(in: model.context).kcal, starter: true)
+          }
         }
       }
     }
@@ -275,6 +308,62 @@ struct OnboardingMealsStep: View {
       ) {
         onboarding.advance(from: .meals)
       }
+    }
+  }
+
+  /// "12 meals and 4 batch recipes that fit your answers."
+  private var pickedDetail: String {
+    let suggestion = onboarding.suggestion
+    let meals = suggestion.meals.count
+    let batches = suggestion.batches.count
+    return String(
+      localized:
+        "\(meals) meals and \(batches) batch recipes that fit your answers. Change them any time in the Food tab.",
+      comment: "Picked meals detail. Arguments: number of meals and number of batch recipes.")
+  }
+
+  /// What "picked for you" includes, grouped by part of the day. The figures are rounded and
+  /// left out in numbers-light mode (06).
+  @ViewBuilder
+  private var pickedPreview: some View {
+    let suggestion = onboarding.suggestion
+    Section {
+      ForEach(MealSlot.allCases, id: \.self) { slot in
+        let meals = suggestion.meals.filter { $0.slot == slot }
+        if !meals.isEmpty {
+          DisclosureGroup {
+            ForEach(meals) { meal in
+              VStack(alignment: .leading, spacing: 2) {
+                Text(meal.name)
+                if !onboarding.numbersLight {
+                  Text(OnboardingTastesStep.detail(meal))
+                    .font(.subheadline)
+                }
+              }
+              .accessibilityElement(children: .combine)
+            }
+          } label: {
+            Text(FoodQuestionnaireCopy.slot(slot))
+              .foregroundStyle(Color.primary)
+          }
+          .accessibilityIdentifier("onboarding-picked-\(slot.rawValue)")
+        }
+      }
+      if !suggestion.batches.isEmpty {
+        DisclosureGroup {
+          ForEach(suggestion.batches) { batch in Text(batch.name) }
+        } label: {
+          Text("Batch recipes")
+            .foregroundStyle(Color.primary)
+        }
+        .accessibilityIdentifier("onboarding-picked-batches")
+      }
+    } header: {
+      Text("What's included")
+        .foregroundStyle(Color.primary)
+    } footer: {
+      Text("These are alternatives to choose from, not a plan for one day.")
+        .foregroundStyle(Color.primary)
     }
   }
 

@@ -26,10 +26,28 @@ enum AccessibilityAudit {
             + "\(element.frame) under or in system chrome \(bar); not failed")
         return true
       }
+      if issue.auditType == .contrast, isCutByActionBar(element, in: app) {
+        print(
+          "Audit note (\(screen)): \(issue.compactDescription) on \(described) "
+            + "\(element.frame) partly scrolled under the pinned onboarding button; not failed")
+        return true
+      }
       print("Audit issue (\(screen)): \(issue.compactDescription) on \(described)")
       print("Audit detail (\(screen)): \(issue.detailedDescription)")
       return false
     }
+  }
+
+  /// A row that the onboarding step's pinned Continue area cuts in half. The audit measures the
+  /// contrast of the half-hidden text; scrolling shows it whole. Only elements that cross the
+  /// area's top edge count: the area starts 12 points above the button (`onboardingActions`).
+  @MainActor
+  private static func isCutByActionBar(_ element: XCUIElement, in app: XCUIApplication) -> Bool {
+    let button = app.buttons
+      .matching(NSPredicate(format: "identifier BEGINSWITH 'onboarding-continue-'")).firstMatch
+    guard button.exists else { return false }
+    let top = button.frame.minY - 12
+    return element.frame.minY < top && element.frame.maxY > top
   }
 
   /// The navigation bar, toolbar, tab bar, alert or keyboard that overlaps the element, if any.

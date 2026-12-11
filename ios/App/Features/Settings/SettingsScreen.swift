@@ -205,6 +205,13 @@ struct SettingsScreen: View {
         IconText(systemImage: "info.circle") { Text("About, safety and not medical advice") }
       }
       .accessibilityIdentifier("settings-about")
+
+      NavigationLink {
+        MethodScreen()
+      } label: {
+        IconText(systemImage: "function") { Text("How the numbers work") }
+      }
+      .accessibilityIdentifier("settings-method")
     } header: {
       // No fixedSize, as for the other headers: with it the audit reported the header clipped.
       Text("About")

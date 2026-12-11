@@ -18,7 +18,11 @@ a diet app can feed restriction, so both directions matter.
   an eating disorder?" If yes: say the app may not be right for this and suggest talking to a
   professional, turn the coach's target changes off, turn numbers-light mode on (the person can
   change it), and hide waist measurement. The answer can be changed in Settings.
-- **Numbers-light mode.** Shows meals and gauges without calorie figures.
+- **Numbers-light mode.** Shows meals and gauges without calorie figures. The Method screen
+  (08) hides its calorie examples behind a reveal in this mode.
+- **Food questionnaire.** Dietary restrictions are hard rules for preset meals, never a goal. The
+  questionnaire never asks for a weight goal or a "foods to avoid for weight" list, only
+  allergies, eating patterns and tastes.
 - **Doctor prompts**, calm and dismissible: BMI under 18.5; unplanned loss (trend below
   −0.5 kg/week over 3 weeks, unless the days are tagged sick, in which case still show it once
   the person is well); trend above +1.0 kg/week over 3 weeks; before first use if the person

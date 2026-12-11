@@ -207,6 +207,23 @@ public struct CoachConfig: Sendable, Hashable {
   /// Check-in weekday, `Calendar` numbering (1 = Sunday).
   public var checkInWeekdayDefault = 1
 
+  // MARK: Preset library (food questionnaire)
+
+  /// Meals offered for each slot (breakfast, lunch, snack, dinner, evening snack).
+  public var presetMealsPerSlot = 3
+  /// Meals the person picked as favourites are always offered, up to this many in all.
+  public var presetMaxMeals = 24
+  /// Batch recipes offered.
+  public var presetBatchCount = 4
+  /// Ranking weights: a picked favourite meal, each picked favourite ingredient in a meal, and
+  /// how close a meal's energy is to its slot's share of the calorie target (0 to 1 of this).
+  public var presetFavouriteMealWeight = 10.0
+  public var presetIngredientWeight = 2.0
+  public var presetEnergyFitWeight = 1.0
+  /// The share of the day's calories a meal in each slot is compared with, in `MealSlot`
+  /// order: breakfast, lunch, snack, dinner, evening snack.
+  public var presetSlotShares = [0.25, 0.30, 0.10, 0.28, 0.07]
+
   // MARK: Safety (06)
 
   /// Targets, coach, check-ins, waist and rate verdicts need at least this age.

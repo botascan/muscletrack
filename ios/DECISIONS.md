@@ -458,3 +458,38 @@ S13, D11).**
   rest." when a later step fails after the first save; a failed re-seed is not an error (S13,
   D11). Known gap: after a partial erase the profile is gone, so the shell may show onboarding
   before that alert appears; the path is unit-tested only.
+
+**2026-12-10. Open math screen, preset library and food questionnaire.**
+- *Method screen* (`App/Features/Method/`, spec in `docs/ios/08-method.md`): every method is
+  stated in the app with equation, a live-computed worked example, limits and sources. Figures
+  come from `CoachConfig`; a test compares the examples with `GainCore`. Coach rules that do not
+  act yet (verdict step size, expenditure blend, Epley) are shown under "Not active yet" rather
+  than described as if they were running. Calorie examples hide behind a reveal in numbers-light
+  mode.
+- *No scraping.* The preset library was authored, not taken from cooking websites: recipes and
+  photos are copyrighted and scraped nutrition cannot be checked. Values are typical rounded
+  figures, compared with FoodData Central the same day (next entry).
+- *Diet traits are derived from foods.* A meal's diet follows its ingredients, so a filter
+  cannot miss a tagged food. Oats count as gluten and honey as non-vegan, to stay on the safe
+  side. Restrictions are hard rules; favourites only rank.
+- *Questionnaire steps* "diet" and "tastes" sit after targets and before meals. Both are
+  optional. Tastes is skipped when meals already exist (CLI import). With any answer given, the
+  default meals option is "picked for you"; the starter meals are hidden when the diet conflicts
+  with them. A choice the person made is never overridden.
+- Restrictions are stored in `profile.exclusions` (as trait names) and the seed foods get their
+  diet categories, so Settings "Never suggest" and the future coach respect them.
+- *Preset library on the Food tab* (Food > Preset library): meals by part of the day, plus
+  batch recipes, added one tap at a time through `PresetInstaller`. `profile.exclusions` is read
+  as trait names; other categories do not filter presets. A preset counts as already added when
+  something by its name exists, which is the installer's own rule, so a removed meal can be
+  added again.
+
+**2026-12-10. Sources and food values checked.** Method and per-item depth in
+`docs/ios/08-method.md`.
+- *USDA wins over remembered values* for non-seed preset foods; the 16 seed foods stay as
+  `Seeder.swift` has them, to keep parity with the CLI. The owner then chose to correct ground
+  turkey in both seeds (176/22/0/9 to 203/27.4/0/10.4); existing databases are not rewritten.
+  Four seed foods still differ and are listed in 08.
+- *Carbs include fibre* (USDA convention) in the preset library.
+- *Screen wording* about the preset values no longer says they were not copied from any one
+  entry, since corrected rows follow their USDA entry.

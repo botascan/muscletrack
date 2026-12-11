@@ -56,9 +56,13 @@ tab bar's bottom accessory. Settings opens from the avatar button on Today.
 3. Body: height, weight, sex option (male, female, prefer not to say), units.
 4. Daily life: activity described in plain situations; training experience.
 5. Optional screening question (06), with "Skip".
-6. Targets: calories, protein, fat, carbs, band, each with a one-line reason and editable.
-7. Meals: starter meals, build my own, or later. Shows what the starter meals add up to.
-8. Done: "Log your first meal." No permission prompts in this flow.
+6. Targets: calories, protein, fat, carbs, band, each with a one-line reason and editable. Links to "How the numbers work" (08).
+7. Your food: dietary restrictions (eating pattern, allergies, other). Optional, never required. Restrictions are hard rules.
+8. What you like: favourite ingredients and favourite meals, offered only from what the restrictions allow. Skipped when meals already exist (CLI import).
+9. Meals: add meals picked for you from the answers (the default when anything was answered), starter meals (hidden when the diet conflicts with them), build my own, or later. Shows what the choice adds up to.
+10. Done: "Log your first meal." No permission prompts in this flow.
+
+Welcome also links to "How the numbers work" (08).
 
 ### Today
 

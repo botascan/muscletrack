@@ -49,3 +49,12 @@ hypothesis.
 6. Does week-one intake help feel useful, or premature?
 7. Do people use "make it permanent", and do permanent changes stick?
 8. Does the appetite question change which options people choose?
+
+## Preset library and method citations
+
+| Item | Status |
+|---|---|
+| Preset foods (106) | Compared with USDA FoodData Central on 2026-12-10; 105 have a mapped entry (quark has none). 17 non-seed values were corrected, and ground turkey was then corrected in the app and CLI seed on the owner's decision. Four of the 16 seed foods still differ and were left as they are. Details in [08](08-method.md#food-values-check) |
+| Preset meals (80) and batch recipes (20) | Original generic compositions written for this app. **Not scraped or copied from any cooking website.** The compositions themselves have no external source to check. Internally tested for plausible portions and menus that survive every restriction |
+| Diet traits (vegan, gluten-free and so on) | Derived from foods, not typed per meal. Allergy matching covers ingredients only, not packaged-food cross-contamination |
+| Citations on the in-app Method screen (08) | Checked on 2026-12-10, to the depth stated per source in [08](08-method.md#citation-check). No author, year, title or venue was wrong. Books were checked in catalogues and secondary sources, not read |

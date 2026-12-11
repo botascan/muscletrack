@@ -5,13 +5,15 @@ import Observation
 import SwiftData
 
 /// The steps of onboarding (03 Onboarding). Welcome is the root; the others are pushed.
+/// `diet` and `tastes` are the food questionnaire: what to leave out, then what the person likes.
 enum OnboardingStep: String, Hashable, CaseIterable {
-  case welcome, age, body, dailyLife, questions, targets, meals, done
+  case welcome, age, body, dailyLife, questions, targets, diet, tastes, meals, done
 }
 
-/// Step 7: what to do about meals.
+/// The meals step: what to do about meals. `picked` adds the preset meals chosen from the food
+/// questionnaire; `starter` adds the prototype's five meals.
 enum OnboardingMealChoice: String, CaseIterable {
-  case starter, buildOwn, later
+  case picked, starter, buildOwn, later
 }
 
 enum OnboardingError: Error, Equatable {
@@ -50,7 +52,16 @@ final class OnboardingModel {
   private(set) var screening: ScreeningAnswer = .unanswered
   var medicalCondition: ScreeningAnswer = .unanswered
   var numbersLight = false
-  var mealChoice: OnboardingMealChoice = .starter
+  var mealChoice: OnboardingMealChoice = .starter {
+    didSet { if oldValue != mealChoice { mealChoiceTouched = true } }
+  }
+  /// Set when the person picked a meals option themselves, so answering the food questionnaire
+  /// never overrides their choice.
+  private var mealChoiceTouched = false
+  /// Food questionnaire: foods to leave out, ingredients and meals the person likes.
+  private(set) var restrictions: Set<DietaryRestriction> = []
+  private(set) var favouriteIngredients: Set<FavouriteIngredient> = []
+  private(set) var favouriteMealIDs: Set<String> = []
   /// Targets step: figures stay hidden in numbers-light mode until the person asks.
   var revealNumbers = false
   /// The proposal, as edited. Nil until the targets step is reached.
@@ -212,9 +223,16 @@ final class OnboardingModel {
 
   // MARK: Steps
 
-  /// The steps in order. Under 18 there is no targets step (06).
+  /// The steps in order. Under 18 there is no targets step (06). There is no tastes step when
+  /// meals already exist (a CLI import keeps its meals), as nothing would use the answers.
   var steps: [OnboardingStep] {
-    OnboardingStep.allCases.filter { $0 != .targets || isAdult }
+    OnboardingStep.allCases.filter { step in
+      switch step {
+      case .targets: isAdult
+      case .tastes: existingMealCount == 0
+      default: true
+      }
+    }
   }
 
   func next(after step: OnboardingStep) -> OnboardingStep? {
@@ -225,7 +243,7 @@ final class OnboardingModel {
 
   func canContinue(from step: OnboardingStep) -> Bool {
     switch step {
-    case .welcome, .questions, .meals:
+    case .welcome, .questions, .diet, .tastes, .meals:
       return true
     case .age:
       return birthYear != nil
@@ -262,6 +280,7 @@ final class OnboardingModel {
     if next == .targets {
       prepareProposal()
     }
+    if next == .meals { chooseDefaultMeals() }
     path.append(next)
   }
 
@@ -289,7 +308,7 @@ final class OnboardingModel {
       return String(
         localized: "Go back and check your answers to continue.",
         comment: "Onboarding: Continue pressed before targets could be proposed.")
-    case .welcome, .questions, .meals, .done:
+    case .welcome, .questions, .diet, .tastes, .meals, .done:
       return nil
     }
   }
@@ -363,6 +382,102 @@ final class OnboardingModel {
     weightText = SettingsNumberParser.text(value)
   }
 
+  // MARK: Food questionnaire
+
+  var preferences: FoodPreferences {
+    FoodPreferences(
+      restrictions: restrictions, favouriteIngredients: favouriteIngredients,
+      favouriteMealIDs: favouriteMealIDs)
+  }
+
+  /// Traits ruled out by the restrictions chosen so far.
+  var excludedTraits: Set<FoodTrait> { preferences.excludedTraits }
+
+  /// The preset meals and batch recipes picked from the answers, for the meals step.
+  var suggestion: PresetSuggestion {
+    PresetPlanner.suggest(preferences, calorieTarget: comparisonCalories)
+  }
+
+  /// Ingredients the person can still choose as favourites: those with at least one meal or
+  /// batch that fits the restrictions.
+  var availableIngredients: [FavouriteIngredient] {
+    PresetPlanner.availableIngredients(excluding: excludedTraits)
+  }
+
+  /// Meals that fit the restrictions, for the favourite-meals list, by slot.
+  func selectableMeals(in slot: MealSlot) -> [PresetMeal] {
+    PresetPlanner.allowedMeals(excluding: excludedTraits).filter { $0.slot == slot }
+  }
+
+  /// Turns a restriction on or off. Eating patterns replace one another (vegan, vegetarian and
+  /// pescatarian), and favourites that no longer fit are dropped.
+  func toggle(_ restriction: DietaryRestriction) {
+    if restrictions.contains(restriction) {
+      restrictions.remove(restriction)
+    } else {
+      if restriction.isEatingPattern {
+        restrictions = restrictions.filter { !$0.isEatingPattern }
+      }
+      restrictions.insert(restriction)
+    }
+    pruneFavourites()
+  }
+
+  func clearRestrictions() {
+    restrictions = []
+    pruneFavourites()
+  }
+
+  func toggle(_ ingredient: FavouriteIngredient) {
+    if favouriteIngredients.contains(ingredient) {
+      favouriteIngredients.remove(ingredient)
+    } else {
+      favouriteIngredients.insert(ingredient)
+    }
+  }
+
+  func toggleFavouriteMeal(_ id: String) {
+    if favouriteMealIDs.contains(id) {
+      favouriteMealIDs.remove(id)
+    } else if PresetCatalog.meal(id: id)?.isAllowed(excluding: excludedTraits) == true {
+      favouriteMealIDs.insert(id)
+    }
+  }
+
+  /// Whether the five starter meals contain a food the person leaves out.
+  var starterMealsConflict: Bool {
+    let excluded = excludedTraits
+    guard !excluded.isEmpty else { return false }
+    return Seeder.meals.contains { meal in
+      !PresetCatalog.traits(
+        of: meal.components.map { PresetComponent(food: $0.food, quantity: $0.quantity) }
+      ).isDisjoint(with: excluded)
+    }
+  }
+
+  /// The food questionnaire's own choices become the default meals option, unless the person
+  /// already picked one. With restrictions the starter meals may conflict, so they are never
+  /// the default then.
+  private func chooseDefaultMeals() {
+    guard !mealChoiceTouched, existingMealCount == 0 else { return }
+    let answered = !preferences.isEmpty
+    let wanted: OnboardingMealChoice = (answered || starterMealsConflict) ? .picked : .starter
+    if mealChoice != wanted {
+      mealChoice = wanted
+      mealChoiceTouched = false
+    }
+  }
+
+  private func pruneFavourites() {
+    let available = Set(availableIngredients)
+    favouriteIngredients = favouriteIngredients.intersection(available)
+    let excluded = excludedTraits
+    favouriteMealIDs = favouriteMealIDs.filter {
+      PresetCatalog.meal(id: $0)?.isAllowed(excluding: excluded) == true
+    }
+    if starterMealsConflict, mealChoice == .starter { mealChoice = .picked }
+  }
+
   // MARK: Doctor prompts
 
   /// Prompts to show before first use (06): low BMI (adults only: the adult cut-off does not
@@ -402,8 +517,18 @@ final class OnboardingModel {
       targetsWritten = true
     }
 
-    if mealChoice == .starter, existingMealCount == 0 {
-      try Seeder.addStarterMeals(context)
+    if existingMealCount == 0 {
+      switch mealChoice {
+      case .starter where !starterMealsConflict:
+        try Seeder.addStarterMeals(context)
+      case .picked:
+        try PresetInstaller.install(suggestion, in: context)
+      default:
+        break
+      }
+    }
+    if !restrictions.isEmpty {
+      try PresetInstaller.tagSeedFoods(in: context)
     }
 
     // An old pre-filled weight is not today's weigh-in (C5); a typed one is.
@@ -422,6 +547,11 @@ final class OnboardingModel {
     profile.unitSystem = unitSystem
     SettingsSafety.applyScreening(screening == .unanswered ? .skipped : screening, to: profile)
     profile.numbersLight = numbersLight
+    if !restrictions.isEmpty {
+      // "Never suggest": the coach leaves these out too (02 §6).
+      let merged = Set(profile.exclusions).union(PresetInstaller.categories(for: excludedTraits))
+      profile.exclusions = merged.sorted()
+    }
     profile.medicalConditionReported = medicalCondition == .yes
     if adult, profile.coachingStartDayKey == nil {
       profile.coachingStartDayKey = today.rawValue

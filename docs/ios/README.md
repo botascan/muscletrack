@@ -20,6 +20,7 @@ routine.
 | [05-build-plan.md](05-build-plan.md) | Phases, agent orchestration, verification gates, owner checkpoints |
 | [06-safety-privacy.md](06-safety-privacy.md) | Health safety, eating-disorder guardrails, privacy |
 | [07-research.md](07-research.md) | The evidence behind the design, with its strength |
+| [08-method.md](08-method.md) | The in-app "How the numbers work" screen: math, sources, labelling rules |
 | [../../ios/CLAUDE.md](../../ios/CLAUDE.md) | Standing rules for agents working in `ios/` |
 
 If two documents disagree, the order of authority is: 06, 02, 01, 04, 03, 05.

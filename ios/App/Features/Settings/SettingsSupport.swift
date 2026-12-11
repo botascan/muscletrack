@@ -227,6 +227,18 @@ enum SettingsCopy {
   static func category(_ raw: String) -> String {
     switch raw {
     case "dairy": String(localized: "Dairy", comment: "Food exclusion category.")
+    case "meat": String(localized: "Meat", comment: "Food exclusion category.")
+    case "poultry": String(localized: "Poultry", comment: "Food exclusion category.")
+    case "pork": String(localized: "Pork", comment: "Food exclusion category.")
+    case "fish": String(localized: "Fish", comment: "Food exclusion category.")
+    case "shellfish": String(localized: "Shellfish", comment: "Food exclusion category.")
+    case "egg": String(localized: "Egg", comment: "Food exclusion category.")
+    case "honey": String(localized: "Honey", comment: "Food exclusion category.")
+    case "gluten": String(localized: "Gluten", comment: "Food exclusion category.")
+    case "peanut": String(localized: "Peanuts", comment: "Food exclusion category.")
+    case "treenut": String(localized: "Tree nuts", comment: "Food exclusion category.")
+    case "soy": String(localized: "Soy", comment: "Food exclusion category.")
+    case "sesame": String(localized: "Sesame", comment: "Food exclusion category.")
     default: raw.capitalized
     }
   }
