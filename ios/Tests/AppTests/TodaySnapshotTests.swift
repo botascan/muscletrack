@@ -59,8 +59,119 @@ struct TodaySnapshotTests {
     #expect(snapshot.groups.first?.title == "Breakfast")
     #expect(snapshot.groups.first?.entries.map(\.foodName).first == "Oats (dry)")
     #expect(snapshot.meals.first { $0.name == "Breakfast" }?.isLogged == true)
+    #expect(snapshot.meals.first { $0.name == "Breakfast" }?.loggedCount == 1)
     #expect(snapshot.meals.first { $0.name == "Lunch" }?.isLogged == false)
+    #expect(snapshot.meals.first { $0.name == "Lunch" }?.loggedCount == 0)
     #expect(toasts.current?.message == "Breakfast logged")
+  }
+
+  @Test func stepperCountReturnsToZeroAfterASecondAdd() throws {
+    let model = try makeModel()
+    let toasts = ToastCenter()
+    let actions = LogActions(model: model, toasts: toasts)
+    let breakfast = try meal("Breakfast", in: model)
+    let lunch = try meal("Lunch", in: model)
+
+    #expect(try actions.logMeal(breakfast.id))
+    #expect(try actions.logAnotherServing(breakfast.id))
+    #expect(servingCount(breakfast, in: model) == 2)
+
+    // The toast replaces itself, so Undo removes only the latest serving.
+    toasts.performUndo(try #require(toasts.current).id)
+    #expect(servingCount(breakfast, in: model) == 1)
+    try actions.removeLatestServing(breakfast.id)
+    #expect(servingCount(breakfast, in: model) == 0)
+    #expect(TodaySnapshot.load(model: model).entries.isEmpty)
+
+    // Logging again is fully removable, and another meal keeps its own count.
+    #expect(try actions.logMeal(breakfast.id))
+    #expect(try actions.logMeal(lunch.id))
+    #expect(try actions.logAnotherServing(lunch.id))
+    try actions.removeLatestServing(lunch.id)
+    try actions.removeLatestServing(lunch.id)
+    #expect(servingCount(lunch, in: model) == 0)
+    #expect(servingCount(breakfast, in: model) == 1)
+    try actions.removeLatestServing(breakfast.id)
+    #expect(servingCount(breakfast, in: model) == 0)
+  }
+
+  @Test func anotherServingRepeatsTheQuantitiesJustLogged() throws {
+    let model = try makeModel()
+    let actions = LogActions(model: model, toasts: ToastCenter())
+    let breakfast = try meal("Breakfast", in: model)
+    let stored = try #require(MealRepository(context: model.context).meal(uuid: breakfast.id))
+    let oats = try #require(stored.orderedComponents.first { $0.food?.name == "Oats (dry)" })
+    let overrides = try #require(
+      MealOverrides.make(
+        original: Self.savedQuantities(stored), edited: [oats.uuid: "100"],
+        locale: Locale(identifier: "en_US")))
+    #expect(try actions.logMeal(breakfast.id, overrides: overrides))
+    #expect(try actions.logAnotherServing(breakfast.id))
+    let quantities = TodaySnapshot.load(model: model).entries.filter { $0.foodName == "Oats (dry)" }
+      .map(\.quantity)
+    #expect(quantities == [100, 100])
+    try actions.removeLatestServing(breakfast.id)
+    #expect(servingCount(breakfast, in: model) == 1)
+    let remaining = TodaySnapshot.load(model: model).entries.first { $0.foodName == "Oats (dry)" }
+    #expect(remaining?.quantity == 100)
+    try actions.removeLatestServing(breakfast.id)
+    #expect(servingCount(breakfast, in: model) == 0)
+  }
+
+  @Test func logPromptPrefillsYesterdayForThatMealOnly() throws {
+    let model = try makeModel()
+    let actions = LogActions(model: model, toasts: ToastCenter())
+    model.viewedDay = today.adding(days: -1)
+    let breakfast = try meal("Breakfast", in: model)
+    let stored = try #require(MealRepository(context: model.context).meal(uuid: breakfast.id))
+    let oats = try #require(stored.orderedComponents.first { $0.food?.name == "Oats (dry)" })
+    let overrides = try #require(
+      MealOverrides.make(
+        original: Self.savedQuantities(stored), edited: [oats.uuid: "100"],
+        locale: Locale(identifier: "en_US")))
+    #expect(try actions.logMeal(breakfast.id, overrides: overrides))
+    model.viewedDay = nil
+
+    let components = Self.servingComponents(stored)
+    let prompt = MealServings.promptQuantities(
+      components: components,
+      yesterday: MealServingRecord.load(
+        context: model.context, day: today.adding(days: -1), mealID: breakfast.id))
+    #expect(prompt[oats.uuid] == 100)
+    for component in components where component.id != oats.uuid {
+      #expect(prompt[component.id] == component.saved)
+    }
+
+    let lunch = try #require(
+      MealRepository(context: model.context).all().first { $0.name == "Lunch" })
+    let lunchComponents = Self.servingComponents(lunch)
+    let lunchPrompt = MealServings.promptQuantities(
+      components: lunchComponents,
+      yesterday: MealServingRecord.load(
+        context: model.context, day: today.adding(days: -1), mealID: lunch.uuid))
+    #expect(
+      lunchPrompt == Dictionary(uniqueKeysWithValues: lunchComponents.map { ($0.id, $0.saved) }))
+  }
+
+  private func servingCount(_ meal: MealItem, in model: AppModel) -> Int {
+    MealItem.load(context: model.context, day: model.logDay()).first { $0.id == meal.id }?
+      .loggedCount ?? -1
+  }
+
+  private static func savedQuantities(_ meal: Meal) -> [UUID: Double] {
+    Dictionary(
+      uniqueKeysWithValues: meal.orderedComponents.compactMap { component in
+        guard component.food != nil else { return nil }
+        return (component.uuid, component.quantity)
+      })
+  }
+
+  private static func servingComponents(_ meal: Meal) -> [MealServingComponent] {
+    meal.orderedComponents.compactMap { component in
+      guard let food = component.food else { return nil }
+      return MealServingComponent(
+        id: component.uuid, foodID: food.uuid, foodName: food.name, saved: component.quantity)
+    }
   }
 
   @Test func undoFromTheToastRemovesTheWholeMeal() throws {

@@ -131,7 +131,9 @@ struct TodayScreen: View {
       Section {
         TodayMealButtons(
           meals: snapshot.meals,
-          onLog: { id, multiplier in logMeal(id, multiplier: multiplier) },
+          onAdd: { sheet = .logMeal($0) },
+          onChangeCount: { id, delta in stepMeal(id, by: delta) },
+          onMultiplier: { id, multiplier in logMeal(id, multiplier: multiplier) },
           onEditThisTime: { sheet = .editThisTime($0) })
       } header: {
         Group {
@@ -333,6 +335,8 @@ struct TodayScreen: View {
   @ViewBuilder
   private func sheetContent(_ sheet: TodaySheet, day: DayKey) -> some View {
     switch sheet {
+    case .logMeal(let mealID):
+      EditThisTimeSheet(mealID: mealID, usesYesterday: true)
     case .editThisTime(let mealID):
       EditThisTimeSheet(mealID: mealID)
     case .entry(let entryID):
@@ -351,6 +355,21 @@ struct TodayScreen: View {
   private func logMeal(_ id: UUID, multiplier: MealMultiplier?) {
     do {
       try LogActions(model: model, toasts: toasts).logMeal(id, multiplier: multiplier)
+    } catch {
+      problem = true
+    }
+  }
+
+  /// Plus adds one serving of what is already logged. Minus removes the latest serving,
+  /// including the last one, which brings the plus button back.
+  private func stepMeal(_ id: UUID, by delta: Int) {
+    do {
+      let actions = LogActions(model: model, toasts: toasts)
+      if delta > 0 {
+        try actions.logAnotherServing(id)
+      } else if delta < 0 {
+        try actions.removeLatestServing(id)
+      }
     } catch {
       problem = true
     }
@@ -384,6 +403,7 @@ struct TodayScreen: View {
 
 /// Sheets Today presents.
 enum TodaySheet: Identifiable, Hashable {
+  case logMeal(UUID)
   case editThisTime(UUID)
   case entry(UUID)
   case tags

@@ -522,3 +522,11 @@ Mac, swapping). No fault in the app's own code was found.
 - *Audit:* "Audit failed to complete in time" is retried, at most three attempts. No other audit
   error is retried, and an issue still fails at once.
 - Every retry is printed in the log, so one that shows up on every run can be investigated.
+
+**2026-12-16. Today meal buttons count servings.** A second press on a meal logged it again,
+and the Undo toast only removes the newest batch, so two servings could not be cleared.
+Today's meal buttons now ask what to log on the first press (yesterday's latest serving of
+that meal, or the saved meal when yesterday has none) and then show a minus / count / plus
+stepper. Minus removes one serving, including the last. Plus repeats the latest serving and
+is not treated as a double tap. The Log sheet, widgets, watch and Siri stay one tap. Long-press
+portions stay on the unlogged plus button.

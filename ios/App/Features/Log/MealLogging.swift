@@ -12,18 +12,21 @@ struct MealItem: Identifiable, Hashable {
   let name: String
   let macros: Macros
   let componentCount: Int
-  /// Logged on the day being viewed (a checkmark on Today).
+  /// Logged on the viewed day. The Log sheet shows a checkmark; Today shows `loggedCount`.
   let isLogged: Bool
+  /// How many times this meal was logged on the viewed day (one per batch).
+  let loggedCount: Int
 
-  /// Saved meals in order, with their macros and whether each was logged on `day`.
+  /// Saved meals in order, with their macros and how often each was logged on `day`.
   static func load(context: ModelContext, day: DayKey) -> [MealItem] {
     let meals = MealRepository(context: context)
-    let logged = meals.loggedMealIDs(on: day)
+    let counts = MealServings.counts(MealServingRecord.load(context: context, day: day))
     return meals.all().map { meal in
-      MealItem(
+      let count = counts[meal.uuid, default: 0]
+      return MealItem(
         id: meal.uuid, name: meal.name, macros: meals.macros(of: meal),
         componentCount: meal.orderedComponents.count { $0.food != nil },
-        isLogged: logged.contains(meal.uuid))
+        isLogged: count > 0, loggedCount: count)
     }
   }
 }
@@ -37,19 +40,28 @@ struct LogActions {
 
   /// Logs a saved meal. Returns false when nothing was logged (for example every component was
   /// set to zero).
+  ///
+  /// `allowsRepeat` is the Today stepper's plus: each press is another serving, so it must not
+  /// be swallowed as a double tap. A plain tap still reuses its batch within a second.
   @discardableResult
-  func logMeal(_ id: UUID, multiplier: MealMultiplier? = nil, overrides: [UUID: Double] = [:])
-    throws -> Bool
-  {
+  func logMeal(
+    _ id: UUID, multiplier: MealMultiplier? = nil, overrides: [UUID: Double] = [:],
+    allowsRepeat: Bool = false
+  ) throws -> Bool {
     guard let meal = MealRepository(context: model.context).meal(uuid: id) else {
       throw LogError.notFound
     }
     let name = meal.name
     let day = model.logDay()
-    let tap = Self.mealTaps.batch(
-      for: MealTapGuard.Key(
-        mealID: id, day: day, multiplier: multiplier?.rawValue ?? 1, overrides: overrides),
-      now: ProcessInfo.processInfo.systemUptime)
+    let tap: (id: UUID, reused: Bool)
+    if allowsRepeat {
+      tap = (UUID(), false)
+    } else {
+      tap = Self.mealTaps.batch(
+        for: MealTapGuard.Key(
+          mealID: id, day: day, multiplier: multiplier?.rawValue ?? 1, overrides: overrides),
+        now: ProcessInfo.processInfo.systemUptime)
+    }
     let batch = tap.id
     // A second tap on the same meal within the window reuses the batch: `LogService` returns
     // the entries already written and writes nothing (04: "a double tap cannot double-log").
@@ -78,6 +90,44 @@ struct LogActions {
       Self.attempt { try model.logService.undoBatch(batch) }
     }
     return true
+  }
+
+  /// Logs one more serving of a meal already on the day, repeating that serving's quantities.
+  @discardableResult
+  func logAnotherServing(_ id: UUID) throws -> Bool {
+    guard let meal = MealRepository(context: model.context).meal(uuid: id) else {
+      throw LogError.notFound
+    }
+    let components = Self.servingComponents(meal)
+    let today = MealServingRecord.load(context: model.context, day: model.logDay(), mealID: id)
+    let saved = Dictionary(uniqueKeysWithValues: components.map { ($0.id, $0.saved) })
+    if let repeated = MealServings.repeatQuantities(components: components, today: today),
+      repeated != saved
+    {
+      return try logMeal(id, overrides: repeated, allowsRepeat: true)
+    }
+    return try logMeal(id, allowsRepeat: true)
+  }
+
+  /// Removes the latest serving of a meal on the logging day. One serving at a time, so the
+  /// count can return to zero after several adds. The toast can put that serving back.
+  func removeLatestServing(_ id: UUID) throws {
+    guard let meal = MealRepository(context: model.context).meal(uuid: id) else {
+      throw LogError.notFound
+    }
+    let records = MealServingRecord.load(
+      context: model.context, day: model.logDay(), mealID: id)
+    let ids = MealServings.latestEntryIDs(records)
+    guard !ids.isEmpty else { return }
+    try delete(ids, name: meal.name)
+  }
+
+  private static func servingComponents(_ meal: Meal) -> [MealServingComponent] {
+    meal.orderedComponents.compactMap { component in
+      guard let food = component.food else { return nil }
+      return MealServingComponent(
+        id: component.uuid, foodID: food.uuid, foodName: food.name, saved: component.quantity)
+    }
   }
 
   /// Logs `quantity` of a food. `entryID` belongs to the screen, so a second tap on Log
@@ -175,6 +225,177 @@ struct MealTapGuard {
   }
 }
 
+// MARK: - Servings
+
+/// One logged line of a saved meal, detached from the store so the count and prefill rules
+/// can be tested on their own.
+struct MealServingRecord: Equatable, Sendable {
+  var entryID: UUID
+  var mealID: UUID
+  var foodID: UUID?
+  var foodName: String
+  var quantity: Double
+  var batchID: UUID?
+  var loggedAt: Date
+}
+
+extension MealServingRecord {
+  /// Meal lines on `day`. `mealID` limits the result to one saved meal.
+  @MainActor
+  static func load(context: ModelContext, day: DayKey, mealID: UUID? = nil) -> [MealServingRecord]
+  {
+    JournalRepository(context: context).entries(on: day).compactMap { entry in
+      guard let id = entry.mealID else { return nil }
+      if let mealID, id != mealID { return nil }
+      return MealServingRecord(
+        entryID: entry.uuid, mealID: id, foodID: entry.food?.uuid, foodName: entry.foodName,
+        quantity: entry.quantity, batchID: entry.batchID, loggedAt: entry.loggedAt)
+    }
+  }
+}
+
+/// A saved meal component, for matching a past log back onto the meal.
+struct MealServingComponent: Equatable, Sendable {
+  var id: UUID
+  var foodID: UUID?
+  var foodName: String
+  var saved: Double
+}
+
+/// How many times a meal is logged, and which quantities to offer next.
+///
+/// A serving is one batch. Entries with no batch each count as their own serving. The latest
+/// serving is the one with the newest `loggedAt`.
+enum MealServings {
+  /// Distinct servings of each meal.
+  static func counts(_ records: [MealServingRecord]) -> [UUID: Int] {
+    var batches: [UUID: Set<UUID>] = [:]
+    var loose: [UUID: Int] = [:]
+    for record in records {
+      if let batchID = record.batchID {
+        batches[record.mealID, default: []].insert(batchID)
+      } else {
+        loose[record.mealID, default: 0] += 1
+      }
+    }
+    var result = loose
+    for (mealID, ids) in batches {
+      result[mealID, default: 0] += ids.count
+    }
+    return result
+  }
+
+  /// Amounts for the "what should be logged?" prompt. Yesterday's latest serving wins, and a
+  /// component that serving left out is 0. No log yesterday keeps the saved meal.
+  static func promptQuantities(
+    components: [MealServingComponent], yesterday: [MealServingRecord]
+  ) -> [UUID: Double] {
+    servingQuantities(components: components, records: yesterday, absent: 0)
+      ?? savedQuantities(components)
+  }
+
+  /// Amounts that repeat the latest serving already logged today. Nil when nothing is logged.
+  static func repeatQuantities(
+    components: [MealServingComponent], today: [MealServingRecord]
+  ) -> [UUID: Double]? {
+    servingQuantities(components: components, records: today, absent: 0)
+  }
+
+  /// Entry ids of the latest serving in `records` (pass one meal). Empty when there is none.
+  static func latestEntryIDs(_ records: [MealServingRecord]) -> [UUID] {
+    guard let key = latestServing(records) else { return [] }
+    return records.compactMap { record in
+      belongs(record, to: key) ? record.entryID : nil
+    }
+  }
+
+  private static func savedQuantities(_ components: [MealServingComponent]) -> [UUID: Double] {
+    Dictionary(uniqueKeysWithValues: components.map { ($0.id, $0.saved) })
+  }
+
+  private static func servingQuantities(
+    components: [MealServingComponent], records: [MealServingRecord], absent: Double
+  ) -> [UUID: Double]? {
+    guard let key = latestServing(records) else { return nil }
+    let lines = records.filter { belongs($0, to: key) }
+    return Dictionary(
+      uniqueKeysWithValues: components.map { component in
+        (component.id, quantity(for: component, in: lines) ?? absent)
+      })
+  }
+
+  private enum ServingKey: Equatable {
+    case batch(UUID)
+    case entry(UUID)
+  }
+
+  private struct Candidate {
+    var at: Date
+    var tie: String
+    var key: ServingKey
+  }
+
+  private static func latestServing(_ records: [MealServingRecord]) -> ServingKey? {
+    var batchAt: [UUID: Date] = [:]
+    var loose: [Candidate] = []
+    for record in records {
+      if let batchID = record.batchID {
+        if let existing = batchAt[batchID] {
+          if record.loggedAt > existing { batchAt[batchID] = record.loggedAt }
+        } else {
+          batchAt[batchID] = record.loggedAt
+        }
+      } else {
+        loose.append(
+          Candidate(
+            at: record.loggedAt, tie: record.entryID.uuidString, key: .entry(record.entryID)
+          ))
+      }
+    }
+    var best: Candidate?
+    for (batchID, at) in batchAt {
+      consider(
+        Candidate(at: at, tie: batchID.uuidString, key: .batch(batchID)), best: &best)
+    }
+    for candidate in loose {
+      consider(candidate, best: &best)
+    }
+    return best?.key
+  }
+
+  private static func consider(_ candidate: Candidate, best: inout Candidate?) {
+    guard let current = best else {
+      best = candidate
+      return
+    }
+    if candidate.at > current.at || (candidate.at == current.at && candidate.tie > current.tie) {
+      best = candidate
+    }
+  }
+
+  private static func belongs(_ record: MealServingRecord, to key: ServingKey) -> Bool {
+    switch key {
+    case .batch(let id): return record.batchID == id
+    case .entry(let id): return record.batchID == nil && record.entryID == id
+    }
+  }
+
+  /// The food's own id wins. A log whose food was deleted still matches on the snapshot name.
+  private static func quantity(
+    for component: MealServingComponent, in records: [MealServingRecord]
+  ) -> Double? {
+    let ordered = records.sorted { lhs, rhs in
+      if lhs.loggedAt != rhs.loggedAt { return lhs.loggedAt < rhs.loggedAt }
+      return lhs.entryID.uuidString < rhs.entryID.uuidString
+    }
+    if let foodID = component.foodID, let found = ordered.last(where: { $0.foodID == foodID }) {
+      return found.quantity
+    }
+    guard !component.foodName.isEmpty else { return nil }
+    return ordered.last(where: { $0.foodName == component.foodName })?.quantity
+  }
+}
+
 // MARK: - Problems
 
 extension View {
@@ -251,6 +472,8 @@ struct MealEditRequest: Identifiable, Hashable {
 /// `quantityOverrides`. The saved meal stays unchanged.
 struct EditThisTimeSheet: View {
   let mealID: UUID
+  /// Today's add button: ask what to log, starting from yesterday's serving of this meal.
+  var usesYesterday = false
 
   @Environment(AppModel.self) private var model
   @Environment(ToastCenter.self) private var toasts
@@ -263,6 +486,7 @@ struct EditThisTimeSheet: View {
 
   struct ComponentDraft: Identifiable, Hashable {
     let id: UUID
+    let foodID: UUID
     let foodName: String
     let basis: FoodBasis
     let unitLabel: String
@@ -277,11 +501,17 @@ struct EditThisTimeSheet: View {
           ForEach(components) { component in
             componentRow(component)
           }
+        } header: {
+          if usesYesterday {
+            Text(
+              "What should be logged?",
+              comment: "Header of the sheet that asks what to log for a saved meal."
+            )
+            .foregroundStyle(TodayColor.secondaryText)
+          }
         } footer: {
           Group {
-            Text(
-              "This changes the meal for this log only. The saved meal stays the same. Set an item to 0 to leave it out.",
-              comment: "Footer of the Edit this time sheet.")
+            Text(footerText)
           }
           .foregroundStyle(TodayColor.secondaryText)
         }
@@ -291,7 +521,8 @@ struct EditThisTimeSheet: View {
           }
         }
       }
-      .navigationTitle(mealName)
+      .navigationTitle(sheetTitle)
+      .accessibilityIdentifier(usesYesterday ? "log-meal-prompt" : "edit-this-time-sheet")
       .navigationBarTitleDisplayMode(.inline)
       .toolbar {
         ToolbarItem(placement: .cancellationAction) {
@@ -394,18 +625,50 @@ struct EditThisTimeSheet: View {
     }.sum()
   }
 
+  private var sheetTitle: String {
+    guard usesYesterday, !mealName.isEmpty else { return mealName }
+    return String(
+      localized: "Log \(mealName)",
+      comment: "Title of the sheet that asks what to log for a saved meal. Argument: the meal name."
+    )
+  }
+
+  private var footerText: String {
+    if usesYesterday {
+      return String(
+        localized:
+          "Filled in from yesterday when this meal was logged then. This does not change the saved meal. Set an item to 0 to leave it out.",
+        comment: "Footer of the sheet that asks what to log for a saved meal.")
+    }
+    return String(
+      localized:
+        "This changes the meal for this log only. The saved meal stays the same. Set an item to 0 to leave it out.",
+      comment: "Footer of the Edit this time sheet.")
+  }
+
   private func load() {
     guard let meal = MealRepository(context: model.context).meal(uuid: mealID) else { return }
     mealName = meal.name
     components = meal.orderedComponents.compactMap { component in
       guard let food = component.food else { return nil }
       return ComponentDraft(
-        id: component.uuid, foodName: food.name, basis: food.basis,
+        id: component.uuid, foodID: food.uuid, foodName: food.name, basis: food.basis,
         unitLabel: QuantityDefaults.unitLabel(basis: food.basis, unitName: food.unitName),
         perBasis: food.macrosPerBasis, saved: component.quantity)
     }
+    let serving = components.map {
+      MealServingComponent(id: $0.id, foodID: $0.foodID, foodName: $0.foodName, saved: $0.saved)
+    }
+    let quantities: [UUID: Double]
+    if usesYesterday {
+      let records = MealServingRecord.load(
+        context: model.context, day: model.logDay().adding(days: -1), mealID: mealID)
+      quantities = MealServings.promptQuantities(components: serving, yesterday: records)
+    } else {
+      quantities = Dictionary(uniqueKeysWithValues: components.map { ($0.id, $0.saved) })
+    }
     texts = Dictionary(
-      uniqueKeysWithValues: components.map { ($0.id, QuantityText.editing($0.saved)) })
+      uniqueKeysWithValues: quantities.map { ($0.key, QuantityText.editing($0.value)) })
     loaded = true
   }
 

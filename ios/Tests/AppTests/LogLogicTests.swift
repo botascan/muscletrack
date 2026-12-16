@@ -152,6 +152,91 @@ struct LogLogicTests {
     #expect(MealFigures.averageKcal([]) == nil)
     #expect(MealFigures.averageKcal([.zero]) == nil)
   }
+
+  @Test func promptUsesTheLatestServingAndZerosWhatWasLeftOut() {
+    let oats = UUID()
+    let milk = UUID()
+    let banana = UUID()
+    let meal = UUID()
+    let components = [
+      MealServingComponent(id: oats, foodID: oats, foodName: "Oats", saved: 80),
+      MealServingComponent(id: milk, foodID: milk, foodName: "Milk", saved: 500),
+      MealServingComponent(id: banana, foodID: banana, foodName: "Banana", saved: 118),
+    ]
+    let earlier = Date(timeIntervalSince1970: 0)
+    let later = Date(timeIntervalSince1970: 10)
+    let first = UUID()
+    let second = UUID()
+    let yesterday = [
+      MealServingRecord(
+        entryID: UUID(), mealID: meal, foodID: oats, foodName: "Oats", quantity: 40,
+        batchID: first, loggedAt: earlier),
+      MealServingRecord(
+        entryID: UUID(), mealID: meal, foodID: milk, foodName: "Milk", quantity: 200,
+        batchID: first, loggedAt: earlier),
+      MealServingRecord(
+        entryID: UUID(), mealID: meal, foodID: oats, foodName: "Oats", quantity: 100,
+        batchID: second, loggedAt: later),
+      MealServingRecord(
+        entryID: UUID(), mealID: meal, foodID: milk, foodName: "Milk", quantity: 500,
+        batchID: second, loggedAt: later),
+    ]
+    let prompt = MealServings.promptQuantities(components: components, yesterday: yesterday)
+    #expect(prompt[oats] == 100)
+    #expect(prompt[milk] == 500)
+    #expect(prompt[banana] == 0)
+    #expect(
+      MealServings.promptQuantities(components: components, yesterday: [])
+        == [oats: 80, milk: 500, banana: 118])
+  }
+
+  @Test func prefillMatchesTheSnapshotNameWhenTheFoodLinkIsGone() {
+    let componentID = UUID()
+    let component = MealServingComponent(
+      id: componentID, foodID: UUID(), foodName: "Oats (dry)", saved: 80)
+    let record = MealServingRecord(
+      entryID: UUID(), mealID: UUID(), foodID: nil, foodName: "Oats (dry)", quantity: 90,
+      batchID: UUID(), loggedAt: .distantPast)
+    let prompt = MealServings.promptQuantities(components: [component], yesterday: [record])
+    #expect(prompt[componentID] == 90)
+  }
+
+  @Test func countsAndTheLatestServingArePerMeal() {
+    let meal = UUID()
+    let other = UUID()
+    let first = UUID()
+    let second = UUID()
+    let loose = UUID()
+    let t0 = Date(timeIntervalSince1970: 0)
+    let t1 = Date(timeIntervalSince1970: 5)
+    let t2 = Date(timeIntervalSince1970: 9)
+    let records = [
+      MealServingRecord(
+        entryID: UUID(), mealID: meal, foodID: nil, foodName: "Oats", quantity: 80,
+        batchID: first, loggedAt: t0),
+      MealServingRecord(
+        entryID: UUID(), mealID: meal, foodID: nil, foodName: "Milk", quantity: 500,
+        batchID: first, loggedAt: t0),
+      MealServingRecord(
+        entryID: UUID(), mealID: meal, foodID: nil, foodName: "Oats", quantity: 80,
+        batchID: second, loggedAt: t1),
+      MealServingRecord(
+        entryID: loose, mealID: meal, foodID: nil, foodName: "Oats", quantity: 10,
+        batchID: nil, loggedAt: t2),
+      MealServingRecord(
+        entryID: UUID(), mealID: other, foodID: nil, foodName: "Rice", quantity: 150,
+        batchID: UUID(), loggedAt: t2),
+    ]
+    #expect(MealServings.counts(records)[meal] == 3)
+    #expect(MealServings.counts(records)[other] == 1)
+    #expect(MealServings.latestEntryIDs(records.filter { $0.mealID == meal }) == [loose])
+    let repeated = MealServings.repeatQuantities(
+      components: [
+        MealServingComponent(id: first, foodID: nil, foodName: "Oats", saved: 80)
+      ],
+      today: records.filter { $0.mealID == meal })
+    #expect(repeated == [first: 10])
+  }
 }
 
 /// A double tap cannot double-log (04): meals reuse their batch within a second, and the food
