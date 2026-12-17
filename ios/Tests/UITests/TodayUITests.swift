@@ -8,33 +8,83 @@ final class TodayUITests: XCTestCase {
   @MainActor
   func testLogAMealAndUndo() {
     let app = TodayUI.launch(self, toastSeconds: TodayUI.slowToast)
-    let meal = app.buttons["meal-Breakfast"]
     TodayUI.tapMeal("Breakfast", in: app)
-    XCTAssertTrue(TodayUI.waitUntil { (meal.value as? String) == "Logged" })
+    let count = app.staticTexts["meal-Breakfast-count"]
+    XCTAssertTrue(TodayUI.waitUntil { count.label == "1" })
 
-    // Undo while the toast is up, then check the log is empty again.
+    // Undo while the toast is up, then the plus button and an empty log are back.
     TodayUI.undo(in: app)
-    XCTAssertTrue(TodayUI.waitUntil { (meal.value as? String) != "Logged" })
+    XCTAssertTrue(app.buttons["meal-Breakfast"].waitForExistence(timeout: 5))
     let empty = app.descendants(matching: .any).matching(identifier: "entries-empty").firstMatch
     TodayUI.scrollTo(empty, in: app)
     XCTAssertTrue(empty.waitForExistence(timeout: 5))
     XCTAssertFalse(TodayUI.entry("Oats (dry)", in: app).exists)
   }
 
-  /// A double tap on a meal logs it once (04: "a double tap cannot double-log", C4).
+  /// Confirming a meal twice in one gesture logs it once (04: "a double tap cannot double-log").
   @MainActor
   func testDoubleTapOnAMealLogsItOnce() {
     let app = TodayUI.launch(self)
     let meal = app.buttons["meal-Breakfast"]
     TodayUI.scrollTo(meal, in: app)
     XCTAssertTrue(meal.waitForExistence(timeout: 5))
-    meal.doubleTap()
-    XCTAssertTrue(TodayUI.waitUntil { (meal.value as? String) == "Logged" })
+    meal.tap()
+    let confirm = app.buttons["edit-time-log"]
+    XCTAssertTrue(confirm.waitForExistence(timeout: 5))
+    XCTAssertTrue(confirm.wait(for: \.isEnabled, toEqual: true, timeout: 5))
+    confirm.doubleTap()
+    let count = app.staticTexts["meal-Breakfast-count"]
+    XCTAssertTrue(TodayUI.waitUntil { count.label == "1" })
     let oats = TodayUI.entry("Oats (dry)", in: app)
     TodayUI.scrollTo(oats, in: app)
     XCTAssertTrue(oats.waitForExistence(timeout: 5))
-    let count = app.buttons.matching(identifier: "entry-Oats (dry)").count
-    XCTAssertEqual(count, 1, "The double tap logged Breakfast \(count) times")
+    let logged = app.buttons.matching(identifier: "entry-Oats (dry)").count
+    XCTAssertEqual(logged, 1, "The double tap logged Breakfast \(logged) times")
+  }
+
+  /// The stepper can add a second serving and take the count all the way back to zero.
+  @MainActor
+  func testMealStepperReturnsToTheAddButton() {
+    let app = TodayUI.launch(self, toastSeconds: TodayUI.slowToast)
+    TodayUI.tapMeal("Breakfast", in: app)
+    let count = app.staticTexts["meal-Breakfast-count"]
+    XCTAssertTrue(TodayUI.waitUntil { count.label == "1" })
+
+    let addOne = app.buttons["meal-Breakfast-increment"]
+    TodayUI.scrollTo(addOne, in: app)
+    addOne.tap()
+    XCTAssertTrue(TodayUI.waitUntil { count.label == "2" })
+    let removeOne = app.buttons["meal-Breakfast-decrement"]
+    TodayUI.scrollTo(removeOne, in: app)
+    removeOne.tap()
+    XCTAssertTrue(TodayUI.waitUntil { count.label == "1" })
+    removeOne.tap()
+    XCTAssertTrue(app.buttons["meal-Breakfast"].waitForExistence(timeout: 5))
+    XCTAssertTrue(TodayUI.waitUntil { !count.exists })
+
+    // A second add is fully undoable, and the same control works for another meal.
+    TodayUI.tapMeal("Breakfast", in: app)
+    XCTAssertTrue(TodayUI.waitUntil { count.label == "1" })
+    TodayUI.scrollTo(removeOne, in: app)
+    removeOne.tap()
+    XCTAssertTrue(app.buttons["meal-Breakfast"].waitForExistence(timeout: 5))
+
+    TodayUI.tapMeal("Snack", in: app)
+    let snack = app.staticTexts["meal-Snack-count"]
+    XCTAssertTrue(TodayUI.waitUntil { snack.label == "1" })
+    let addSnack = app.buttons["meal-Snack-increment"]
+    TodayUI.scrollTo(addSnack, in: app)
+    addSnack.tap()
+    XCTAssertTrue(TodayUI.waitUntil { snack.label == "2" })
+    let removeSnack = app.buttons["meal-Snack-decrement"]
+    TodayUI.scrollTo(removeSnack, in: app)
+    removeSnack.tap()
+    XCTAssertTrue(TodayUI.waitUntil { snack.label == "1" })
+    removeSnack.tap()
+    XCTAssertTrue(app.buttons["meal-Snack"].waitForExistence(timeout: 5))
+    let empty = app.descendants(matching: .any).matching(identifier: "entries-empty").firstMatch
+    TodayUI.scrollTo(empty, in: app)
+    XCTAssertTrue(empty.waitForExistence(timeout: 5))
   }
 
   @MainActor
@@ -246,8 +296,8 @@ final class TodayUITests: XCTestCase {
     let app = TodayUI.launch(self, textSize: "UICTContentSizeCategoryAccessibilityXL")
     TodayUI.screenshot(app, named: "Today, AX3 text, top", in: self)
     TodayUI.tapMeal("Breakfast", in: app)
-    XCTAssertTrue(
-      TodayUI.waitUntil { (app.buttons["meal-Breakfast"].value as? String) == "Logged" })
+    let count = app.staticTexts["meal-Breakfast-count"]
+    XCTAssertTrue(TodayUI.waitUntil { count.label == "1" })
     TodayUI.waitForToastToClose(in: app)
     TodayUI.screenshot(app, named: "Today, AX3 text, meals", in: self)
     let oats = TodayUI.entry("Oats (dry)", in: app)
@@ -313,12 +363,18 @@ enum TodayUI {
     app.buttons["entry-\(name)"].firstMatch
   }
 
+  /// Opens the meal prompt and logs it. The plus button asks what to log before anything is saved.
   @MainActor
   static func tapMeal(_ name: String, in app: XCUIApplication) {
     let meal = app.buttons["meal-\(name)"]
     scrollTo(meal, in: app)
     XCTAssertTrue(meal.waitForExistence(timeout: 5), "No meal button \(name)")
     meal.tap()
+    let confirm = app.buttons["edit-time-log"]
+    XCTAssertTrue(confirm.waitForExistence(timeout: 5), "Meal prompt did not open for \(name)")
+    XCTAssertTrue(confirm.wait(for: \.isEnabled, toEqual: true, timeout: 5))
+    confirm.tap()
+    XCTAssertTrue(confirm.waitForNonExistence(timeout: 5))
   }
 
   @MainActor

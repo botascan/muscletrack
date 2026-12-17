@@ -7,8 +7,9 @@
 3. **Gaining is good.** Progress fills up; nothing turns red for eating.
 4. **Calm honesty.** Real numbers, neutral words.
 5. **Native first.** System components before custom ones.
-6. **Fast over clever.** The most common action (log a saved meal) is one tap from Today, a
-   widget, the watch and Siri. Speed is the main reason people keep logging.
+6. **Fast over clever.** The most common action (log a saved meal) starts on Today and is one
+   tap from a widget, the watch and Siri. On Today the first press confirms the amounts, then
+   a stepper changes how many servings are logged. Speed is the main reason people keep logging.
 
 ## Liquid Glass
 
@@ -76,11 +77,17 @@ Welcome also links to "How the numbers work" (08).
  │   Carbs 144 / 431     Fat 64 / 95     │
  └───────────────────────────────────────┘
  Your plan: after lunch, milk + banana   [Done]
- Meals   [Breakfast ✓] [Lunch ✓] [Snack] [Dinner] [Evening]
+ Meals   [Breakfast − 1 +] [Lunch] [Snack] [Dinner] [Evening]
  This week  ● ● ● ○ ● ○ ○   3 of 5
  Logged today ...
  [Mark day complete]   [Tag day]
 ```
+
+A meal with nothing logged is a plus button. The first press asks what to log and fills in
+yesterday's serving of that meal, or the saved meal when yesterday has none. After it is saved
+the plus becomes a minus, the count and a plus. Minus at 1 clears that meal and the plus
+returns. Plus adds another serving of what was just logged. Long-press on the plus still offers
+½×, 1.5×, 2× and "edit this time".
 
 When the target is reached: "Fuelled for today", a short haptic, one small animation. Going
 past the maximum is stated neutrally. In numbers-light mode the card shows the gauge and
